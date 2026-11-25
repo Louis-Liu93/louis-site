@@ -1,0 +1,41 @@
+---
+/** "Latest": works and notes from the content collections, newest first. */
+import { t, type Lang } from '@/i18n/ui';
+import { COLUMNS } from '@/lib/columns';
+import { entryPath, isoDate, platformLabel, type Entry } from '@/lib/content';
+
+interface Props {
+  lang: Lang;
+  entries: Entry[];
+}
+const { lang, entries } = Astro.props;
+const u = t(lang);
+---
+<div class="log__head t-mono" aria-hidden="true">
+  <span class="log__meta"><span>{u.date}</span><span>{u.column}</span></span>
+  <span>{u.entry}</span>
+  <span class="log__src">{u.platform}</span>
+</div>
+<ol class="log">
+  {entries.map((e) => {
+    const col = COLUMNS[e.data.column];
+    const date = isoDate(e.data.date);
+    return (
+      <li>
+        <span class="log__meta">
+          {date ? <time class="log__date t-mono" datetime={date}>{date}</time> : <span class="log__date t-mono">{e.data.year ? String(e.data.year) : '—'}</span>}
+          <span class="log__col t-mono">{col.n} {col.name[lang]}</span>
+        </span>
+        <span class="log__title">
+          <a href={entryPath(e)}>
+            {e.data.originalTitle && <span lang="zh-Hans">{e.data.originalTitle} </span>}
+            {e.data.originalTitle && lang === 'zh' ? '' : e.data.title}
+            {e.data.subtitle && lang === 'en' && !e.data.originalTitle ? `: ${e.data.subtitle}` : ''}
+            {e.data.subtitle && lang === 'zh' && !e.data.originalTitle ? `：${e.data.subtitle}` : ''}
+          </a>
+        </span>
+        <span class="log__src t-mono">{platformLabel(e, lang, u.thisSite)}</span>
+      </li>
+    );
+  })}
+</ol>

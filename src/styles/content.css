@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Long-form content: work pages and notes (MDX bodies).
+   Reading column: bay B to E; text measure capped at about 38em.
+   ========================================================================== */
+
+/* Cover plate under the hero: the main drawing on the sheet, A to E. */
+.cover { margin-top: clamp(56px, 5.5vw, 88px); }
+.cover .fig { grid-column: 1 / -1; min-width: 0; }
+
+.prose { font-size: clamp(15.5px, 0.22vw + 14.8px, 17px); }
+.prose > p, .prose > ul, .prose > ol, .prose > h3, .prose > h4, .prose > blockquote { max-width: 38em; }
+.prose > * + * { margin-top: 0.95em; }
+.prose > h3 {
+  margin-top: clamp(44px, 4vw, 64px);
+  font-size: clamp(21px, 1.7vw, 26px); line-height: 1.2; letter-spacing: -0.004em;
+}
+:root:lang(zh) .prose > h3 { letter-spacing: 0.06em; line-height: 1.4; }
+.prose > h3 + * { margin-top: 12px; }
+.prose > h3:first-child { margin-top: 0; }
+.prose > h4 { font-family: var(--font-mono); font-size: var(--fs-mono); color: var(--graphite); letter-spacing: 0.02em; margin-top: 28px; }
+.prose a { text-decoration-color: var(--rule); }
+.prose a:hover { text-decoration-color: currentColor; }
+.prose ul { list-style: square; padding-left: 1.2em; }
+.prose ol { list-style: decimal; padding-left: 1.4em; }
+.prose li + li { margin-top: 0.35em; }
+.prose li::marker { color: var(--graphite); }
+.prose blockquote {
+  font-family: var(--f-head); font-style: italic; font-weight: 300;
+  font-size: clamp(19px, 1.5vw, 22px); line-height: 1.38;
+  border-left: 1px solid var(--ink); padding-left: 18px;
+}
+:root:lang(zh) .prose blockquote { font-style: normal; font-weight: 400; letter-spacing: 0.04em; line-height: 1.7; }
+.prose .lead { font-family: var(--f-head); font-weight: 300; font-size: clamp(19px, 1.55vw, 23px); line-height: 1.42; max-width: 32em; }
+:root:lang(zh) .prose .lead { font-weight: 400; font-size: clamp(18px, 1.4vw, 21px); letter-spacing: 0.03em; line-height: 1.75; }
+.prose .method { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.02em; color: var(--graphite); }
+.prose .method b { color: var(--ink); font-weight: 500; }
+
+/* Figures inside prose get room above and below. */
+.prose > .fig, .prose > .frames, .prose > .pair, .prose > .feature { margin-top: clamp(32px, 3vw, 48px); }
+.prose > .fig + *, .prose > .frames + *, .prose > .pair + *, .prose > .feature + * { margin-top: clamp(28px, 2.6vw, 40px); }
+.prose > .feature + .feature { margin-top: clamp(36px, 3.4vw, 56px); }
+
+/* Two-up grid of frames (key frames, comparisons). */
+.frames, .pair {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--g); row-gap: clamp(28px, 3vw, 44px);
+  align-items: start;
+}
+.frames .fig__cap, .pair .fig__cap { max-width: none; }
+
+/* Feature row: figure beside its text, text level with the top of the plate. */
+.feature {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+  column-gap: var(--g); align-items: start;
+}
+.feature__text { padding-top: 30px; min-width: 0; }
+.feature__text h3 { font-size: clamp(21px, 1.7vw, 25px); line-height: 1.2; margin-bottom: 10px; }
+:root:lang(zh) .feature__text h3 { letter-spacing: 0.06em; line-height: 1.4; }
+.feature__text p { font-size: 15.5px; line-height: 1.62; max-width: 30em; }
+:root:lang(zh) .feature__text p { line-height: 1.9; }
+.feature__text p + p { margin-top: 10px; }
+.feature__n { color: var(--graphite); margin-bottom: 8px; }
+
+/* Video plate beside a text link. */
+.video__links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; }
+
+@media (max-width: 1099px) {
+  .feature { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+}
+@media (max-width: 719px) {
+  .frames, .pair { grid-template-columns: minmax(0, 1fr); }
+  .feature { grid-template-columns: minmax(0, 1fr); }
+  .feature__text { padding-top: 18px; }
+}

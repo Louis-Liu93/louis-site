@@ -1,0 +1,43 @@
+---
+/**
+ * Placeholder frame for an image that does not exist yet. Shows what will go
+ * here; never pretends to be the real image.
+ *
+ *   <PlaceholderPlate n={1} replaceWith="a fixed-camera frame from the film ..." />
+ */
+import RidgeDrawing from './RidgeDrawing.astro';
+import { t } from '@/i18n/ui';
+import { langFromUrl } from '@/lib/lang';
+
+interface Props {
+  n?: number;
+  /** What the real image should be. Shown in the caption. */
+  replaceWith: string;
+  /** Suggested ratio, shown in the strip. 16:9 is the only drawn ratio for now. */
+  ratio?: '16:9';
+  format?: string;
+  class?: string;
+}
+const { n, replaceWith, format } = Astro.props;
+const lang = langFromUrl(Astro.url);
+const u = t(lang);
+---
+<figure class:list={['fig', Astro.props.class]}>
+  <div class="strip" aria-hidden="true">
+    <span class="dim v-sheet"><span class="dim__line"></span><span class="dim__v">16 : 9</span></span>
+    <span class="ratio v-screen"><span class="ratio__v">16:9<span>{format ?? (lang === 'zh' ? '高清' : 'HD')}</span></span></span>
+  </div>
+  <div class="plate plate--169">
+    <RidgeDrawing />
+    <span class="ov ov--guide" aria-hidden="true"></span>
+    <span class="ov ov--corners" aria-hidden="true"></span>
+    {n !== undefined && (
+      <span class="chip chip--tl t-mono"><span class="v-sheet">{u.fig} {n}</span><span class="v-screen">{u.shot} {String(n).padStart(2, '0')}</span></span>
+    )}
+    <span class="chip chip--tr t-mono"><span class="v-sheet">{u.diagram}</span><span class="v-screen">{u.diagramScreen}</span></span>
+    <span class="stamp">{u.placeholder}</span>
+  </div>
+  <figcaption class="fig__cap t-mono">
+    <b>{u.placeholderLabel}</b> {lang === 'zh' ? `待替换为：${replaceWith}` : `Replace with: ${replaceWith}`}
+  </figcaption>
+</figure>

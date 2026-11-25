@@ -1,0 +1,36 @@
+---
+# DRAFT. Not built, listed or put in the sitemap until `draft` is false.
+# Preview locally with: SHOW_DRAFTS=1 npm run dev
+# Before publishing: add real frames (images/<name>-light.jpg and -dark.jpg if needed),
+# a cover, the film link, and confirm the facts listed in CONTENT-REVIEW.md.
+title: "Shuang Jiazi"
+originalTitle: "《双甲子》"
+summary: "A film for the 120th anniversary of Xiamen No.1 High School."
+cardNotes:
+  - "Fixed camera positions, the outline of Wanshi Mountain and the direction of light keep the space continuous across the decades."
+column: storytelling
+lang: en
+draft: true
+tags: ["architectural film", "Xiamen No.1 High School", "Wanshi Mountain"]
+featured: 2
+order: 20
+placeholder: "a fixed-camera frame from the film with the Wanshi Mountain outline in view. Suggested ratio 16:9."
+---
+import { Section, PlaceholderPlate, Frames } from '@/components/mdx';
+
+<Section title="Summary" id="summary">
+
+《双甲子》 (Shuang Jiazi) is a film for the 120th anniversary of Xiamen No.1 High School.
+
+Fixed camera positions, the outline of Wanshi Mountain and the direction of light keep the space continuous across the decades.
+
+</Section>
+
+<Section title="Frames" id="frames" note="Placeholders">
+
+<Frames>
+  <PlaceholderPlate n={2} replaceWith="a second frame from the same camera position, in another decade. Suggested ratio 16:9." />
+  <PlaceholderPlate n={3} replaceWith="a frame where the direction of light carries across the cut. Suggested ratio 16:9." />
+</Frames>
+
+</Section>

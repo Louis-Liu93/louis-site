@@ -1,0 +1,87 @@
+---
+/**
+ * Everything in <head>: title, description, canonical, hreflang, Open Graph,
+ * Twitter card, feeds, theme restore and JSON-LD.
+ */
+import { site } from '@/site.config';
+import { HTML_LANG, OG_LOCALE, localePath, otherLang, type Lang } from '@/i18n/ui';
+import { absolute, graph, personNode, websiteNode } from '@/lib/seo';
+import type { PictureSet } from '@/lib/images';
+import cjkFonts from '@/styles/fonts-cjk.css?url';
+
+export interface OgImage {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Path without the language prefix, e.g. "/about/". Both languages share it. */
+  path: string;
+  ogImage: OgImage;
+  ogType?: 'website' | 'article' | 'profile';
+  jsonld?: object[];
+  noindex?: boolean;
+  /** Priority image with one source per theme; preloaded for the active theme. */
+  preload?: { light: PictureSet; dark?: PictureSet };
+}
+
+const { lang, title, description, path, ogImage, ogType = 'website', jsonld = [], noindex = false, preload } = Astro.props;
+
+const urls = { en: absolute(localePath('en', path)), zh: absolute(localePath('zh', path)) };
+const canonical = urls[lang];
+const nodes = [personNode(lang), websiteNode(lang), ...jsonld];
+const rss = localePath(lang, '/rss.xml');
+
+/* Theme restore runs before first paint. If the page has a dual-source
+   priority image, the same script preloads the source for the active theme. */
+const preloadData = preload
+  ? {
+      l: { s: preload.light.avif, z: preload.light.sizes },
+      d: preload.dark ? { s: preload.dark.avif, z: preload.dark.sizes } : null,
+    }
+  : null;
+const themeScript = `(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("yl-theme")}catch(e){}if(t==="light"||t==="dark")r.setAttribute("data-theme",t);var p=${JSON.stringify(preloadData)};if(p){var k=t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");var s=k==="dark"&&p.d?p.d:p.l;var l=document.createElement("link");l.rel="preload";l.as="image";l.type="image/avif";l.setAttribute("imagesrcset",s.s);l.setAttribute("imagesizes",s.z);l.setAttribute("fetchpriority","high");document.head.appendChild(l)}})();`;
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex" />}
+{!noindex && <link rel="canonical" href={canonical} />}
+{!noindex && <link rel="alternate" hreflang={HTML_LANG.en} href={urls.en} />}
+{!noindex && <link rel="alternate" hreflang={HTML_LANG.zh} href={urls.zh} />}
+{!noindex && <link rel="alternate" hreflang="x-default" href={urls.en} />}
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#E8EAE6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#12191B" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preload" as="style" href={cjkFonts} onload="this.onload=null;this.rel='stylesheet'" />
+<noscript><link rel="stylesheet" href={cjkFonts} /></noscript>
+<link rel="alternate" type="application/rss+xml" title={lang === 'zh' ? `${site.nameZh} · RSS` : `${site.name} · RSS`} href={rss} />
+<meta name="author" content={site.name} />
+
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content={lang === 'zh' ? `${site.nameZh} ${site.name}` : site.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+{!noindex && <meta property="og:url" content={canonical} />}
+<meta property="og:locale" content={OG_LOCALE[lang]} />
+<meta property="og:locale:alternate" content={OG_LOCALE[otherLang(lang)]} />
+<meta property="og:image" content={absolute(ogImage.src)} />
+<meta property="og:image:width" content={String(ogImage.width)} />
+<meta property="og:image:height" content={String(ogImage.height)} />
+<meta property="og:image:alt" content={ogImage.alt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={absolute(ogImage.src)} />
+<meta name="twitter:image:alt" content={ogImage.alt} />
+
+<script is:inline set:html={themeScript} />
+<noscript><style>.seg--theme { display: none !important; }</style></noscript>
+<script type="application/ld+json" set:html={JSON.stringify(graph(nodes)).replace(/</g, '\\u003c')} />

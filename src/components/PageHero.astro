@@ -1,0 +1,38 @@
+---
+/**
+ * Hero for inner pages: the heading block in bays A–D and the drawing title
+ * block in bay D–E. Extra hero content (subtitle, flags, quote) goes in the
+ * default slot under the heading.
+ */
+import TitleBlock, { type TbRow } from './TitleBlock.astro';
+import type { Lang } from '@/i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  /** Use the Latin display face for a Latin title on a Chinese page. */
+  latinTitle?: boolean;
+  /** lang attribute for a heading in the other language, e.g. a Chinese title on an English page. */
+  titleLang?: string;
+  kicker?: { text: string; href?: string };
+  lede?: string;
+  rows: TbRow[];
+  sheet: string;
+  sheetTitle: string;
+  /** "statement" uses the large home-page size. */
+  size?: 'page' | 'statement';
+  tbLabel?: string;
+}
+const { lang, title, latinTitle = false, titleLang, kicker, lede, rows, sheet, sheetTitle, size = 'page', tbLabel } = Astro.props;
+---
+<section class:list={['hero grid', { 'hero--page': size === 'page' }]} aria-labelledby="page-title">
+  <div class="hero__text">
+    {kicker && (
+      <p class="hero__kicker t-mono">{kicker.href ? <a href={kicker.href}>{kicker.text}</a> : kicker.text}</p>
+    )}
+    <h1 id="page-title" lang={titleLang} class:list={[{ 'h-latin': latinTitle }]}>{title}</h1>
+    {lede && <p class="hero__lede">{lede}</p>}
+    <slot />
+  </div>
+  <TitleBlock lang={lang} rows={rows} sheet={sheet} title={sheetTitle} label={tbLabel} />
+</section>

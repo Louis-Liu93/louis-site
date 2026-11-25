@@ -1,0 +1,110 @@
+---
+/** Home: the approved sample, with selected work and Latest built from the content collections. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import TitleBlock from '@/components/TitleBlock.astro';
+import Section from '@/components/Section.astro';
+import WorkCard from '@/components/WorkCard.astro';
+import PracticeLines from '@/components/PracticeLines.astro';
+import LatestLog from '@/components/LatestLog.astro';
+import Platforms from '@/components/Platforms.astro';
+import { site } from '@/site.config';
+import { localePath, t, type Lang } from '@/i18n/ui';
+import { featuredEntries, latestEntries } from '@/lib/content';
+import { SIZES, assertSameRatio, pictureSet, type PictureSet } from '@/lib/images';
+import { pageOg } from '@/lib/og';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = t(lang);
+
+const featured = await featuredEntries(lang);
+const latest = await latestEntries(lang, 8);
+
+const lead = featured[0]?.data.cover;
+let leadSets: { light: PictureSet; dark?: PictureSet } | undefined;
+if (lead) {
+  assertSameRatio(lead.light, lead.dark, 'home lead');
+  leadSets = {
+    light: await pictureSet(lead.light, SIZES.lead),
+    dark: lead.dark ? await pictureSet(lead.dark, SIZES.lead) : undefined,
+  };
+}
+const og = await pageOg(lang, lead?.light, lead?.alt);
+
+const copy = {
+  en: {
+    title: `${site.name} (${site.nameZh}) · Architect in Dubai`,
+    description:
+      'Yizhou Liu (刘奕舟) is an architect in Dubai. He uses design judgement, computation and film to make architecture clear. Design, Computation, Storytelling and Notes, in English and Chinese.',
+    h1: ['I make architecture clear', 'with design judgement,', 'computation and film.'],
+    latestEmpty: 'Nothing published yet.',
+  },
+  zh: {
+    title: `${site.nameZh} ${site.name} · 迪拜建筑师`,
+    description:
+      '刘奕舟（Yizhou Liu），在迪拜工作的建筑师，用设计判断、计算方法和影片把建筑讲清楚。设计、计算、叙事、笔记四个栏目，中英双语。',
+    h1: ['我用设计判断、', '计算方法和影片，', '把建筑讲清楚。'],
+    latestEmpty: '暂时还没有内容。',
+  },
+}[lang];
+---
+<BaseLayout
+  lang={lang}
+  title={copy.title}
+  description={copy.description}
+  path="/"
+  ogImage={og}
+  preload={leadSets?.dark ? leadSets : undefined}
+>
+  <section class="hero grid" aria-labelledby="hero-title">
+    <div class="hero__text">
+      <h1 id="hero-title">
+        {copy.h1.map((l, i) => <><span class="ln">{l}</span>{i < copy.h1.length - 1 && lang === 'en' ? ' ' : ''}</>)}
+      </h1>
+    </div>
+    <TitleBlock
+      lang={lang}
+      sheet="00"
+      title={u.index}
+      rows={[
+        { k: u.name, v: site.name, zh: site.nameZh },
+        { k: u.practice, v: u.practiceValue },
+        { k: u.experience, v: lang === 'zh' ? 'NBBJ Shanghai、Killa Design' : 'NBBJ Shanghai, Killa Design' },
+        { k: u.creator, v: site.creatorName, zh: site.creatorNameZh, sub: u.creatorValue },
+      ]}
+    />
+  </section>
+
+  <Section title={u.selectedWork} id="work" note={u.works(featured.length)} full prose={false} bodyClass="works">
+    {featured.map((entry, i) => (
+      <WorkCard
+        entry={entry}
+        lang={lang}
+        variant={i === 0 ? 1 : 2}
+        n={i + 1}
+        priority={i === 0}
+        sets={i === 0 ? leadSets : undefined}
+      />
+    ))}
+  </Section>
+
+  <section class="sec grid" aria-labelledby="practice-title">
+    <header class="sec__head">
+      <h2 id="practice-title">{u.practiceLines}</h2>
+      <p class="sec__note t-mono">{u.practiceNote}</p>
+    </header>
+    <PracticeLines lang={lang} />
+  </section>
+
+  <Section title={u.latest} id="latest" note={[u.latestNote, `[RSS](${localePath(lang, '/rss.xml')})`]} prose={false}>
+    {latest.length ? <LatestLog lang={lang} entries={latest} /> : <p class="empty">{copy.latestEmpty}</p>}
+  </Section>
+
+  <section class="sec grid" id="platforms" aria-labelledby="platforms-title">
+    <header class="sec__head">
+      <h2 id="platforms-title">{u.platforms}</h2>
+      <p class="sec__note t-mono">{u.platformsNote}</p>
+    </header>
+    <Platforms lang={lang} />
+  </section>
+</BaseLayout>

@@ -1,0 +1,75 @@
+---
+/**
+ * A work on a list (home "Selected work", column pages): plate in bays A–D or
+ * B–D, text in bay D–E level with the top of the plate.
+ */
+import Plate from './Plate.astro';
+import PlaceholderPlate from './PlaceholderPlate.astro';
+import { localePath, t, type Lang } from '@/i18n/ui';
+import { COLUMNS } from '@/lib/columns';
+import { displayTitle, entryPath, inlineLinks, type Entry } from '@/lib/content';
+import type { PictureSet } from '@/lib/images';
+
+interface Props {
+  entry: Entry;
+  lang: Lang;
+  /** 1 = lead plate (A–D); 2 = secondary plate (B–D). */
+  variant: 1 | 2;
+  n: number;
+  priority?: boolean;
+  sets?: { light: PictureSet; dark?: PictureSet };
+  /** Heading level for the title. */
+  level?: 2 | 3;
+}
+const { entry, lang, variant, n, priority = false, sets, level = 3 } = Astro.props;
+const d = entry.data;
+const u = t(lang);
+const col = COLUMNS[d.column];
+const href = entryPath(entry);
+const titleId = `w-${entry.id.replace(/[^a-z0-9]+/gi, '-')}`;
+const latinTitle = !/[㐀-鿿]/.test(d.title);
+const H = level === 2 ? 'h2' : 'h3';
+---
+<article class:list={['work grid', `work--${variant}`]} aria-labelledby={titleId}>
+  {d.cover ? (
+    <Plate
+      light={d.cover.light}
+      dark={d.cover.dark}
+      alt={d.cover.alt}
+      altDark={d.cover.altDark}
+      n={n}
+      format={d.cover.format}
+      title={d.cover.title}
+      titleDark={d.cover.titleDark}
+      caption={d.cover.caption}
+      captionDark={d.cover.captionDark}
+      size={variant === 1 ? 'lead' : 'second'}
+      href={href}
+      priority={priority}
+      sets={sets}
+    />
+  ) : (
+    <PlaceholderPlate n={n} replaceWith={d.placeholder ?? ''} />
+  )}
+  <div class="work__text">
+    <p class="work__meta t-mono"><a href={localePath(lang, `/${col.id}/`)}>{col.n} {col.name[lang]}</a></p>
+    <H id={titleId} class:list={[{ 'h-title': latinTitle && !d.originalTitle }]}>
+      <a href={href}>
+        {d.originalTitle ? <span class="zh-title" lang="zh-Hans">{d.originalTitle}</span> : displayTitle(d.title)}
+      </a>
+    </H>
+    {d.subtitle && <p class="subtitle">{d.subtitle}</p>}
+    {(d.flags.length > 0 || d.status === 'wip' || d.draft) && (
+      <p class="flags">
+        {d.flags.map((f) => <span class="flag">{f}</span>)}
+        {d.status === 'wip' && <span class="flag flag--wip">{u.status.wip}</span>}
+        {d.draft && <span class="flag flag--draft">{u.draft}</span>}
+      </p>
+    )}
+    {d.quote && <p class="prop">{d.quote}</p>}
+    <p class="desc">
+      {d.originalTitle && lang === 'en' && <span class="translit">{d.title}. </span>}{d.summary}
+    </p>
+    {d.cardNotes.map((note) => <p class="desc" set:html={inlineLinks(note)} />)}
+  </div>
+</article>

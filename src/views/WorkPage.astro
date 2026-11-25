@@ -1,0 +1,151 @@
+---
+/**
+ * A work or a note: hero with title block, cover plate, the MDX body,
+ * credits, and a pager within its column.
+ */
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Plate from '@/components/Plate.astro';
+import PlaceholderPlate from '@/components/PlaceholderPlate.astro';
+import Section from '@/components/Section.astro';
+import Pager from '@/components/Pager.astro';
+import type { TbRow } from '@/components/TitleBlock.astro';
+import { site } from '@/site.config';
+import { localePath, t } from '@/i18n/ui';
+import { COLUMNS } from '@/lib/columns';
+import { columnEntries, displayTitle as tidy, entryPath, sheetNumber, slugOf, type Entry } from '@/lib/content';
+import { SIZES, assertSameRatio, pictureSet, type PictureSet } from '@/lib/images';
+import { pageOg } from '@/lib/og';
+import { absolute, breadcrumbNode, creativeWorkNode } from '@/lib/seo';
+
+interface Props { entry: Entry }
+const { entry } = Astro.props;
+const d = entry.data;
+const lang = d.lang;
+const u = t(lang);
+const col = COLUMNS[d.column];
+const colPath = localePath(lang, `/${col.id}/`);
+const path = `/${col.id}/${slugOf(entry)}/`;
+const { Content } = await render(entry);
+
+const sheet = await sheetNumber(entry);
+let sets: { light: PictureSet; dark?: PictureSet } | undefined;
+if (d.cover) {
+  assertSameRatio(d.cover.light, d.cover.dark, `${entry.id} cover`);
+  sets = {
+    light: await pictureSet(d.cover.light, SIZES.full),
+    dark: d.cover.dark ? await pictureSet(d.cover.dark, SIZES.full) : undefined,
+  };
+}
+const og = await pageOg(lang, d.cover?.light, d.cover?.alt);
+
+const rows: TbRow[] = [
+  { k: u.section, v: `${col.n} ${col.name[lang]}`, href: colPath },
+  ...(d.status ? [{ k: u.statusLabel, v: u.status[d.status] }] : []),
+  ...(d.year ? [{ k: u.year, v: String(d.year) }] : []),
+  ...d.facts,
+];
+
+const list = await columnEntries(lang, d.column);
+const i = list.findIndex((e) => e.id === entry.id);
+const label = (e: Entry) => e.data.shortTitle ?? e.data.originalTitle ?? e.data.title;
+const prev = i > 0 ? list[i - 1] : undefined;
+const next = i < list.length - 1 ? list[i + 1] : undefined;
+
+const displayTitle = d.originalTitle ?? d.title;
+const latin = !/[㐀-鿿]/.test(displayTitle);
+const pageTitle =
+  lang === 'zh'
+    ? `${displayTitle}${d.subtitle ? `：${d.subtitle}` : ''} · ${site.nameZh}`
+    : `${d.originalTitle ? `${d.title} ${d.originalTitle}` : d.title}${d.subtitle ? `, ${d.subtitle}` : ''} · ${site.name}`;
+
+const jsonld = [
+  creativeWorkNode(entry, entryPath(entry), absolute(og.src)),
+  breadcrumbNode([
+    { name: u.home, path: localePath(lang, '/') },
+    { name: col.name[lang], path: colPath },
+    { name: displayTitle, path: entryPath(entry) },
+  ]),
+];
+const credits = lang === 'zh' ? '署名' : 'Credits';
+/* Plain Markdown (.md) bodies have no Section components: wrap them in one. */
+const plainMarkdown = entry.filePath?.endsWith('.md') ?? false;
+---
+<BaseLayout
+  lang={lang}
+  title={pageTitle}
+  description={d.description ?? d.summary}
+  path={path}
+  ogImage={og}
+  ogType="article"
+  jsonld={jsonld}
+  noindex={d.draft}
+  preload={sets?.dark ? sets : undefined}
+  current={col.id}
+>
+  <PageHero
+    lang={lang}
+    title={tidy(displayTitle)}
+    latinTitle={latin}
+    titleLang={d.originalTitle && lang === 'en' ? 'zh-Hans' : undefined}
+    kicker={{ text: `${col.n} ${col.name[lang]}`, href: colPath }}
+    rows={rows}
+    sheet={sheet}
+    sheetTitle={label(entry)}
+    tbLabel={lang === 'zh' ? '图签' : 'Title block'}
+  >
+    {d.originalTitle && lang === 'en' && <p class="hero__sub translit">{d.title}</p>}
+    {d.subtitle && <p class="hero__sub">{d.subtitle}</p>}
+    {(d.flags.length > 0 || d.status === 'wip' || d.draft) && (
+      <p class="flags">
+        {d.flags.map((f) => <span class="flag">{f}</span>)}
+        {d.status === 'wip' && <span class="flag flag--wip">{u.status.wip}</span>}
+        {d.draft && <span class="flag flag--draft">{u.draft}</span>}
+      </p>
+    )}
+    {d.quote && <p class="prop">{d.quote}</p>}
+  </PageHero>
+
+  {d.cover && sets && (
+    <div class="cover grid">
+      <Plate
+        light={d.cover.light}
+        dark={d.cover.dark}
+        alt={d.cover.alt}
+        altDark={d.cover.altDark}
+        n={1}
+        format={d.cover.format}
+        title={d.cover.title}
+        titleDark={d.cover.titleDark}
+        caption={d.cover.caption}
+        captionDark={d.cover.captionDark}
+        size="full"
+        priority
+        sets={sets}
+      />
+    </div>
+  )}
+  {!d.cover && d.placeholder && (
+    <div class="cover grid"><PlaceholderPlate n={1} replaceWith={d.placeholder} /></div>
+  )}
+
+  {plainMarkdown ? (
+    <Section title={lang === 'zh' ? '正文' : 'Text'} id="text"><Content /></Section>
+  ) : (
+    <Content />
+  )}
+
+  {d.credit && (
+    <Section title={credits} id="credits">
+      <p>{d.credit}</p>
+    </Section>
+  )}
+
+  <Pager
+    label={lang === 'zh' ? '同栏目翻页' : 'More in this section'}
+    prev={prev && { k: u.previous, t: label(prev), href: entryPath(prev), lang: prev.data.originalTitle ? 'zh-Hans' : undefined }}
+    up={{ k: u.section, t: `${col.n} ${col.name[lang]}`, href: colPath }}
+    next={next && { k: u.next, t: label(next), href: entryPath(next), lang: next.data.originalTitle ? 'zh-Hans' : undefined }}
+  />
+</BaseLayout>

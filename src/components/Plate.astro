@@ -1,0 +1,144 @@
+---
+/**
+ * One image slot on the sheet. Two sources, one per theme:
+ *   light  shown in the Sheet theme (and the only source if no dark is given)
+ *   dark   shown in the Screening theme; must share the light source's ratio
+ * CSS shows one and hides the other (display: none); both are lazy, so the
+ * hidden one is not downloaded. AVIF and WebP at several widths are generated
+ * at build time, with width/height set to prevent layout shift.
+ *
+ * Usage (MDX):
+ *   import still from './images/frame-01.jpg';
+ *   <Plate light={still} alt="..." n={2} format="still" title="The wall wakes" caption="..." />
+ */
+import type { ImageMetadata } from 'astro';
+import { t } from '@/i18n/ui';
+import { langFromUrl } from '@/lib/lang';
+import { SIZES, assertSameRatio, pictureSet, ratioLabel, zoomSrc, type PictureSet, type SizeKey } from '@/lib/images';
+
+interface Props {
+  light: ImageMetadata;
+  dark?: ImageMetadata;
+  alt: string;
+  altDark?: string;
+  /** Figure number: "Fig. n" on the sheet, "Shot 0n" in the screening room. */
+  n?: number;
+  /** Format label for the ratio strip, e.g. "render", "still", "model view". */
+  format?: string;
+  /** Bold lead of the caption. */
+  title?: string;
+  caption?: string;
+  titleDark?: string;
+  captionDark?: string;
+  /** Top-right chip, e.g. "Diagram, not to scale". */
+  label?: string;
+  labelDark?: string;
+  size?: SizeKey;
+  /** Open a larger image in a dialog (a plain link without JS). Default true. */
+  zoom?: boolean;
+  /** Link the plate to a page instead of zooming. */
+  href?: string;
+  /** First image on the page: fetched with high priority. */
+  priority?: boolean;
+  /** Dark-ground image used in both themes: mount it on a dark backing. */
+  matte?: boolean;
+  strip?: boolean;
+  class?: string;
+  /** Pre-computed sets (from the page, when the same image is also preloaded). */
+  sets?: { light: PictureSet; dark?: PictureSet };
+}
+
+const {
+  light, dark, alt, altDark, n, format, title, caption, titleDark, captionDark, label, labelDark,
+  size = 'body', zoom = true, href, priority = false, matte = false, strip = true, sets,
+} = Astro.props;
+const cls = Astro.props.class;
+
+const lang = langFromUrl(Astro.url);
+const u = t(lang);
+assertSameRatio(light, dark, alt);
+
+const sizes = SIZES[size];
+const lightSet = sets?.light ?? (await pictureSet(light, sizes));
+const darkSet = dark ? (sets?.dark ?? (await pictureSet(dark, sizes))) : undefined;
+const ratio = ratioLabel(light);
+
+const zoomable = zoom && !href;
+const zLight = zoomable ? await zoomSrc(light) : undefined;
+const zDark = zoomable && dark ? await zoomSrc(dark) : undefined;
+const zw = Math.min(light.width, 2400);
+const zh = Math.round((light.height * zw) / light.width);
+const dzw = dark ? Math.min(dark.width, 2400) : undefined;
+const dzh = dark && dzw ? Math.round((dark.height * dzw) / dark.width) : undefined;
+
+const figLabel = n !== undefined ? `${u.fig}${lang === 'zh' ? ' ' : ' '}${n}` : undefined;
+const shotLabel = n !== undefined ? `${u.shot} ${String(n).padStart(2, '0')}` : undefined;
+const zoomTitle = [figLabel, title].filter(Boolean).join(' · ');
+
+const both = !!dark;
+const loading = priority && !both ? 'eager' : 'lazy';
+const fetchpriority = priority ? 'high' : undefined;
+const Wrapper = zoomable || href ? 'a' : 'div';
+const wrapperAttrs = zoomable
+  ? {
+      href: zLight,
+      'data-zoom': '',
+      'data-zoom-light': zLight,
+      'data-zoom-dark': zDark,
+      'data-zoom-w': String(zw),
+      'data-zoom-h': String(zh),
+      'data-zoom-dark-w': dzw ? String(dzw) : undefined,
+      'data-zoom-dark-h': dzh ? String(dzh) : undefined,
+      'data-zoom-title': zoomTitle,
+      'data-zoom-caption': caption,
+    }
+  : href
+    ? { href, tabindex: '-1' }
+    : {};
+const hasDarkCaption = (titleDark ?? captionDark) !== undefined;
+---
+<figure class:list={['fig', cls]}>
+  {strip && (
+    <div class="strip" aria-hidden="true">
+      <span class="dim v-sheet"><span class="dim__line"></span><span class="dim__v">{ratio.sheet}</span></span>
+      <span class="ratio v-screen"><span class="ratio__v">{ratio.screen}{format && <span>{format}</span>}</span></span>
+    </div>
+  )}
+  <div class:list={['plate plate--img', { 'plate--matte': matte }]}>
+    <Wrapper class="plate__link" {...wrapperAttrs}>
+      <picture class:list={['plate__pic', { 'src-light': both }]}>
+        <source type="image/avif" srcset={lightSet.avif} sizes={sizes} />
+        <source type="image/webp" srcset={lightSet.webp} sizes={sizes} />
+        <img src={lightSet.fallback} width={light.width} height={light.height} alt={alt} loading={loading} decoding="async" fetchpriority={fetchpriority} />
+      </picture>
+      {dark && darkSet && (
+        <picture class="plate__pic src-dark">
+          <source type="image/avif" srcset={darkSet.avif} sizes={sizes} />
+          <source type="image/webp" srcset={darkSet.webp} sizes={sizes} />
+          <img src={darkSet.fallback} width={dark.width} height={dark.height} alt={altDark ?? alt} loading="lazy" decoding="async" fetchpriority={fetchpriority} />
+        </picture>
+      )}
+      {zoomable && <span class="vh">{u.enlargeHint}</span>}
+      {zoomable && <span class="chip chip--br t-mono" aria-hidden="true">{u.enlarge}</span>}
+    </Wrapper>
+    <span class="ov ov--corners" aria-hidden="true"></span>
+    {n !== undefined && (
+      <span class="chip chip--tl t-mono"><span class="v-sheet">{figLabel}</span><span class="v-screen">{shotLabel}</span></span>
+    )}
+    {label && (
+      <span class="chip chip--tr t-mono"><span class="v-sheet">{label}</span><span class="v-screen">{labelDark ?? label}</span></span>
+    )}
+  </div>
+  {(title || caption) && (
+    <figcaption class="fig__cap t-mono">
+      {hasDarkCaption ? (
+        <>
+          <span class="v-sheet">{title && <b>{title}</b>} {caption}</span>
+          <span class="v-screen">{(titleDark ?? title) && <b>{titleDark ?? title}</b>} {captionDark ?? caption}</span>
+        </>
+      ) : (
+        <>{title && <b>{title}</b>} {caption}</>
+      )}
+    </figcaption>
+  )}
+</figure>

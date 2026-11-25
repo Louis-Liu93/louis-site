@@ -1,0 +1,45 @@
+---
+/**
+ * An embedded video in a 16:9 frame, loaded lazily, with a plain text link
+ * beside it (the link is the fallback where the player is blocked).
+ */
+import { t } from '@/i18n/ui';
+import { langFromUrl } from '@/lib/lang';
+
+interface Props {
+  embedUrl: string;
+  url: string;
+  title: string;
+  n?: number;
+  caption?: string;
+  platform?: string;
+}
+const { embedUrl, url, title, n, caption, platform = 'Vimeo' } = Astro.props;
+const lang = langFromUrl(Astro.url);
+const u = t(lang);
+const watch = lang === 'zh' ? `在 ${platform} 观看` : `Watch on ${platform}`;
+---
+<figure class="fig">
+  <div class="strip" aria-hidden="true">
+    <span class="dim v-sheet"><span class="dim__line"></span><span class="dim__v">16 : 9</span></span>
+    <span class="ratio v-screen"><span class="ratio__v">16:9<span>{platform}</span></span></span>
+  </div>
+  <div class="plate plate--video">
+    <div class="plate__frame">
+      <iframe
+        src={embedUrl}
+        title={`${title} (${platform})`}
+        loading="lazy"
+        allow="fullscreen; picture-in-picture"
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+    </div>
+    <span class="ov ov--corners" aria-hidden="true"></span>
+    {n !== undefined && (
+      <span class="chip chip--tl t-mono"><span class="v-sheet">{u.fig} {n}</span><span class="v-screen">{u.shot} {String(n).padStart(2, '0')}</span></span>
+    )}
+  </div>
+  <figcaption class="fig__cap t-mono">
+    <b>{title}.</b> {caption} <a href={url}>{watch}</a>
+  </figcaption>
+</figure>

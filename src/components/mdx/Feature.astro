@@ -1,0 +1,23 @@
+---
+/**
+ * A figure with its text beside it (stacked on phones). Same props as Plate,
+ * plus `heading`; the children are the text.
+ *
+ *   <Feature light={eaves} alt="..." n={8} heading="Floating eaves">
+ *     Shade gives the residence its rhythm.
+ *   </Feature>
+ */
+import Plate from '../Plate.astro';
+import type { ComponentProps } from 'astro/types';
+
+type Props = ComponentProps<typeof Plate> & { heading: string; kicker?: string };
+const { heading, kicker, ...plate } = Astro.props;
+---
+<div class="feature">
+  <Plate {...plate} size={plate.size ?? 'feature'} />
+  <div class="feature__text">
+    {kicker && <p class="feature__n t-mono">{kicker}</p>}
+    <h3>{heading}</h3>
+    <slot />
+  </div>
+</div>

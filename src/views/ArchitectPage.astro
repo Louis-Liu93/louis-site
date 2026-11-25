@@ -1,0 +1,175 @@
+---
+/**
+ * /architect: the entry for recruiters in architectural design. Positioning,
+ * three columns that link to public work, professional work on request,
+ * contact, and the CV when one is configured.
+ * Restricted employer-project pages may live under /architect later, behind
+ * access control (see CLAUDE.md); none are built now.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Section from '@/components/Section.astro';
+import { site } from '@/site.config';
+import { localePath, t, type Lang } from '@/i18n/ui';
+import { COLUMNS } from '@/lib/columns';
+import { columnEntries, entryPath } from '@/lib/content';
+import { pageOg } from '@/lib/og';
+import { absolute, breadcrumbNode, PERSON_ID, WEBSITE_ID } from '@/lib/seo';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = t(lang);
+const og = await pageOg(lang);
+const L = (p: string) => localePath(lang, p);
+
+const computation = await columnEntries(lang, 'computation');
+const storytelling = await columnEntries(lang, 'storytelling');
+const design = await columnEntries(lang, 'design');
+const workLink = (e: (typeof design)[number]) => ({
+  href: entryPath(e),
+  text: e.data.originalTitle ?? e.data.title,
+  lang: e.data.originalTitle ? 'zh-Hans' : undefined,
+});
+
+/* All copy on this page is NEW unless noted; every line is in CONTENT-REVIEW.md. */
+const c = {
+  en: {
+    title: `For recruiters · ${site.name}`,
+    description:
+      'For recruiters in architectural design: Yizhou Liu, PRC Class 1 Registered Architect in Dubai. Design, computation and storytelling, with links to public work. Professional work on request.',
+    kicker: 'For recruiters',
+    h1: 'I design buildings, test them with computation and explain them on film.',
+    lede: 'I am a PRC Class 1 Registered Architect based in Dubai, with experience at NBBJ Shanghai and Killa Design. My work covers façade development, complete design packages for smaller buildings, computational workflows and architectural film.',
+    threeTitle: 'What I bring',
+    threeNote: 'Each column links to public work',
+    cols: [
+      {
+        key: 'Projects', col: COLUMNS.design,
+        p: ['Façade development and complete small-building packages, from plan through elevation and section.', 'Selected professional work is available on request.'],
+      },
+      {
+        key: 'Skills', col: COLUMNS.computation,
+        p: ['Parametric rules, controlled geometry and analytical motion.', 'I use parametric methods to compare options fast and to show why one of them holds.'],
+      },
+      {
+        key: 'Storytelling', col: COLUMNS.storytelling,
+        p: ['Film direction, camera and rhythm express how architecture is felt.'],
+      },
+    ],
+    proTitle: 'Professional work',
+    proCallout: 'Selected professional work is available on request.',
+    proText: 'Projects made for employers are not published on this site. Ask through LinkedIn for portfolio material.',
+    cv: 'Download CV',
+    showreel: 'Showreel on Vimeo',
+    more: 'More about me',
+  },
+  zh: {
+    title: `招聘方入口 · ${site.nameZh}`,
+    description:
+      '面向建筑设计岗位招聘方：刘奕舟，常驻迪拜的中国一级注册建筑师。设计、计算和叙事三个方向，附公开作品链接；职业项目资料可应要求提供。',
+    kicker: '招聘方入口',
+    h1: '我设计建筑，用计算检验它，再用影片把它讲清楚。',
+    lede: '我是常驻迪拜的中国一级注册建筑师，在 NBBJ 上海和 Killa Design 工作过。做过的工作包括立面深化、小型建筑的完整设计文件、计算化工作流程和建筑影片。',
+    threeTitle: '三个方向',
+    threeNote: '每一栏都链接到公开作品',
+    cols: [
+      {
+        key: '项目', col: COLUMNS.design,
+        p: ['立面深化，以及小型建筑从平面、立面到剖面的完整设计文件。', '职业项目资料可应要求提供。'],
+      },
+      {
+        key: '技能', col: COLUMNS.computation,
+        p: ['参数化规则、可控的几何和分析动画。', '我用参数化方法快速比较方案，说明哪一个成立、为什么成立。'],
+      },
+      {
+        key: '叙事', col: COLUMNS.storytelling,
+        p: ['用导演、机位和节奏，表达人在建筑里的感受。'],
+      },
+    ],
+    proTitle: '职业项目',
+    proCallout: '职业项目资料可应要求提供。',
+    proText: '为雇主完成的项目不在本站公开。需要作品集资料，请通过 LinkedIn 联系。',
+    cv: '下载简历',
+    showreel: 'Vimeo 上的作品集锦',
+    more: '关于我',
+  },
+}[lang];
+
+const linksFor = (id: string) => {
+  if (id === 'design') return design.map(workLink);
+  if (id === 'computation') return computation.map(workLink);
+  return [...storytelling.map(workLink), { href: site.showreel.url, text: c.showreel, lang: undefined }];
+};
+
+const jsonld = [
+  {
+    '@type': 'ProfilePage',
+    '@id': `${absolute(L('/architect/'))}#page`,
+    url: absolute(L('/architect/')),
+    name: c.title,
+    inLanguage: lang === 'zh' ? 'zh-Hans' : 'en',
+    isPartOf: { '@id': WEBSITE_ID },
+    mainEntity: { '@id': PERSON_ID },
+  },
+  breadcrumbNode([
+    { name: u.home, path: L('/') },
+    { name: u.recruit, path: L('/architect/') },
+  ]),
+];
+---
+<BaseLayout lang={lang} title={c.title} description={c.description} path="/architect/" ogImage={og} ogType="profile" jsonld={jsonld} current="architect">
+  <PageHero
+    lang={lang}
+    title={c.h1}
+    kicker={{ text: c.kicker }}
+    lede={c.lede}
+    sheet="06"
+    sheetTitle={u.recruit}
+    rows={[
+      { k: u.name, v: site.name, zh: site.nameZh },
+      { k: u.practice, v: u.practiceValue },
+      { k: u.experience, v: lang === 'zh' ? 'NBBJ Shanghai、Killa Design' : 'NBBJ Shanghai, Killa Design' },
+      { k: u.contact, v: u.contactVia, href: site.linkedin },
+    ]}
+  >
+    <p class="actions">
+      <a class="btn btn--solid" href={site.linkedin} rel="me">{u.contactVia}</a>
+      {site.cvPath && <a class="btn" href={site.cvPath}>{c.cv}</a>}
+    </p>
+  </PageHero>
+
+  <section class="sec grid" aria-labelledby="three-title">
+    <header class="sec__head">
+      <h2 id="three-title">{c.threeTitle}</h2>
+      <p class="sec__note t-mono">{c.threeNote}</p>
+    </header>
+    <div class="sec__body lines">
+      {c.cols.map((col) => (
+        <article class="line" aria-labelledby={`rc-${col.col.id}`}>
+          <p class="line__n t-mono">{col.col.n} {col.col.name[lang]}</p>
+          <h3 id={`rc-${col.col.id}`}>{col.key}</h3>
+          {col.p.map((p) => <p>{p}</p>)}
+          <ul class="line__links">
+            {linksFor(col.col.id).map((l) => (
+              <li><a href={l.href} lang={l.lang}>{l.text}</a></li>
+            ))}
+            <li><a href={L(`/${col.col.id}/`)}><span class="t-mono">{col.col.n}</span>{u.allIn(col.col.name[lang])}</a></li>
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <Section title={c.proTitle} id="professional">
+    <div class="callout"><p>{c.proCallout}</p></div>
+    <p>{c.proText}</p>
+    <p class="actions">
+      <a class="btn" href={site.linkedin} rel="me">{u.contactVia}</a>
+      {site.email && <a class="btn" href={`mailto:${site.email}`}>{site.email}</a>}
+      {site.cvPath && <a class="btn" href={site.cvPath}>{c.cv}</a>}
+      <a class="btn" href={L('/about/')}>{c.more}</a>
+    </p>
+  </Section>
+
+
+</BaseLayout>

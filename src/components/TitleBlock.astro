@@ -1,0 +1,48 @@
+---
+/**
+ * The drawing title block: a hatched (sheet) or slate (screening) band,
+ * labelled rows, and a foot with the sheet number and the sheet title.
+ */
+import { t, type Lang } from '@/i18n/ui';
+
+export interface TbRow {
+  k: string;
+  v: string;
+  /** Chinese name shown beside a Latin value, e.g. 刘奕舟. */
+  zh?: string;
+  /** Second line in graphite. */
+  sub?: string;
+  href?: string;
+}
+interface Props {
+  lang: Lang;
+  rows: TbRow[];
+  sheet: string;
+  title: string;
+  label?: string;
+}
+const { lang, rows, sheet, title, label } = Astro.props;
+const u = t(lang);
+---
+<aside class="tb" aria-label={label ?? u.profile}>
+  <div class="tb__band" aria-hidden="true"><span class="band band--hatch"></span><span class="band band--slate"></span></div>
+  <dl>
+    {rows.map((r) => (
+      <div class="tb__row">
+        <dt>{r.k}</dt>
+        <dd>
+          {r.href ? <a href={r.href}>{r.v}</a> : r.v}
+          {r.zh && <span class="tb__zh" lang="zh-Hans">{r.zh}</span>}
+          {r.sub && <span class="sub">{r.sub}</span>}
+        </dd>
+      </div>
+    ))}
+  </dl>
+  <div class="tb__foot">
+    <p class="tb__no">
+      <span class="tb__k"><span class="v-sheet">{u.sheetNo}</span><span class="v-screen">{u.reel}</span></span>
+      <span class:list={['tb__big', { 'tb__big--long': sheet.length > 3 }]}>{sheet}</span>
+    </p>
+    <p class="tb__title">{title}</p>
+  </div>
+</aside>

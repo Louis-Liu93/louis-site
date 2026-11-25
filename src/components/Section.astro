@@ -1,0 +1,39 @@
+---
+/**
+ * A section of the sheet: a heavy rule, the title in bay A, the body in bays B–E.
+ * Use it in pages and in MDX (as <Section title="...">markdown</Section>).
+ */
+interface Props {
+  title: string;
+  /** Short graphite notes under the title (mono). Plain text or [text](url) links. */
+  note?: string | string[];
+  id?: string;
+  /** Body spans A–E under the title instead of B–E beside it. */
+  full?: boolean;
+  /** Body is long-form text (adds prose rhythm). Default true. */
+  prose?: boolean;
+  bodyClass?: string;
+  /** Render the body as this element, e.g. "ul". */
+  as?: 'div' | 'ul';
+}
+const { title, note, id, full = false, prose = true, bodyClass, as: Body = 'div' } = Astro.props;
+const notes = note === undefined ? [] : Array.isArray(note) ? note : [note];
+const ascii = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const hash = [...title].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(36);
+const headId = `${id ?? (ascii || `s-${hash}`)}-title`;
+const linkify = (s: string) =>
+  s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
+---
+<section class="sec grid" id={id} aria-labelledby={headId}>
+  <header class="sec__head">
+    <h2 id={headId}>{title}</h2>
+    {notes.map((n) => <p class="sec__note t-mono" set:html={linkify(n)} />)}
+    <slot name="head" />
+  </header>
+  <Body class:list={['sec__body', { 'sec__body--full': full, prose }, bodyClass]}>
+    <slot />
+  </Body>
+</section>

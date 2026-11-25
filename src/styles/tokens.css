@@ -1,0 +1,84 @@
+/* ==========================================================================
+   Design tokens. Copied from the approved homepage sample; do not redesign.
+   Layout: one drawing sheet. A 12-column grid read as four structural bays
+   between axes A–E; section titles sit in bay A, content runs B–E.
+   ========================================================================== */
+:root {
+  --paper: #E8EAE6;     /* limestone sheet */
+  --wash: #DCE0DC;      /* plate and poché fill */
+  --ink: #1A2326;       /* drawing ink */
+  --graphite: #566265;  /* secondary text and annotation */
+  --rule: #A6AFAE;      /* hairlines and axes */
+  --celadon: #357062;   /* the single accent, a celadon glaze */
+  --draw-line: var(--ink); /* main line in placeholder drawings */
+
+  --font-display: "Source Serif 4 Variable", "Source Serif 4", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+  --font-display-zh: "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+  --font-sans: "IBM Plex Sans", "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --font-sans-zh: "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", "Noto Sans Mono CJK SC", "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --f-head: var(--font-display);
+  --f-text: var(--font-sans);
+
+  /* Annotation vocabulary: the sheet speaks in figures and dimensions,
+     the screening room in shots and frame guides. */
+  --sheet: inline;
+  --sheet-b: block;
+  --screen: none;
+  --screen-b: none;
+  --bubble: 50%;
+
+  --maxw: 1280px;
+  --m: clamp(16px, 4.4vw, 80px);
+  --g: clamp(16px, 2.2vw, 32px);
+  --bay: calc((100% - 3 * var(--g)) / 4);
+  --fs-mono: 12px;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12191B;
+    --wash: #182124;
+    --ink: #DCE3DF;
+    --graphite: #93A19D;
+    --rule: #3A4648;
+    --celadon: #8CC2B0;
+    --draw-line: var(--celadon);
+    --sheet: none;
+    --sheet-b: none;
+    --screen: inline;
+    --screen-b: block;
+    --bubble: 1px;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #12191B;
+  --wash: #182124;
+  --ink: #DCE3DF;
+  --graphite: #93A19D;
+  --rule: #3A4648;
+  --celadon: #8CC2B0;
+  --draw-line: var(--celadon);
+  --sheet: none;
+  --sheet-b: none;
+  --screen: inline;
+  --screen-b: block;
+  --bubble: 1px;
+  color-scheme: dark;
+}
+
+:root:lang(zh) {
+  --f-head: var(--font-display-zh);
+  --f-text: var(--font-sans-zh);
+}
+
+/* Theme-specific annotation: one of each pair is shown. */
+.v-sheet { display: var(--sheet); }
+.v-screen { display: var(--screen); }
+.v-sheet-b { display: var(--sheet-b); }
+.v-screen-b { display: var(--screen-b); }

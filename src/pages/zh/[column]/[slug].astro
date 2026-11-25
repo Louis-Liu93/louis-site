@@ -1,0 +1,11 @@
+---
+import WorkPage from '@/views/WorkPage.astro';
+import { entriesFor, slugOf } from '@/lib/content';
+
+export async function getStaticPaths() {
+  const list = await entriesFor('zh');
+  return list.map((entry) => ({ params: { column: entry.data.column, slug: slugOf(entry) }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<WorkPage entry={entry} />

@@ -1,0 +1,8 @@
+/* Latin faces: loaded with the page CSS. Weights used: Plex Sans 400/500,
+   Plex Mono 400/500, Source Serif 4 (variable, roman and italic). */
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource-variable/source-serif-4/opsz.css';
+@import '@fontsource-variable/source-serif-4/opsz-italic.css';

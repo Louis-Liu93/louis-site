@@ -1,0 +1,22 @@
+---
+/** Previous / up / next links at the end of a page, set like a drawing-register line. */
+interface Link { k: string; t: string; href: string; lang?: string }
+interface Props {
+  prev?: Link;
+  up?: Link;
+  next?: Link;
+  label: string;
+}
+const { prev, up, next, label } = Astro.props;
+---
+<nav class="pager grid" aria-label={label}>
+  <div class="pager__cell">
+    {prev && <a href={prev.href} rel="prev"><span class="pager__k t-mono">{prev.k}</span><span class="pager__t" lang={prev.lang}>{prev.t}</span></a>}
+  </div>
+  <div class="pager__cell">
+    {up && <a href={up.href}><span class="pager__k t-mono">{up.k}</span><span class="pager__t">{up.t}</span></a>}
+  </div>
+  <div class="pager__cell">
+    {next && <a href={next.href} rel="next"><span class="pager__k t-mono">{next.k}</span><span class="pager__t" lang={next.lang}>{next.t}</span></a>}
+  </div>
+</nav>

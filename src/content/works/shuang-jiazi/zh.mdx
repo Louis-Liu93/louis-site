@@ -1,0 +1,34 @@
+---
+# 草稿。draft 为 true 时不构建、不进列表和 sitemap。
+# 本地预览：SHOW_DRAFTS=1 npm run dev
+# 发布前：补上真实画面和封面、成片链接，并确认 CONTENT-REVIEW.md 里列出的事实。
+title: "《双甲子》"
+summary: "厦门一中 120 周年影片。"
+cardNotes:
+  - "固定机位、万石山的轮廓和光的方向，让同一片空间在不同年代之间保持连续。"
+column: storytelling
+lang: zh
+draft: true
+tags: ["建筑影片", "厦门一中", "万石山"]
+featured: 2
+order: 20
+placeholder: "影片中的一个固定机位画面，能看到万石山轮廓。建议画幅 16:9。"
+---
+import { Section, PlaceholderPlate, Frames } from '@/components/mdx';
+
+<Section title="摘要" id="summary">
+
+《双甲子》是厦门一中 120 周年影片。
+
+固定机位、万石山的轮廓和光的方向，让同一片空间在不同年代之间保持连续。
+
+</Section>
+
+<Section title="画面" id="frames" note="占位">
+
+<Frames>
+  <PlaceholderPlate n={2} replaceWith="同一机位在另一个年代的画面。建议画幅 16:9。" />
+  <PlaceholderPlate n={3} replaceWith="一个光的方向跨过剪辑点保持不变的画面。建议画幅 16:9。" />
+</Frames>
+
+</Section>

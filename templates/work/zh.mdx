@@ -1,0 +1,62 @@
+---
+# Copy this folder to src/content/works/<slug>/ (the folder name becomes the URL),
+# fill in both en.mdx and zh.mdx, put pictures in images/, then delete these comments.
+# Leave out any field you do not know. Never guess a date, number or credit.
+title: "中文标题"
+# originalTitle: "《中文片名》"      # only for works titled in Chinese
+# subtitle: "One-line subtitle"
+# shortTitle: "Short title"         # for the title block and pager
+summary: "One or two sentences: what it is. Used on cards, in search results, RSS and llms.txt."
+# description: "Longer meta description if the summary is too short (under 170 characters)."
+# cardNotes: ["Extra card line. Links like [Showreel](https://vimeo.com/1222457168) work."]
+# quote: "“A short line from the work.”"
+column: storytelling                # design | computation | storytelling
+lang: zh
+# date: 2026-12-01                  # publication date, only if known
+# year: 2026
+draft: true                         # set to false to publish
+# status: wip                       # wip | excerpts | released
+flags: []                           # e.g. ["Original concept"]
+tags: []
+# featured: 2                       # position in "Selected work" on the home page
+order: 50                           # order inside its column page
+cover:
+  light: ./images/cover-light.jpg   # Sheet theme (or the only source)
+  dark: ./images/cover-dark.jpg     # Screening theme; same ratio as light; delete if none
+  alt: "What the picture shows, in a full sentence."
+  # altDark: "Alt text for the dark source, if it shows something different."
+  title: "Caption lead."
+  caption: "Caption text."
+  format: "render"                  # render | still | animation frame | model view ...
+# placeholder: "what the cover should be. Suggested ratio 16:9."   # use instead of cover when there is no image yet
+facts: []                           # rows for the title block: - { k: "Type", v: "..." }
+# credit: "Concept and direction: Louis Yizhou Liu."
+# video:                            # only with a real address
+#   platform: bilibili              # vimeo | bilibili | youtube
+#   url: "https://www.bilibili.com/video/BV..."
+#   embedUrl: "https://player.bilibili.com/player.html?bvid=BV...&autoplay=0"
+#   title: "Video title as published"
+#   isWork: true                    # true if the video is this work; false if it only contains excerpts
+---
+import { Section, Plate, Frames, Pair, Feature, Lead, VideoEmbed } from '@/components/mdx';
+{/* import still01 from './images/still-01.jpg'; */}
+
+<Section title="摘要" id="summary">
+
+<Lead>One sentence that carries the idea.</Lead>
+
+Two or three short paragraphs: what it is, how it was made, where to watch it.
+
+</Section>
+
+{/*
+<Section title="视频" id="video">
+<VideoEmbed platform="Bilibili" embedUrl="https://player.bilibili.com/player.html?bvid=BV...&autoplay=0" url="https://www.bilibili.com/video/BV..." title="Video title" caption="Where and when it was published." />
+</Section>
+
+<Section title="关键帧" id="frames">
+<Frames>
+  <Plate light={still01} n={2} format="still" size="half" title="01 Title." caption="What happens in this frame." alt="What the picture shows." />
+</Frames>
+</Section>
+*/}

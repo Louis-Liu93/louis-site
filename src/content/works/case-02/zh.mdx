@@ -1,0 +1,134 @@
+---
+title: "The Day Before — Case 02"
+shortTitle: "Case 02"
+subtitle: "迪拜滨海精品住宅"
+summary: "一次独立的原创概念探索：五层石材住宅，深挑檐，面朝大海。"
+description: "The Day Before（Case 02）：一座原创的迪拜滨海住宅，成为一部关于光、时间和期待的影片的主角。页面包括关键帧、建筑设计特征和图生视频的制作过程。制作中。"
+quote: "“房子在有人住进来之前，就已经活着。”"
+column: storytelling
+lang: zh
+year: 2026
+draft: false
+status: wip
+flags: ["原创概念"]
+tags: ["建筑影片", "原创概念", "AI 辅助制作", "图生视频", "Rhino", "滨海住宅", "迪拜"]
+featured: 1
+order: 10
+cover:
+  light: ./images/front-elevation-light.jpg
+  dark: ./images/front-elevation-dark.jpg
+  alt: "Case 02 正立面：石材滨海住宅，深挑檐，隔着海面与沙滩看过去。原创概念渲染图。"
+  altDark: "Case 02 正立面夜景：石材住宅室内亮灯，背后是迪拜天际线，前方是海面。原创概念渲染图。"
+  title: "正立面。"
+  titleDark: "正立面夜景。"
+  caption: "原创概念渲染图。"
+  format: "渲染图"
+facts:
+  - { k: "类型", v: "独立的 AI 影片实验" }
+  - { k: "作者", v: "刘奕舟 Louis Yizhou Liu" }
+credit: "概念、建筑、叙事、视觉导演、AI 制作：刘奕舟。"
+---
+import { Section, Plate, Frames, Pair, Feature, Lead } from '@/components/mdx';
+import frame01 from './images/frame-01.jpg';
+import frame02 from './images/frame-02.jpg';
+import frame03 from './images/frame-03.jpg';
+import frame04 from './images/frame-04.jpg';
+import frame05 from './images/frame-05.jpg';
+import frame06 from './images/frame-06.jpg';
+import eaves from './images/floating-eaves.jpg';
+import travertine from './images/travertine-steps.jpg';
+import innerSea from './images/inner-sea.jpg';
+import rhinoOverall from './images/rhino-overall.jpg';
+import rhinoEntry from './images/rhino-entry.jpg';
+import corridorModel from './images/corridor-model.jpg';
+import corridorStill from './images/corridor-still.jpg';
+import board from './images/libtv-board.png';
+
+<Section title="摘要" id="summary" note="影片的文字版">
+
+<Lead>一座原创的滨海住宅，成为一部影片的主角。影片讲的是光、时间和期待。</Lead>
+
+The Day Before 是一次独立的影片实验，制作中用到了 AI 工具。住宅是我自己设计的：五层石材，深挑檐，面朝大海。
+
+体量、门槛和空间顺序，先在 Rhino 里研究清楚。方法是从模型到静帧，再到动态。
+
+影片还在制作中，部分节选可以在 Vimeo 上的 [Showreel](https://vimeo.com/1222457168) 里看到。这一页用文字把影片讲一遍：六个关键帧，画面背后的建筑，以及镜头是怎么做出来的。
+
+</Section>
+
+<Section title="关键帧" id="frames" note={["选出的六帧", "不是完整的章节表"]}>
+
+<Lead>影片按一天来安排：风，生活的痕迹，夜晚，到达。</Lead>
+
+<Frames>
+  <Plate light={frame01} n={2} format="静帧" size="half" title="01 墙醒了。" caption="风吹起面海客厅里的纱帘。" alt="面海的客厅：木餐桌和餐椅、低矮的布艺沙发、落地玻璃，纱帘被风吹进室内。" />
+  <Plate light={frame02} n={3} format="静帧" size="half" title="02 想象中的生活。" caption="一只手伸向木书架上的一本书。" alt="特写：一只手从深色木书架上抽出一本书，背景里是书桌和虚化的海面。" />
+  <Plate light={frame03} n={4} format="静帧" size="half" title="03 露台。" caption="深深的阴影下放着躺椅，露台外是大海。" alt="有顶的露台：深色木吊顶下有两张石材躺椅和一条搭着的毯子，玻璃栏杆外是沙滩和大海。" />
+  <Plate light={frame04} n={5} format="静帧" size="half" title="04 入夜。" caption="冷蓝色的光充满浴室，窗户框住了海面。" alt="夜里的浴室笼罩在深蓝色的光中：墙上挂着浴袍，下沉式浴缸，高窗里是月光下的海面。" />
+  <Plate light={frame05} n={6} format="静帧" size="half" title="05 来路。" caption="一辆车沿着海岸驶向石砌的大门。" alt="鸟瞰：一条沿海的道路穿过绿植通向石砌大门，一辆车正在驶来，住宅在远处的海岸边。" />
+  <Plate light={frame06} n={7} format="静帧" size="half" title="06 抵达。" caption="一辆黑色 SUV 停在住宅的洞石入口雨棚下。" alt="一辆黑色 SUV 停在洞石入口雨棚下，木吊顶上开着玻璃天窗，远处是棕榈树。" />
+</Frames>
+
+</Section>
+
+<Section title="建筑设计特征" id="architecture" note="空间 · 材料 · 光">
+
+<Lead>画面由建筑决定。</Lead>
+
+<Feature light={eaves} n={8} format="静帧" heading="悬浮的挑檐" alt="一层的正面：深远的水平楼板为退进去的露台遮阳，露台上有躺椅和盆栽，后面是玻璃围合的房间。">
+
+阴影给了这栋住宅节奏。
+
+每一层都有深挑檐，为退进去的露台遮阳。
+
+</Feature>
+
+<Feature light={travertine} n={9} format="静帧" heading="洞石与光" alt="低角度的阳光掠过洞石台阶和木平台，照出石材的纹理和厚度，远处是露台和大海。">
+
+质感本身就能撑起一个特写。
+
+低角度的阳光照出洞石台阶的纹理和厚度。
+
+</Feature>
+
+<Feature light={innerSea} n={10} format="静帧" heading="内海" alt="木顶棚下的浅水池把波光反射到洞石墙面上，开口外是一棵橄榄树和大海。">
+
+水把地平线带进了室内。
+
+木顶棚下的“内海”水池，把光反射到洞石墙面上。
+
+</Feature>
+
+### 先有空间，再有氛围。
+
+体量、门槛和空间顺序，先用 Rhino 研究确定。
+
+<Pair>
+  <Plate light={rhinoOverall} n={11} format="模型视图" size="half" title="整体模型。" caption="建筑体量、露台和水池。" alt="Case 02 的 Rhino 模型平行视图：退台的建筑体量、各层露台和场地上的水池。" />
+  <Plate light={rhinoEntry} n={12} format="模型视图" size="half" title="门厅研究。" caption="门厅和它周边的空间关系。" alt="Rhino 模型中的门厅视角：墙体、洞口、一块框起来的面板和一件雕塑，以半透明体块显示。" />
+</Pair>
+
+</Section>
+
+<Section title="制作过程" id="process" note="模型 → 静帧 → 动态">
+
+<Lead>从空间到镜头。</Lead>
+
+下面两张图是同一个镜头的两个阶段：作为空间参照的 Rhino 视图，和同一视角下导演出来的静帧。
+
+<Pair>
+  <Plate light={corridorModel} n={13} format="模型视图" size="half" title="01 Rhino 空间参照。" caption="模型里的走廊视角。" alt="Rhino 模型中沿走廊看向窗外海面的视角，以半透明体块显示。" />
+  <Plate light={corridorStill} n={14} format="静帧" size="half" title="02 导演静帧。" caption="同一条走廊，加上了材料、光线和氛围。" alt="同一条走廊导演后的静帧：洞石墙面、木门、一幅大画，尽头可以看到海。" />
+</Pair>
+
+### 为动态准备的画面。
+
+选好的图片在 LibTV 里整理成分镜组，逐个镜头生成视频。这块板上有 25 个图片节点。它是图生视频用的节点板，不是剪辑时间线。
+
+<Plate light={board} n={15} format="分镜组" title="LibTV 图生视频节点板。" caption="25 个图片节点，为逐个生成镜头排好。" alt="LibTV 图生视频节点板：25 个图片节点排成五行五列，编号 01 到 25，从正立面一直到乘车抵达。" />
+
+<p class="method"><b>模型</b> → <b>静帧</b> → <b>动态</b></p>
+
+完整的影片还没有完成。
+
+</Section>

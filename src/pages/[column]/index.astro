@@ -1,0 +1,10 @@
+---
+import ColumnPage from '@/views/ColumnPage.astro';
+import { COLUMN_IDS } from '@/lib/columns';
+
+export function getStaticPaths() {
+  return COLUMN_IDS.map((column) => ({ params: { column }, props: { column } }));
+}
+const { column } = Astro.props;
+---
+<ColumnPage lang="en" column={column} />

@@ -1,0 +1,52 @@
+---
+import { site } from '@/site.config';
+import { HTML_LANG, localePath, t, type Lang } from '@/i18n/ui';
+import { COLUMN_LIST } from '@/lib/columns';
+
+interface Props {
+  lang: Lang;
+  /** Path without the language prefix; the language switch links to the same path. */
+  path: string;
+  /** Which nav item is current: a column id, "about" or "architect". */
+  current?: string;
+}
+const { lang, path, current } = Astro.props;
+const u = t(lang);
+const L = (p: string) => localePath(lang, p);
+---
+<header class="mast" id="top">
+  <div class="wrap mast__in">
+    <div class="brandblock">
+      <a class="brand" href={L('/')}>
+        <span>{site.name}</span>
+        <span class="brand__zh" lang="zh-Hans">{site.nameZh}</span>
+      </a>
+      <p class="readout" aria-hidden="true"><span class="readout__k">{u.depth}</span><span class="readout__v">0.00 m</span></p>
+    </div>
+
+    <nav class="nav" aria-label={u.sections}>
+      <ul>
+        {COLUMN_LIST.map((c) => (
+          <li>
+            <a href={L(`/${c.id}/`)} aria-current={current === c.id ? 'page' : undefined}>
+              <span class="nav__n">{c.n}</span>{c.name[lang]}
+            </a>
+          </li>
+        ))}
+        <li><a href={L('/about/')} aria-current={current === 'about' ? 'page' : undefined}>{u.about}</a></li>
+      </ul>
+    </nav>
+
+    <a class="recruit" href={L('/architect/')} aria-current={current === 'architect' ? 'page' : undefined}>{u.recruit}</a>
+
+    <div class="seg seg--lang" role="group" aria-label={u.language}>
+      <a href={localePath('en', path)} hreflang={HTML_LANG.en} lang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+      <a href={localePath('zh', path)} hreflang={HTML_LANG.zh} lang="zh-Hans" aria-current={lang === 'zh' ? 'true' : undefined}>中</a>
+    </div>
+
+    <div class="seg seg--theme" role="group" aria-label={u.theme}>
+      <button type="button" data-set-theme="light" aria-pressed="true">{u.sheet}</button>
+      <button type="button" data-set-theme="dark" aria-pressed="false">{u.screening}</button>
+    </div>
+  </div>
+</header>

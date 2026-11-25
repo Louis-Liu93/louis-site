@@ -1,0 +1,37 @@
+---
+import { site } from '@/site.config';
+import { localePath, t, type Lang } from '@/i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = t(lang);
+---
+<footer class="foot wrap">
+  <div class="ft grid">
+    <div class="ft__cell">
+      <span class="ft__k t-mono">{u.drawnBy}</span>
+      <p class="ft__name">{site.name}<span class="zh" lang="zh-Hans">{site.nameZh}</span></p>
+    </div>
+    <div class="ft__cell">
+      <span class="ft__k t-mono">{u.basedIn}</span>
+      <p class="ft__v">{site.city[lang]}</p>
+      <span class="ft__k t-mono">{u.contact}</span>
+      <p class="ft__v">
+        {site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <a href={site.linkedin} rel="me">{u.contactVia}</a>}
+      </p>
+    </div>
+    <div class="ft__cell ft__cell--readout">
+      <span class="ft__k t-mono">{u.scale}</span>
+      <div class="bar bar--scale v-sheet-b" aria-hidden="true"><span class="bar__i"></span><span class="bar__a">0</span><span class="bar__b">1 m</span></div>
+      <div class="bar bar--frames v-screen-b" aria-hidden="true"><span class="bar__i"></span><span class="bar__a">0</span><span class="bar__b">1 s</span></div>
+      <p class="ft__v v-sheet-b">{u.scaleSheet}</p>
+      <p class="ft__v v-screen-b">{u.scaleScreen}</p>
+    </div>
+    <div class="ft__cell">
+      <span class="ft__k t-mono">{u.rights}</span>
+      <p class="ft__v">{u.rightsText}</p>
+      <span class="ft__k t-mono">{u.feed}</span>
+      <p class="ft__v ft__links"><a href={localePath(lang, '/rss.xml')}>RSS</a><a href="/llms.txt">llms.txt</a></p>
+    </div>
+  </div>
+</footer>

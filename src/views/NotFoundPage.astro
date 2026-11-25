@@ -1,0 +1,51 @@
+---
+/** 404. Not indexed; no canonical or hreflang. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Section from '@/components/Section.astro';
+import { site } from '@/site.config';
+import { localePath, t, type Lang } from '@/i18n/ui';
+import { COLUMN_LIST } from '@/lib/columns';
+import { pageOg } from '@/lib/og';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = t(lang);
+const og = await pageOg(lang);
+const L = (p: string) => localePath(lang, p);
+const c = {
+  en: {
+    title: `Page not found · ${site.name}`,
+    description: 'This page is not on the site. Start from the index or one of the four sections.',
+    h1: 'This sheet is not in the set.',
+    lede: 'The page may have moved or never existed. Start from the index or one of the sections below.',
+    go: 'Where to go',
+  },
+  zh: {
+    title: `页面不存在 · ${site.nameZh}`,
+    description: '本站没有这个页面。可以从首页或四个栏目重新开始。',
+    h1: '图纸目录里没有这一张。',
+    lede: '这个页面可能已经移动，或者从来没有存在过。可以从首页或下面的栏目重新开始。',
+    go: '从这里继续',
+  },
+}[lang];
+---
+<BaseLayout lang={lang} title={c.title} description={c.description} path="/" ogImage={og} noindex>
+  <PageHero
+    lang={lang}
+    title={c.h1}
+    lede={c.lede}
+    sheet="404"
+    sheetTitle={lang === 'zh' ? '未找到' : 'Not found'}
+    rows={[{ k: 'HTTP', v: '404' }]}
+  />
+  <Section title={c.go} id="go" prose={false}>
+    <ul class="ch">
+      <li><a class="ch__row" href={L('/')}><span class="ch__name">{u.index}</span><span class="ch__what"></span><span class="ch__url t-mono">{L('/')}</span></a></li>
+      {COLUMN_LIST.map((col) => (
+        <li><a class="ch__row" href={L(`/${col.id}/`)}><span class="ch__name">{col.name[lang]}</span><span class="ch__what t-mono">{col.n}</span><span class="ch__url t-mono">{L(`/${col.id}/`)}</span></a></li>
+      ))}
+      <li><a class="ch__row" href={L('/about/')}><span class="ch__name">{u.about}</span><span class="ch__what"></span><span class="ch__url t-mono">{L('/about/')}</span></a></li>
+    </ul>
+  </Section>
+</BaseLayout>

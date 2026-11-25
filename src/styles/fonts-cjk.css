@@ -1,0 +1,6 @@
+/* Chinese faces, split by unicode-range (the browser fetches only the slices a
+   page uses). Loaded as a separate, non-blocking stylesheet; see Head.astro.
+   Weights used: Noto Serif SC 400, Noto Sans SC 400/500. */
+@import '@fontsource/noto-serif-sc/400.css';
+@import '@fontsource/noto-sans-sc/400.css';
+@import '@fontsource/noto-sans-sc/500.css';

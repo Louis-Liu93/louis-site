@@ -1,0 +1,23 @@
+---
+/** The three lines of practice (Design, Computation, Storytelling), each linking to its column. */
+import { localePath, type Lang } from '@/i18n/ui';
+import { COLUMNS } from '@/lib/columns';
+
+interface Props {
+  lang: Lang;
+  /** Heading level of the line titles. */
+  level?: 2 | 3;
+}
+const { lang, level = 3 } = Astro.props;
+const H = level === 2 ? 'h2' : 'h3';
+const lines = [COLUMNS.design, COLUMNS.computation, COLUMNS.storytelling];
+---
+<div class="sec__body lines">
+  {lines.map((c) => (
+    <article class="line" id={c.id} aria-labelledby={`ln-${c.id}`}>
+      <p class="line__n t-mono">{c.n}</p>
+      <H id={`ln-${c.id}`}><a href={localePath(lang, `/${c.id}/`)}>{c.name[lang]}</a></H>
+      <p>{c.statement[lang]}</p>
+    </article>
+  ))}
+</div>

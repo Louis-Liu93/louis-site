@@ -1,0 +1,160 @@
+---
+/** About: identity, experience, the three lines of practice, ToolCat, platforms, contact. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Section from '@/components/Section.astro';
+import PracticeLines from '@/components/PracticeLines.astro';
+import Platforms from '@/components/Platforms.astro';
+import { site } from '@/site.config';
+import { localePath, t, type Lang } from '@/i18n/ui';
+import { pageOg } from '@/lib/og';
+import { absolute, breadcrumbNode, PERSON_ID, WEBSITE_ID } from '@/lib/seo';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = t(lang);
+const og = await pageOg(lang);
+
+/* English copy: old site's About page unless marked NEW (listed in CONTENT-REVIEW.md). */
+const c = {
+  en: {
+    title: `About · ${site.name}`,
+    description: // NEW
+      'Yizhou Liu (刘奕舟) is a PRC Class 1 Registered Architect in Dubai, with experience at NBBJ Shanghai and Killa Design. As ToolCat (工具猫研) he makes architectural films and parametric animation.',
+    h1: 'Architecture is where I begin.',
+    lede: 'PRC Class 1 Registered Architect based in Dubai, working across design, computation and architectural storytelling.',
+    profile: 'Profile',
+    p1: 'Over eight years at NBBJ Shanghai and Killa Design in Dubai, I have worked on architectural design and on the ways it is communicated, from residential façades and spatial studies to animation and film.',
+    p2: 'I use computational methods to structure and test ideas, and filmmaking to explain design logic and spatial experience. Through ToolCat, my independent practice, I direct and produce architectural stories for a wider audience.',
+    experience: 'Experience',
+    rows: [
+      { dt: 'Killa Design', role: 'Architect · Dubai', dd: 'Apartment façade development and complete design packages for smaller buildings, alongside architectural filmmaking and computational workflows.' },
+      { dt: 'NBBJ', role: 'Former Associate · Shanghai', dd: 'About six years of architectural design and collaborative project delivery.' },
+      { dt: 'ToolCat', role: 'Independent practice · Since 2020', dd: 'Architectural education, visual analysis and storytelling for a public audience.' },
+      { dt: 'Credentials', role: '', dd: 'PRC Class 1 Registered Architect · BREEAM AP', dd2: 'B.Arch · MAUD' },
+    ],
+    toolcat: 'ToolCat',
+    toolcatNote: '工具猫研',
+    toolcatLead: 'Making architectural thinking accessible through Chinese-language films and visual explanation.',
+    stats: [
+      { v: '28,000+', k: 'Combined audience across platforms' },
+      { v: '1 million+', k: 'Views on a single film' },
+    ],
+    toolcatPlatforms: 'Architectural storytelling across Bilibili, Xiaohongshu, Douyin and WeChat Channels.',
+    contact: 'Contact',
+    contactText: 'For architectural design opportunities, film projects and creative collaborations.',
+    cv: 'Download CV',
+  },
+  zh: {
+    title: `关于 · ${site.nameZh}`,
+    description:
+      '刘奕舟（Yizhou Liu），常驻迪拜的中国一级注册建筑师，有 NBBJ 上海和 Killa Design 的工作经历；以 ToolCat（工具猫研）的身份创作建筑影片和参数化动画。',
+    h1: '建筑是我的起点。',
+    lede: '常驻迪拜的中国一级注册建筑师，工作横跨设计、计算和建筑叙事。',
+    profile: '简介',
+    p1: '在 NBBJ 上海和迪拜的 Killa Design，我做了八年多建筑设计，也一直在做建筑的表达：从住宅立面、空间研究，到动画和影片。',
+    p2: '我用计算方法组织和检验想法，用影片讲清楚设计逻辑和空间体验。ToolCat（工具猫研）是我的独立创作，我在这里为更多观众导演和制作建筑故事。',
+    experience: '经历',
+    rows: [
+      { dt: 'Killa Design', role: '建筑师 · 迪拜', dd: '参与公寓立面深化和小型建筑的完整设计文件，也做建筑影片和计算化工作流程。' },
+      { dt: 'NBBJ', role: '曾任 Associate · 上海', dd: '大约六年，做建筑设计，和团队一起推进项目交付。' },
+      { dt: 'ToolCat 工具猫研', role: '独立创作 · 2020 年起', dd: '面向公众的建筑科普、可视化分析和叙事。' },
+      { dt: '资格与学历', role: '', dd: '中国一级注册建筑师 · BREEAM AP', dd2: 'B.Arch · MAUD' },
+    ],
+    toolcat: 'ToolCat',
+    toolcatNote: '工具猫研',
+    toolcatLead: '用中文影片和可视化讲解，让更多人看懂建筑里的思考。',
+    stats: [
+      { v: '28,000+', k: '各平台合计受众' },
+      { v: '100 万+', k: '单部影片播放量' },
+    ],
+    toolcatPlatforms: '建筑叙事内容发布在哔哩哔哩、小红书、抖音和视频号。',
+    contact: '联系',
+    contactText: '建筑设计工作机会、影片项目和创作合作，欢迎联系。',
+    cv: '下载简历',
+  },
+}[lang];
+
+const jsonld = [
+  {
+    '@type': 'ProfilePage',
+    '@id': `${absolute(localePath(lang, '/about/'))}#page`,
+    url: absolute(localePath(lang, '/about/')),
+    name: c.title,
+    inLanguage: lang === 'zh' ? 'zh-Hans' : 'en',
+    isPartOf: { '@id': WEBSITE_ID },
+    mainEntity: { '@id': PERSON_ID },
+  },
+  breadcrumbNode([
+    { name: u.home, path: localePath(lang, '/') },
+    { name: u.about, path: localePath(lang, '/about/') },
+  ]),
+];
+---
+<BaseLayout lang={lang} title={c.title} description={c.description} path="/about/" ogImage={og} ogType="profile" jsonld={jsonld} current="about">
+  <PageHero
+    lang={lang}
+    title={c.h1}
+    lede={c.lede}
+    sheet="05"
+    sheetTitle={u.about}
+    rows={[
+      { k: u.name, v: site.name, zh: site.nameZh },
+      { k: u.practice, v: u.practiceValue },
+      { k: u.experience, v: lang === 'zh' ? 'NBBJ Shanghai、Killa Design' : 'NBBJ Shanghai, Killa Design' },
+      { k: u.creator, v: site.creatorName, zh: site.creatorNameZh, sub: u.creatorValue },
+    ]}
+  />
+
+  <Section title={c.profile} id="profile">
+    <p>{c.p1}</p>
+    <p>{c.p2}</p>
+  </Section>
+
+  <Section title={c.experience} id="experience" prose={false}>
+    <dl class="rows">
+      {c.rows.map((r) => (
+        <div>
+          <dt>{r.dt}{r.role && <span class="t-mono">{r.role}</span>}</dt>
+          <dd><p>{r.dd}</p>{r.dd2 && <p>{r.dd2}</p>}</dd>
+        </div>
+      ))}
+    </dl>
+  </Section>
+
+  <section class="sec grid" aria-labelledby="practice-title">
+    <header class="sec__head">
+      <h2 id="practice-title">{u.practiceLines}</h2>
+      <p class="sec__note t-mono">{u.practiceNote}</p>
+    </header>
+    <PracticeLines lang={lang} />
+  </section>
+
+  <Section title={c.toolcat} id="toolcat" note={c.toolcatNote}>
+    <p class="lead">{c.toolcatLead}</p>
+    <div class="stats">
+      {c.stats.map((s) => (
+        <p><span class="stat__v">{s.v}</span><span class="stat__k t-mono">{s.k}</span></p>
+      ))}
+    </div>
+    <p>{c.toolcatPlatforms}</p>
+  </Section>
+
+  <section class="sec grid" id="platforms" aria-labelledby="platforms-title">
+    <header class="sec__head">
+      <h2 id="platforms-title">{u.platforms}</h2>
+      <p class="sec__note t-mono">{u.platformsNote}</p>
+    </header>
+    <Platforms lang={lang} />
+  </section>
+
+  <Section title={c.contact} id="contact">
+    <p class="lead">{c.contactText}</p>
+    <p class="actions">
+      {site.email && <a class="btn btn--solid" href={`mailto:${site.email}`}>{site.email}</a>}
+      <a class:list={['btn', { 'btn--solid': !site.email }]} href={site.linkedin} rel="me">{u.contactVia}</a>
+      {site.cvPath && <a class="btn" href={site.cvPath}>{c.cv}</a>}
+      <a class="btn" href={localePath(lang, '/architect/')}>{u.recruit}</a>
+    </p>
+  </Section>
+</BaseLayout>

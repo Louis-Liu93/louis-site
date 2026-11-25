@@ -1,0 +1,36 @@
+---
+/** Platform list from site.config.ts. Unknown links show "Link to come" and render no link. */
+import { site } from '@/site.config';
+import { t, type Lang } from '@/i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = t(lang);
+const short = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+---
+<ul class="sec__body ch">
+  {site.platforms.map((p) => {
+    const name =
+      lang === 'zh' && p.nameZh && p.id === 'xiaohongshu' ? (
+        <span class="ch__name ch__name--zh" lang="zh-Hans">{p.nameZh}</span>
+      ) : (
+        <span class="ch__name">{p.name}{p.nameZh && <span class="zh" lang="zh-Hans">{p.nameZh}</span>}</span>
+      );
+    const inner = (
+      <>
+        {name}
+        <span class="ch__what">{p.what ? p.what[lang] : ''}</span>
+        <span class="ch__url t-mono">{p.url ? short(p.url) : u.linkToCome}</span>
+      </>
+    );
+    return (
+      <li>
+        {p.url ? (
+          <a class="ch__row" href={p.url} rel={p.profile ? 'me' : undefined}>{inner}</a>
+        ) : (
+          <div class="ch__row">{inner}</div>
+        )}
+      </li>
+    );
+  })}
+</ul>
