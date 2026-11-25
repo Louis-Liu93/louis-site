@@ -54,7 +54,6 @@ const copy = {
   description={copy.description}
   path="/"
   ogImage={og}
-  preload={leadSets?.dark ? leadSets : undefined}
 >
   <section class="hero grid" aria-labelledby="hero-title">
     <div class="hero__text">
@@ -69,7 +68,7 @@ const copy = {
       rows={[
         { k: u.name, v: site.name, zh: site.nameZh },
         { k: u.practice, v: u.practiceValue },
-        { k: u.experience, v: lang === 'zh' ? 'NBBJ Shanghai、Killa Design' : 'NBBJ Shanghai, Killa Design' },
+        { k: u.experience, v: u.experienceValue },
         { k: u.creator, v: site.creatorName, zh: site.creatorNameZh, sub: u.creatorValue },
       ]}
     />

@@ -10,6 +10,8 @@
 
 文案所在的文件写在每一节的标题下面。
 
+**第二轮修改（审核后）**：标了“改”的行是这一轮改过的；删掉的内容在各节末尾说明。
+
 ---
 
 ## 1. 全站界面文字
@@ -32,13 +34,15 @@
 | 翻页 | Previous / Next / Home / Index | 上一篇 / 下一篇 / 首页 / 首页 | 新写 |
 | 翻页（无障碍名） | More in this section / Sections | 同栏目翻页 / 栏目 | 新写 |
 | 最近更新说明 | New works and notes appear here, newest first. | 新的作品和笔记会出现在这里，最新的在前。 | 新写 |
-| 最近更新“平台”列，站内条目 | This site | 本站 | 新写 |
+| 最近更新“平台”列，只有节选的条目 | Excerpts on Vimeo | 节选见 Vimeo | 新写（改：站内条目这一列现在留空） |
 | 最近更新为空时 | Nothing published yet. | 暂时还没有内容。 | 新写 |
 | 条目计数 | 1 entry / n entries | n 条 | 新写 |
 | 栏目列表标题 | Works / All notes | 作品 / 全部笔记 | 新写 |
 | 栏目页链接 | All of {栏目} | {栏目}栏目全部内容 | 新写 |
 | 栏目页小标题 | Section 01 | 栏目 01 | 新写 |
 | 栏目页图签，空栏目 | In preparation | 整理中 | 新写 |
+| About 肖像图（有图时才出现）：画幅标签 / 图说 | portrait / Yizhou Liu | 肖像 / 刘奕舟 | 新写 |
+| About 简介末行 | My work runs along three lines: 01 Design, 02 Computation, 03 Storytelling. | 我的工作分三条主线：01 设计、02 计算、03 叙事。 | 新写（改：代替原来重复的“三条实践主线”整节） |
 
 ## 2. 首页
 
@@ -60,6 +64,8 @@
 | 04 笔记 栏目说明 | Short notes on process, tools and design decisions. | 关于制作过程、工具和设计决定的短笔记。 | 新写 |
 | 01 设计 空栏目提示 | Public design work for this section is being prepared. | 这个栏目的公开设计作品正在整理。 | 新写 |
 | 01 设计 空栏目第二行（链接到 /architect） | Selected professional work is available on request. | 职业项目资料可应要求提供。 | 任务书 |
+| 01 设计 栏目说明（空栏目时显示） | This section is for design work that can be shown in public: independent concepts and short write-ups on single design decisions, from site and massing to detail. Each entry will show the drawings or images and the reasons behind them. | 这个栏目放可以公开的设计作品：独立的概念方案，以及就某一个设计决定写的短文，从场地、体块一直到细部。每一条都会给出图，也写清背后的理由。 | 新写（改：新增） |
+| 04 笔记 栏目说明（空栏目时显示） | Notes are short entries written alongside the work: how a film or an analysis was made, which tools were used, and what changed along the way. Where a note belongs to a work, it links to it. | 笔记是做作品时写下的短记录：一部影片或一段分析是怎么做出来的，用了哪些工具，中途改了什么。和某件作品有关的笔记，会链接到那件作品。 | 新写（改：新增） |
 | 02、03 空栏目提示（目前不显示） | Work for this section is being prepared. | 本栏目内容整理中。 | 新写 |
 | 04 笔记 空栏目提示 | Notes are being prepared. | 笔记整理中。 | 新写 |
 | `<title>` | 01 Design · Yizhou Liu | 01 设计 · 刘奕舟 | 新写 |
@@ -77,17 +83,22 @@
 | meta description | Yizhou Liu (刘奕舟) is a PRC Class 1 Registered Architect in Dubai, with experience at NBBJ Shanghai and Killa Design. As ToolCat (工具猫研) he makes architectural films and parametric animation. | 刘奕舟（Yizhou Liu），常驻迪拜的中国一级注册建筑师，有 NBBJ 上海和 Killa Design 的工作经历；以 ToolCat（工具猫研）的身份创作建筑影片和参数化动画。 | 新写 |
 | 大标题 | Architecture is where I begin. | 建筑是我的起点。 | 英旧中新 |
 | 导语 | PRC Class 1 Registered Architect based in Dubai, working across design, computation and architectural storytelling. | 常驻迪拜的中国一级注册建筑师，工作横跨设计、计算和建筑叙事。 | 英旧中新（英文把旧站的 “registered architect (China)” 换成了任务书的 “PRC Class 1 Registered Architect”） |
-| 简介 第 1 段 | Over eight years at NBBJ Shanghai and Killa Design in Dubai, I have worked on architectural design and on the ways it is communicated, from residential façades and spatial studies to animation and film. | 在 NBBJ 上海和迪拜的 Killa Design，我做了八年多建筑设计，也一直在做建筑的表达：从住宅立面、空间研究，到动画和影片。 | 英旧中新 |
+| 简介 第 1 段 | Over eight years in the teams at NBBJ Shanghai and Killa Design in Dubai, I have contributed to architectural design and to the ways it is communicated, from residential façades and spatial studies to animation and film. | 在 NBBJ 上海和迪拜 Killa Design 的团队里，我参与建筑设计及其表达已有八年多：从住宅立面、空间研究，到动画和影片。 | 改：英文加了 “in the teams / contributed to”，中文范围改成与英文一致（建筑设计及其表达） |
 | 简介 第 2 段 | I use computational methods to structure and test ideas, and filmmaking to explain design logic and spatial experience. Through ToolCat, my independent practice, I direct and produce architectural stories for a wider audience. | 我用计算方法组织和检验想法，用影片讲清楚设计逻辑和空间体验。ToolCat（工具猫研）是我的独立创作，我在这里为更多观众导演和制作建筑故事。 | 英旧中新 |
-| 经历 · Killa Design | Architect · Dubai — Apartment façade development and complete design packages for smaller buildings, alongside architectural filmmaking and computational workflows. | 建筑师 · 迪拜 — 参与公寓立面深化和小型建筑的完整设计文件，也做建筑影片和计算化工作流程。 | 英旧中新（中文加了“参与”，避免读成独立完成） |
+| 经历 · Killa Design | Architect · Dubai — Within the Killa Design team, contributed to apartment façade development and complete design packages for smaller buildings, as well as architectural films and computational workflows. | 建筑师 · 迪拜 — 在 Killa Design 团队内，参与公寓立面深化和小型建筑的完整设计文件，也参与建筑影片和计算化工作流程。 | 改：中英都加了“在团队内参与”的限定 |
 | 经历 · NBBJ | Former Associate · Shanghai — About six years of architectural design and collaborative project delivery. | 曾任 Associate · 上海 — 大约六年，做建筑设计，和团队一起推进项目交付。 | 英旧中新 |
 | 经历 · ToolCat | Independent practice · Since 2020 — Architectural education, visual analysis and storytelling for a public audience. | 独立创作 · 2020 年起 — 面向公众的建筑科普、可视化分析和叙事。 | 英旧中新 |
 | 经历 · 资格 | Credentials — PRC Class 1 Registered Architect · BREEAM AP / B.Arch · MAUD | 资格与学历 — 中国一级注册建筑师 · BREEAM AP / B.Arch · MAUD | 英旧中新 |
 | ToolCat 导语 | Making architectural thinking accessible through Chinese-language films and visual explanation. | 用中文影片和可视化讲解，让更多人看懂建筑里的思考。 | 英旧中新 |
-| ToolCat 数字 | 28,000+ Combined audience across platforms / 1 million+ Views on a single film | 28,000+ 各平台合计受众 / 100 万+ 单部影片播放量 | 英旧中新 |
-| ToolCat 平台 | Architectural storytelling across Bilibili, Xiaohongshu, Douyin and WeChat Channels. | 建筑叙事内容发布在哔哩哔哩、小红书、抖音和视频号。 | 英旧中新 |
+| ToolCat 节注 | Where the work is published | 作品发布的地方 | 样张（改：ToolCat 和“平台”两节合并成一节，平台列表放在 ToolCat 导语下面） |
+| ToolCat 数字（**默认不显示**） | 28,000+ Combined audience across platforms / 1 million+ Views on a single film | 28,000+ 各平台合计受众 / 100 万+ 单部影片播放量 | 英旧中新。改：暂时下线，数据和开关在 `src/site.config.ts` 的 `audience`（`show: false`）。确认后改成 `true` 即可显示 |
 | 联系 | For architectural design opportunities, film projects and creative collaborations. | 建筑设计工作机会、影片项目和创作合作，欢迎联系。 | 英旧中新 |
 | 按钮 | Download CV（有 CV 时才显示） | 下载简历 | 新写 |
+
+本轮从 About 删掉：
+- “三条实践主线”整节（和首页重复），改为简介末尾一行链接。
+- 句子 “Architectural storytelling across Bilibili, Xiaohongshu, Douyin and WeChat Channels.” / “建筑叙事内容发布在哔哩哔哩、小红书、抖音和视频号。” 抖音、视频号没有链接。要加回来，先把账号地址写进 `src/site.config.ts` 的 `platforms`，它们就会出现在 ToolCat 节的平台列表里。
+- 新增肖像图位：`src/site.config.ts` 的 `portrait`。默认 `null`，不渲染，也不留空框。
 
 ## 5. 招聘方入口（/architect/）
 
@@ -98,10 +109,10 @@
 | `<title>` | For recruiters · Yizhou Liu | 招聘方入口 · 刘奕舟 | 新写 |
 | meta description | For recruiters in architectural design: Yizhou Liu, PRC Class 1 Registered Architect in Dubai. Design, computation and storytelling, with links to public work. Professional work on request. | 面向建筑设计岗位招聘方：刘奕舟，常驻迪拜的中国一级注册建筑师。设计、计算和叙事三个方向，附公开作品链接；职业项目资料可应要求提供。 | 新写 |
 | 大标题 | I design buildings, test them with computation and explain them on film. | 我设计建筑，用计算检验它，再用影片把它讲清楚。 | 新写 |
-| 定位段 | I am a PRC Class 1 Registered Architect based in Dubai, with experience at NBBJ Shanghai and Killa Design. My work covers façade development, complete design packages for smaller buildings, computational workflows and architectural film. | 我是常驻迪拜的中国一级注册建筑师，在 NBBJ 上海和 Killa Design 工作过。做过的工作包括立面深化、小型建筑的完整设计文件、计算化工作流程和建筑影片。 | 新写（事实取自旧站 About） |
+| 定位段 | I am a PRC Class 1 Registered Architect based in Dubai, with experience at NBBJ Shanghai and Killa Design. Within the Killa Design team I have contributed to façade development, complete design packages for smaller buildings, computational workflows and architectural film. | 我是常驻迪拜的中国一级注册建筑师，在 NBBJ 上海和 Killa Design 工作过。在 Killa Design 团队内，我参与过立面深化、小型建筑的完整设计文件、计算化工作流程和建筑影片。 | 新写（事实取自旧站 About）。改：加了“团队内参与”的限定 |
 | 三栏标题 / 注 | What I bring / Each column links to public work | 三个方向 / 每一栏都链接到公开作品 | 新写 |
 | 栏名 | Projects / Skills / Storytelling | 项目 / 技能 / 叙事 | 新写（任务书指定结构） |
-| Projects 第 1 段 | Façade development and complete small-building packages, from plan through elevation and section. | 立面深化，以及小型建筑从平面、立面到剖面的完整设计文件。 | 英旧中新 |
+| Projects 第 1 段 | Within the Killa Design team, contributed to façade development and complete small-building packages, from plan through elevation and section. | 在 Killa Design 团队内参与立面深化，以及小型建筑从平面、立面到剖面的完整设计文件。 | 英旧中新。改：加了“团队内参与”的限定 |
 | Projects 第 2 段 | Selected professional work is available on request. | 职业项目资料可应要求提供。 | 任务书 |
 | Skills 第 1 段 | Parametric rules, controlled geometry and analytical motion. | 参数化规则、可控的几何和分析动画。 | 英旧中新 |
 | Skills 第 2 段 | （沿用样张“计算”主线第一句） | （沿用样张） | 样张 |
@@ -146,8 +157,8 @@
 | 摘要 导语 | An original waterfront residence becomes the subject of a film about light, time and anticipation. | 一座原创的滨海住宅，成为一部影片的主角。影片讲的是光、时间和期待。 | 英旧中新 |
 | 摘要 第 1 段 | The Day Before is an independent film experiment, made with AI tools. I designed the residence myself: five storeys of stone under deep eaves, facing the sea. | The Day Before 是一次独立的影片实验，制作中用到了 AI 工具。住宅是我自己设计的：五层石材，深挑檐，面朝大海。 | 新写（事实来自旧站和样张） |
 | 摘要 第 2 段 | Rhino studies set the volume, the thresholds and the spatial sequence. The method runs from model to still to motion. | 体量、门槛和空间顺序，先在 Rhino 里研究清楚。方法是从模型到静帧，再到动态。 | 新写（改自旧站） |
-| 摘要 第 3 段 | The film is in production. Selected excerpts appear in the Showreel on Vimeo. This page gives the film in text: six key frames, the architecture behind the images, and how the shots are made. | 影片还在制作中，部分节选可以在 Vimeo 上的 Showreel 里看到。这一页用文字把影片讲一遍：六个关键帧，画面背后的建筑，以及镜头是怎么做出来的。 | 新写 |
-| 关键帧 节注 | Six selected frames / Not the full chapter list | 选出的六帧 / 不是完整的章节表 | 新写 |
+| 摘要 第 3 段 | The film is in production. Selected excerpts appear in the Showreel on Vimeo. This page gives the film in text: six key frames, the architecture behind the images, and how the shots are made. | 影片还在制作中，部分节选可以在 Vimeo 上的 Showreel里看到。这一页用文字把影片讲一遍：六个关键帧，画面背后的建筑，以及镜头是怎么做出来的。 | 新写（改：中文去掉链接后的空格） |
+| 关键帧 节注 | Six selected frames / Selected from a longer sequence | 选出的六帧 / 选自更长的镜头序列 | 新写。改：去掉否定式写法 |
 | 关键帧 导语 | A day, carefully directed. Wind, traces of life, night, arrival. | 影片按一天来安排：风，生活的痕迹，夜晚，到达。 | 英旧中新 |
 | 帧标题 01–06 | The wall wakes. / Imagined life. / The terrace. / Into the night. / The approach. / Arrival. | 墙醒了。/ 想象中的生活。/ 露台。/ 入夜。/ 来路。/ 抵达。 | 英旧中新 |
 | 帧图说 01–06 | （旧站 alt 原句，见 en.mdx） | 风吹起面海客厅里的纱帘。/ 一只手伸向木书架上的一本书。/ 深深的阴影下放着躺椅，露台外是大海。/ 冷蓝色的光充满浴室，窗户框住了海面。/ 一辆车沿着海岸驶向石砌的大门。/ 一辆黑色 SUV 停在住宅的洞石入口雨棚下。 | 英旧中新 |
@@ -165,8 +176,8 @@
 | 对照说明 | The pair below shows one shot at two stages: the Rhino view used as a spatial reference, and the directed still for the same view. | 下面两张图是同一个镜头的两个阶段：作为空间参照的 Rhino 视图，和同一视角下导演出来的静帧。 | 新写 |
 | 对照图说 | 01 Rhino spatial reference. Corridor view in the model. / 02 Directed still. The same corridor with material, light and atmosphere. | 01 Rhino 空间参照。模型里的走廊视角。/ 02 导演静帧。同一条走廊，加上了材料、光线和氛围。 | 标题英旧，图说新写 |
 | 小标题 | Frames prepared for motion. | 为动态准备的画面。 | 英旧中新 |
-| 镜头板说明 | Selected images are organised in LibTV for shot-by-shot generation. The board holds 25 image nodes. It is an image-to-video board, not an editing timeline. | 选好的图片在 LibTV 里整理成分镜组，逐个镜头生成视频。这块板上有 25 个图片节点。它是图生视频用的节点板，不是剪辑时间线。 | 第 1 句英旧，其余新写 |
-| 镜头板图说 | LibTV image-to-video board. 25 image nodes arranged for shot generation. | LibTV 图生视频节点板。25 个图片节点，为逐个生成镜头排好。 | 英旧中新 |
+| 镜头板说明 | Selected images are organised in LibTV for shot-by-shot generation. The board holds 25 image nodes; each node is a still prepared for image-to-video generation. | 选好的图片在 LibTV 里整理成分镜组，逐个镜头生成视频。这块板上有 25 个图片节点，每个节点都是一张准备做图生视频的静帧。 | 第 1 句英旧，其余新写。改：去掉否定式写法 |
+| 镜头板图说 | LibTV image-to-video board. 25 image nodes arranged for shot generation. Interface labels are in Chinese. | LibTV 图生视频节点板。25 个图片节点，为逐个生成镜头排好。 | 英旧中新。改：英文加一句说明界面是中文 |
 | 结尾 | The final film is not finished yet. | 完整的影片还没有完成。 | 新写 |
 | 画幅标签 | render / still / model view / board | 渲染图 / 静帧 / 模型视图 / 分镜组 | 新写 |
 
@@ -198,7 +209,7 @@
 | meta description | Architectural Analysis in Motion: ToolCat animations that turn architectural ideas into moving diagrams of circulation, spatial relationships and design logic. Excerpts appear in the Showreel. | 动态建筑分析（Architectural Analysis in Motion）：ToolCat 的分析动画，把建筑想法变成会动的图，讲流线、空间关系和设计逻辑。节选见 Showreel。 | 新写 |
 | 图签 · 类型 / 工作内容 | ToolCat content / Analysis · Procedural animation · Visual storytelling | ToolCat 内容 / 分析 · 程序化动画 · 视觉叙事 | 英旧中新 |
 | 摘要 导语 | Architectural ideas translated into moving diagrams: revealing spatial relationships, design logic and the decisions behind a building. | 把建筑想法变成会动的图，讲清空间关系、设计逻辑，以及一栋楼背后的决定。 | 英旧中新 |
-| 摘要 第 1 段 | These animations are ToolCat content. Each frame on this page comes from one of them. Selected excerpts appear in the Showreel on Vimeo. | 这些动画是 ToolCat 的内容，这一页的每一帧都出自其中。部分节选可以在 Vimeo 上的 Showreel 里看到。 | 新写 |
+| 摘要 第 1 段 | These animations are ToolCat content. Each frame on this page comes from one of them. Selected excerpts appear in the Showreel on Vimeo. | 这些动画是 ToolCat 的内容，这一页的每一帧都出自其中。部分节选可以在 Vimeo 上的 Showreel里看到。 | 新写（改：中文去掉链接后的空格） |
 | 摘要 第 2 段 | In every frame, colour stands for time. In the stacked building above, walking routes run from under 1 minute to under 5 minutes. In the floor-plate studies below, the scale runs from 30 to 300 seconds. | 每一帧里，颜色都代表时间。上面的叠层楼体，步行路线从 1 分钟以内到 5 分钟以内；下面的楼板研究，色标从 30 秒到 300 秒。 | 新写（数字读自图中色标） |
 | 节标题 / 节注 | Frames / Colour shows walking time | 画面 / 颜色表示步行时间 | 新写 |
 | 图 2 图说 | Routes across stacked floor plates. (White-ground version.) Each line is a walking route; the scale runs from 30 s in blue to 300 s in red. | 叠层楼板上的路线。（白底版本。）每条线是一条步行路线，色标从蓝色的 30 秒到红色的 300 秒。 | 新写 |
@@ -223,8 +234,8 @@
 | 位置（文件） | English | 中文 | 来源 |
 | --- | --- | --- | --- |
 | JSON-LD Person.description（`src/lib/seo.ts`） | （沿用样张） | 在迪拜执业的中国一级注册建筑师，有 NBBJ 上海和 Killa Design 的工作经历。以 ToolCat（工具猫研）的身份创作建筑影片、参数化动画和设计内容。 | 英旧中新 |
-| JSON-LD WebSite.description | Personal site of Yizhou Liu (刘奕舟): design, computation, storytelling and notes, in English and Chinese. | 刘奕舟的个人网站：设计、计算、叙事与笔记，中英双语。 | 新写 |
-| JSON-LD VideoObject.description（Showreel） | Showreel that includes excerpts of this work. | 作品集锦，其中包含本作品的节选。 | 新写 |
+| JSON-LD WebSite.name / description | Yizhou Liu / Personal site of Yizhou Liu (刘奕舟): design, computation, storytelling and notes, in English and Chinese. | 刘奕舟 / 刘奕舟的个人网站：设计、计算、叙事与笔记，中英双语。 | 新写（改：中文页用中文站名） |
+| JSON-LD Showreel 关联 | `subjectOf`：Architectural Storytelling — Showreel 2026（Vimeo 链接） | 同左 | 改：不再输出 VideoObject（没有真实封面和上传日期） |
 | RSS 频道说明（`src/lib/rss.ts`） | Works and notes by Yizhou Liu (刘奕舟): design, computation, storytelling. | 刘奕舟的作品和笔记：设计、计算、叙事。 | 新写 |
 | llms.txt 开头（`src/pages/llms.txt.ts`，只有英文） | Personal site of Yizhou Liu (Louis Yizhou Liu, 刘奕舟), a PRC Class 1 Registered Architect practising in Dubai, with experience at NBBJ Shanghai and Killa Design. As ToolCat (工具猫研) he makes architectural films, parametric animations and design content. The site has four sections … Projects made for employers are not published here; selected professional work is available on request. Contact: via LinkedIn. | — | 新写 |
 | llms.txt / sitemap 的页面说明（`src/lib/routes.ts`） | Selected work, the three lines of practice, latest entries and platforms. / Profile, experience at NBBJ Shanghai and Killa Design, credentials, ToolCat, platforms and contact. / For recruiters in architectural design: positioning, design, computation and storytelling with links to public work, contact. Professional work on request. | 精选作品、三条实践主线、最近更新和发布平台。/ 简介，NBBJ 上海与 Killa Design 的经历，资格，ToolCat，平台与联系方式。/ 面向建筑设计岗位招聘方：定位，设计、计算、叙事三个方向及公开作品链接，联系方式。职业项目资料可应要求提供。 | 新写 |
@@ -233,21 +244,27 @@
 
 ## 事实待确认
 
-以下事实都来自旧站或任务书，但我没法独立核实，或者会随时间过期。请逐条确认；有误就改对应文件，删掉也可以。
+下面这些事实都来自旧站、业主的交接材料或任务书，但我没法独立核实，或者会随时间过期。请在“业主回复”一栏写“对”“改成……”或“删”。行号以本次提交为准。
 
-1. **从业年限**：About 写“Over eight years at NBBJ Shanghai and Killa Design”（八年多），NBBJ “About six years”（约六年）。旧站写于 2026 年 9 月，现在是否仍准确？
-2. **NBBJ 职位**：“Former Associate”（曾任 Associate）。中文是否保留英文职称？
-3. **ToolCat 起始年**：“Since 2020”。
-4. **资格与学历**：BREEAM AP、B.Arch、MAUD。全称或院校要不要写？
-5. **受众数字**：“28,000+ combined audience across platforms”“1 million+ views on a single film”。旧站说明这些来自求职材料，不是实时数据；数字是否还要更新？“单部影片”是哪一部，要不要写明？
-6. **ToolCat 发布平台**：Bilibili、小红书、抖音、视频号。抖音、视频号目前站上没有链接，要不要加？哔哩哔哩空间 34497992 是否就是 ToolCat（工具猫研）的账号（它被写进了 JSON-LD 的 sameAs）？
-7. **Killa Design 工作内容的公开描述**：“Apartment façade development and complete design packages for smaller buildings”。这句没写项目名，但描述的是雇主项目里的工作；确认可以公开。
-8. **Case 02 年份**：图签和最近更新里写 2026（旧站写“· 2026”）。
-9. **Case 02 的 Showreel 节选**：旧站写 Case 02 有节选在 Showreel 里；新页面也这么写。确认现在的 Showreel 仍然包含。
-10. **Case 02 的说法**：“I designed the residence myself”“made with AI tools”“The final film is not finished yet”。最后一句随进度会过期。
-11. **Analysis 的图 3**：用的是旧站 `showreel-loop-poster.jpg`（Showreel 短循环 1.5 秒处的一帧）。我把它当作分析动画的一帧写进了这一页；确认它属于这组 ToolCat 分析动画。
-12. **Analysis 的“工作内容”**：“Analysis · Procedural animation · Visual storytelling”（旧站原文）。
-13. **Showreel 标题与说明**：“Architectural Storytelling — Showreel 2026”，“Selected independent and professional work”（旧站原文）。
-14. **《双甲子》**：成片状态、发布年份、观看链接、可用画面都还没有，所以是草稿。另外请确认要不要注明“校友自发制作，非学校官方作品”。
-15. **署名用名**：页面主署名用样张的 “Yizhou Liu”，作品署名用旧站的 “Louis Yizhou Liu”，JSON-LD 的 alternateName 包括 Louis Yizhou Liu、Louis Liu、刘奕舟、ToolCat、工具猫研。确认这样分工。
-16. **Vimeo 不进 sameAs**：Vimeo 链接是一部视频（Showreel），不是个人主页，所以没有放进 JSON-LD 的 sameAs。如果有 Vimeo 个人主页地址，可以补上。
+| # | 事实 | 所在页面 | 如何修改或关闭 | 业主回复 |
+|---|---|---|---|---|
+| 1 | 五层石材住宅（five storeys / 五层）。审核方看图认为是四层玻璃层加屋顶板；业主交接文档写的是五层，先保留 | 首页卡片、03 叙事列表、Case 02 摘要 | `src/content/works/case-02/en.mdx` 第 5、51 行；`zh.mdx` 第 5、51 行 | |
+| 2 | 从业八年多（Over eight years / 八年多），NBBJ 与 Killa Design 合计 | About 简介 | `src/views/AboutPage.astro` 第 39 行（en）、第 63 行（zh） | |
+| 3 | NBBJ 约六年（About six years / 大约六年） | About 经历 | `src/views/AboutPage.astro` 第 45、69 行 | |
+| 4 | NBBJ 职位 Former Associate（中文写“曾任 Associate”，保留英文职称） | About 经历 | `src/views/AboutPage.astro` 第 45、69 行 | |
+| 5 | ToolCat 2020 年起（Since 2020） | About 经历 | `src/views/AboutPage.astro` 第 46、70 行 | |
+| 6 | 资格与学历：BREEAM AP、B.Arch、MAUD（要不要写全称或院校） | About 经历 | `src/views/AboutPage.astro` 第 47、71 行 | |
+| 7 | 在 Killa Design 的工作内容：在团队内参与公寓立面深化、小型建筑的完整设计文件、建筑影片和计算化工作流程（未写项目名）。是否可以公开这样描述 | About 经历；/architect 定位段和 Projects 栏 | `src/views/AboutPage.astro` 第 44、68 行；`src/views/ArchitectPage.astro` 第 42、48、72、78 行 | |
+| 8 | 受众数字 28,000+（各平台合计）和 100 万+（单部影片播放量）。旧站说明数字来自求职材料，不是实时数据；“单部影片”是哪一部 | About ToolCat 节（**目前不显示**） | `src/site.config.ts` 第 96–102 行，`audience.show` 改成 `true` 才显示 | |
+| 9 | ToolCat 的发布平台还包括抖音、视频号（旧站写过，目前没有链接，正文已删） | About ToolCat 节 | 有地址就加进 `src/site.config.ts` 的 `platforms`（第 40 行起） | |
+| 10 | Bilibili 空间 34497992 就是 ToolCat／工具猫研的账号（它被写进 JSON-LD 的 sameAs） | 全站平台列表、JSON-LD | `src/site.config.ts` 第 49–56 行；不该进 sameAs 就把 `profile` 改成 `false` | |
+| 11 | Case 02 年份 2026 | Case 02 图签 | `src/content/works/case-02/en.mdx`、`zh.mdx` 第 10 行（删掉该行即不显示） | |
+| 12 | Showreel 里有 Case 02 的节选 | Case 02 摘要 | `src/content/works/case-02/en.mdx`、`zh.mdx` 第 55 行 | |
+| 13 | Showreel 里有分析动画的节选；Showreel 收录“独立作品和职业作品” | Analysis 卡片、摘要、视频图说；最近更新“节选见 Vimeo” | `src/content/works/analysis-in-motion/en.mdx` 第 7、11、32、44、60 行；`zh.mdx` 第 8、12、33、45、61 行 | |
+| 14 | Showreel 标题 “Architectural Storytelling — Showreel 2026” | Analysis 视频、JSON-LD | `src/site.config.ts` 第 112 行；`analysis-in-motion/en.mdx` 第 31、60 行，`zh.mdx` 第 32、61 行 | |
+| 15 | Analysis 图 3 用的是旧站 `showreel-loop-poster.jpg`（Showreel 短循环 1.5 秒处的一帧），我把它当作这组 ToolCat 分析动画的一帧 | Analysis 图 3 | `src/content/works/analysis-in-motion/en.mdx` 第 54 行，`zh.mdx` 第 55 行（删掉这行 `<Plate>` 即撤下） | |
+| 16 | Analysis 的工作内容：Analysis · Procedural animation · Visual storytelling（旧站原文） | Analysis 图签 | `src/content/works/analysis-in-motion/en.mdx` 第 26 行，`zh.mdx` 第 27 行 | |
+| 17 | Case 02 的说法：“I designed the residence myself”“made with AI tools”“The final film is not finished yet”（最后一句会随进度过期） | Case 02 摘要和结尾 | `src/content/works/case-02/en.mdx`、`zh.mdx` 第 51、132 行 | |
+| 18 | 《双甲子》：成片状态、年份、观看链接、可用画面；是否注明“校友自发制作，非学校官方作品” | 草稿，不在正式构建里 | `src/content/works/shuang-jiazi/en.mdx`、`zh.mdx`；发布时把第 13 行（en）、第 11 行（zh）的 `draft` 改成 `false` | |
+| 19 | 署名分工：页面主署名用样张的 “Yizhou Liu”；作品署名用旧站的 “Louis Yizhou Liu”；JSON-LD alternateName 包括 Louis Yizhou Liu、Louis Liu、刘奕舟、ToolCat、工具猫研 | 全站 | `src/site.config.ts` 第 13–16 行 | |
+| 20 | Vimeo 链接是一部视频，不是个人主页，所以没有放进 JSON-LD sameAs。有 Vimeo 个人主页的话可以补 | JSON-LD | `src/site.config.ts` 的 `platforms` 加一条 `profile: true` 的 Vimeo 主页 | |

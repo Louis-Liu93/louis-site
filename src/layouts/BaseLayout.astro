@@ -14,7 +14,6 @@ import Head, { type OgImage } from '@/components/Head.astro';
 import Masthead from '@/components/Masthead.astro';
 import Footer from '@/components/Footer.astro';
 import { HTML_LANG, t, type Lang } from '@/i18n/ui';
-import type { PictureSet } from '@/lib/images';
 
 interface Props {
   lang: Lang;
@@ -25,7 +24,6 @@ interface Props {
   ogType?: 'website' | 'article' | 'profile';
   jsonld?: object[];
   noindex?: boolean;
-  preload?: { light: PictureSet; dark?: PictureSet };
   current?: string;
 }
 const props = Astro.props;

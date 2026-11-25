@@ -29,6 +29,11 @@ for (const [name, path] of PAGES) {
 }
 SHOTS.push(['home-desktop-light-zh', '/zh/', 1440, 'light']);
 SHOTS.push(['case-02-desktop-light-zh', '/zh/storytelling/case-02/', 1440, 'light']);
+SHOTS.push(['about-desktop-light-zh', '/zh/about/', 1440, 'light']);
+SHOTS.push(['architect-desktop-light-zh', '/zh/architect/', 1440, 'light']);
+SHOTS.push(['design-desktop-light', '/design/', 1440, 'light']);
+SHOTS.push(['design-mobile-light', '/design/', 390, 'light']);
+SHOTS.push(['notes-desktop-dark-zh', '/zh/notes/', 1440, 'dark']);
 
 // After `SHOW_DRAFTS=1 npm run build`, run with DRAFT_SHOTS=1 to review drafts
 // (e.g. the home page with three selected works). Not for production.
@@ -84,6 +89,21 @@ try {
     console.log(`${name}: ${info.cw}px wide, page ${info.h}px${info.sw > info.cw ? ` OVERFLOW ${info.sw}` : ''}${info.broken.length ? ` BROKEN ${info.broken.join(', ')}` : ''}`);
     for (const l of logs) console.log(`  ${l}`);
     await ctx.close();
+  }
+  // The enlarge dialog in the Screening theme (viewport only).
+  if (!filters.length || filters.some((f) => 'case-02-zoom-dark'.includes(f))) {
+    if (process.env.DRAFT_SHOTS !== '1') {
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+      await ctx.addInitScript(() => localStorage.setItem('yl-theme', 'dark'));
+      const page = await ctx.newPage();
+      await page.goto(`${BASE}/storytelling/case-02/`, { waitUntil: 'networkidle' });
+      await page.click('.cover a[data-zoom]');
+      await page.waitForFunction(() => document.querySelector('#zoom img')?.complete);
+      await page.waitForTimeout(300);
+      await page.screenshot({ path: join(ROOT, 'shots', 'case-02-zoom-dark.png') });
+      console.log('case-02-zoom-dark: enlarge dialog, Screening theme');
+      await ctx.close();
+    }
   }
 } finally {
   await browser.close();

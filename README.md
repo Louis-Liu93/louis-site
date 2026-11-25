@@ -67,23 +67,24 @@ scripts/                检查、截图、本地服务器脚本
 
 ## 5. 加一个作品
 
-1. 复制模板：`cp -r templates/work src/content/works/<slug>`。`<slug>` 用小写英文和连字符，它就是网址的一段，例如 `src/content/works/harbour-study/` → `/storytelling/harbour-study/` 和 `/zh/storytelling/harbour-study/`。
-2. 图片放进 `src/content/works/<slug>/images/`（命名见第 7 节）。
-3. 填 `en.mdx` 和 `zh.mdx` 的 frontmatter。两份文件的 `column`、`draft`、`date` 必须一致，构建会检查。不知道的字段就删掉，**不要猜日期、数字和署名**。
-4. 写正文：用 `<Section>` 分节，`<Plate>` 放图，`<Frames>` 两列图组，`<Pair>` 对照，`<Feature>` 图文并排，`<VideoEmbed>` 嵌视频。参考 `src/content/works/case-02/`。
-5. `npm run dev:drafts` 本地看；满意后把两份文件的 `draft` 改成 `false`。
-6. 想放到首页“精选作品”，给两份文件同样的 `featured: 数字`（1 是大图位）。不写就不上首页，但仍在栏目页、最近更新、RSS、sitemap、llms.txt 里。
-7. `npm run verify`，看一眼 `npm run shots` 的截图，然后提交。
-8. 新写的文案按惯例记进 `CONTENT-REVIEW.md`。
+1. 复制模板：`cp -r templates/work src/content/works/<slug>`。`<slug>` 用小写英文和连字符，它就是网址的一段，例如 `src/content/works/harbour-study/` 对应 `/storytelling/harbour-study/` 和 `/zh/storytelling/harbour-study/`。
+2. 先确认能构建：`npm run build`。模板原样就能通过：它是草稿（`draft: true`），封面位置用占位画框（`placeholder`），正式构建里不会出现。`npm run dev:drafts` 可以看到它。
+3. 改两份文件的 frontmatter：`title`、`summary`、`column` 等。`en.mdx` 和 `zh.mdx` 的 `column`、`draft`、`date` 必须一致，构建会检查。不知道的字段就删掉，**不要猜日期、数字和署名**。
+4. 放图：图片放进 `src/content/works/<slug>/images/`（命名见第 7 节）。有了封面图，就删掉 `placeholder` 那一行，把注释里的 `cover:` 那几行取消注释、改好路径和 alt。正文里要用的图，在 `import { Section … } from '@/components/mdx';` 下面逐行加 `import still01 from './images/still-01.jpg';`，**最后一行 import 后面留一个空行**，然后在正文里写 `<Plate light={still01} … />`。
+5. 写正文：用 `<Section>` 分节，`<Plate>` 放图，`<Frames>` 两列图组，`<Pair>` 对照，`<Feature>` 图文并排，`<VideoEmbed>` 嵌视频。模板末尾的注释里有写法示例；完整的例子见 `src/content/works/case-02/`。
+6. 每改一步都可以 `npm run dev:drafts` 本地看。满意后把两份文件的 `draft` 都改成 `false`。
+7. 想放到首页“精选作品”，给两份文件同样的 `featured: 数字`（1 是大图位）。不写就不上首页，但仍然出现在栏目页、最近更新、RSS、sitemap 和 llms.txt 里。
+8. `npm run verify`，再看一眼 `npm run shots` 的截图，然后提交。
+9. 新写的文案按惯例记进 `CONTENT-REVIEW.md`。
 
 ## 6. B 站发了新视频后怎么加一页
 
 1. 决定栏目：建筑影片 → `storytelling`；参数化 / 分析动画 → `computation`；设计讲解 → `design`；过程短记 → 用笔记（第 8 节）。
 2. 复制模板：`cp -r templates/work src/content/works/<slug>`。
-3. 封面：从成片导出一帧，1920px 宽以上的 JPG，存为 `images/cover.jpg`（只有一张时把 frontmatter 里的 `dark:` 删掉）。深色画面想在浅色主题里换白底版，见第 7 节。
+3. 封面：从成片导出一帧，1920px 宽以上的 JPG，存为 `images/cover.jpg`。在两份 frontmatter 里删掉 `placeholder` 那一行，取消注释 `cover:` 那几行；只有一张图时把 `dark:` 那行删掉。深色画面想在浅色主题里换白底版，见第 7 节。
 4. frontmatter 里填：
    ```yaml
-   date: 2026-12-01            # B 站上的发布日期
+   date: 2026-12-01            # B 站上的发布日期（有日期和封面时，JSON-LD 会输出 VideoObject）
    status: released
    video:
      platform: bilibili
@@ -112,8 +113,9 @@ scripts/                检查、截图、本地服务器脚本
 ## 8. 加一篇笔记
 
 1. `mkdir -p src/content/notes/<slug> && cp templates/note/*.md src/content/notes/<slug>/`
-2. 填 frontmatter（笔记应该有真实的 `date`），写正文（普通 Markdown 即可；要用图片组件就把文件改成 `.mdx`）。
-3. `draft: false` → `npm run verify` → 提交。笔记出现在 04 笔记、首页最近更新和 RSS。
+2. `npm run build` 确认能过（模板原样是草稿）。
+3. 填两份文件的 frontmatter，取消注释 `date` 并写上真实发布日期（两份一致），写正文（普通 Markdown 即可；要用图片组件就把文件改成 `.mdx`，写法同作品）。
+4. 两份都改成 `draft: false` → `npm run verify` → 提交。笔记会出现在 04 笔记、首页最近更新和 RSS。
 
 ## 9. 站点配置
 
@@ -126,6 +128,8 @@ scripts/                检查、截图、本地服务器脚本
 | `cvPath` | CV 文件。把 PDF 放到 `public/`（例如 `public/louis-yizhou-liu-cv.pdf`），这里写 `'/louis-yizhou-liu-cv.pdf'`；`null` 时不显示下载按钮。 |
 | `platforms` | 平台链接。`url: null` 的平台显示“即将添加 / Link to come”，不生成链接（目前小红书、YouTube）。`profile: true` 的会进 JSON-LD `sameAs`。 |
 | `showreel` | Vimeo Showreel 的地址和嵌入地址。 |
+| `audience` | About 页 ToolCat 区块的受众数字。`show: false`（默认）时不显示；业主确认数字后改成 `true`，并按需更新 `figures`。 |
+| `portrait` | About 页简介旁的肖像。把图片放进 `src/assets/portrait/`，这里写 `{ file: 'portrait.jpg', alt: { en: '…', zh: '…' } }`；`null` 时不渲染，也不留空框。 |
 
 ## 10. 部署到 Cloudflare Pages
 

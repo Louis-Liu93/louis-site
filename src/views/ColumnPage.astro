@@ -37,7 +37,7 @@ const next = COLUMN_LIST[i + 1];
 
 const name = col.name[lang];
 const title = lang === 'zh' ? `${col.n} ${name} · ${site.nameZh}` : `${col.n} ${name} · ${site.name}`;
-const description = `${col.statement[lang]} ${entries.length ? '' : col.empty[lang]}`.trim();
+const description = [col.statement[lang], entries.length ? '' : col.empty[lang]].filter(Boolean).join(lang === 'zh' ? '' : ' ');
 const listTitle = column === 'notes' ? (lang === 'zh' ? '全部笔记' : 'All notes') : lang === 'zh' ? '作品' : 'Works';
 
 const jsonld = [
@@ -64,7 +64,6 @@ const jsonld = [
   path={path}
   ogImage={og}
   jsonld={jsonld}
-  preload={leadSets?.dark ? leadSets : undefined}
   current={column}
 >
   <PageHero
@@ -82,7 +81,8 @@ const jsonld = [
   />
 
   {entries.length === 0 ? (
-    <Section title={listTitle} id="entries" prose={false}>
+    <Section title={listTitle} id="entries">
+      {col.intro && <p>{col.intro[lang]}</p>}
       <div class="empty">
         <p>{col.empty[lang]}</p>
         {col.emptyMore && (

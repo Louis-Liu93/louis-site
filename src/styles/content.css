@@ -61,6 +61,16 @@
 .feature__text p + p { margin-top: 10px; }
 .feature__n { color: var(--graphite); margin-bottom: 8px; }
 
+/* A list (e.g. platforms) inside a prose body. */
+.prose > .ch { margin-top: clamp(24px, 2.4vw, 36px); max-width: none; list-style: none; padding-left: 0; }
+
+/* Profile text beside a portrait (About). */
+.with-portrait {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+  column-gap: var(--g); align-items: start;
+}
+.with-portrait > .prose { min-width: 0; }
+
 /* Video plate beside a text link. */
 .video__links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; }
 
@@ -68,6 +78,7 @@
   .feature { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
 }
 @media (max-width: 719px) {
+  .with-portrait { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
   .frames, .pair { grid-template-columns: minmax(0, 1fr); }
   .feature { grid-template-columns: minmax(0, 1fr); }
   .feature__text { padding-top: 18px; }

@@ -30,12 +30,14 @@ export function personNode(lang: Lang) {
 }
 
 export function websiteNode(lang: Lang) {
+  const name = lang === 'zh' ? site.nameZh : site.name;
+  const other = lang === 'zh' ? site.name : site.nameZh;
   return {
     '@type': 'WebSite',
     '@id': WEBSITE_ID,
     url: absolute('/'),
-    name: site.name,
-    alternateName: [site.nameZh, ...site.alternateNames.filter((n) => n !== site.nameZh)],
+    name,
+    alternateName: [other, ...site.alternateNames.filter((n) => n !== name && n !== other)],
     inLanguage: [HTML_LANG.en, HTML_LANG.zh],
     author: { '@id': PERSON_ID },
     publisher: { '@id': PERSON_ID },
@@ -78,18 +80,22 @@ export function creativeWorkNode(entry: Entry, url: string, imageUrl: string | u
   if (d.tags.length) node.keywords = d.tags.join(', ');
   if (d.status === 'wip') node.creativeWorkStatus = 'Work in progress';
   if (d.video) {
-    node.video = {
-      '@type': 'VideoObject',
-      name: d.video.title,
-      url: d.video.url,
-      ...(d.video.embedUrl ? { embedUrl: d.video.embedUrl } : {}),
-      ...(imageUrl ? { thumbnailUrl: imageUrl } : {}),
-      description: d.video.isWork
-        ? d.summary
-        : d.lang === 'zh'
-          ? '作品集锦，其中包含本作品的节选。'
-          : 'Showreel that includes excerpts of this work.',
-    };
+    // A VideoObject needs a real thumbnail and upload date. Only a video that is
+    // the work itself, with a known date and a cover frame, gets one; otherwise
+    // the video page is linked as a related work.
+    if (d.video.isWork && published && imageUrl) {
+      node.video = {
+        '@type': 'VideoObject',
+        name: d.video.title,
+        description: d.summary,
+        url: d.video.url,
+        ...(d.video.embedUrl ? { embedUrl: d.video.embedUrl } : {}),
+        thumbnailUrl: imageUrl,
+        uploadDate: published,
+      };
+    } else {
+      node.subjectOf = { '@type': 'CreativeWork', name: d.video.title, url: d.video.url };
+    }
   }
   return node;
 }

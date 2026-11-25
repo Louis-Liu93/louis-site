@@ -1,6 +1,8 @@
 ---
-# Copy this folder to src/content/works/<slug>/ (the folder name becomes the URL),
-# fill in both en.mdx and zh.mdx, put pictures in images/, then delete these comments.
+# Template for a new work. Copy the whole folder:
+#   cp -r templates/work src/content/works/<slug>
+# It builds as it is (draft, with a placeholder frame instead of a cover).
+# Fill in both en.mdx and zh.mdx, add pictures to images/, then set draft: false.
 # Leave out any field you do not know. Never guess a date, number or credit.
 title: "English title"
 # originalTitle: "《中文片名》"      # only for works titled in Chinese
@@ -12,34 +14,41 @@ summary: "One or two sentences: what it is. Used on cards, in search results, RS
 # quote: "“A short line from the work.”"
 column: storytelling                # design | computation | storytelling
 lang: en
-# date: 2026-12-01                  # publication date, only if known
+# date: 2026-12-01                  # publication date, only if known (same in en and zh)
 # year: 2026
-draft: true                         # set to false to publish
+draft: true                         # set to false (in en and zh) to publish
 # status: wip                       # wip | excerpts | released
 flags: []                           # e.g. ["Original concept"]
 tags: []
 # featured: 2                       # position in "Selected work" on the home page
 order: 50                           # order inside its column page
-cover:
-  light: ./images/cover-light.jpg   # Sheet theme (or the only source)
-  dark: ./images/cover-dark.jpg     # Screening theme; same ratio as light; delete if none
-  alt: "What the picture shows, in a full sentence."
-  # altDark: "Alt text for the dark source, if it shows something different."
-  title: "Caption lead."
-  caption: "Caption text."
-  format: "render"                  # render | still | animation frame | model view ...
-# placeholder: "what the cover should be. Suggested ratio 16:9."   # use instead of cover when there is no image yet
-facts: []                           # rows for the title block: - { k: "Type", v: "..." }
+# While there is no picture, this placeholder frame is shown instead of a cover:
+placeholder: "a still from the work. Suggested ratio 16:9."
+# When the picture is in images/, delete the placeholder line above and use:
+# cover:
+#   light: ./images/cover.jpg       # Sheet theme (or the only source)
+#   dark: ./images/cover-dark.jpg   # Screening theme, optional; same ratio as light
+#   alt: "What the picture shows, in a full sentence."
+#   title: "Caption lead."
+#   caption: "Caption text."
+#   format: "still"                 # render | still | animation frame | model view ...
+facts: []                           # rows for the title block, e.g. - { k: "Type", v: "..." }
 # credit: "Concept and direction: Louis Yizhou Liu."
 # video:                            # only with a real address
 #   platform: bilibili              # vimeo | bilibili | youtube
 #   url: "https://www.bilibili.com/video/BV..."
 #   embedUrl: "https://player.bilibili.com/player.html?bvid=BV...&autoplay=0"
 #   title: "Video title as published"
-#   isWork: true                    # true if the video is this work; false if it only contains excerpts
+#   isWork: true                    # true if the video is this work; false if it only has excerpts
 ---
 import { Section, Plate, Frames, Pair, Feature, Lead, VideoEmbed } from '@/components/mdx';
-{/* import still01 from './images/still-01.jpg'; */}
+
+{/*
+  Pictures: add one import per image right under the import line above,
+  with an empty line after the last import, for example
+    import still01 from './images/still-01.jpg';
+  and use it as <Plate light={still01} ... />. More examples at the end of this file.
+*/}
 
 <Section title="Summary" id="summary">
 
@@ -50,13 +59,15 @@ Two or three short paragraphs: what it is, how it was made, where to watch it.
 </Section>
 
 {/*
-<Section title="Video" id="video">
-<VideoEmbed platform="Bilibili" embedUrl="https://player.bilibili.com/player.html?bvid=BV...&autoplay=0" url="https://www.bilibili.com/video/BV..." title="Video title" caption="Where and when it was published." />
-</Section>
+  Examples (move them out of this comment to use them):
 
-<Section title="Key frames" id="frames">
-<Frames>
-  <Plate light={still01} n={2} format="still" size="half" title="01 Title." caption="What happens in this frame." alt="What the picture shows." />
-</Frames>
-</Section>
+  <Section title="Video" id="video">
+  <VideoEmbed platform="Bilibili" embedUrl="https://player.bilibili.com/player.html?bvid=BV...&autoplay=0" url="https://www.bilibili.com/video/BV..." title="Video title" caption="Where and when it was published." />
+  </Section>
+
+  <Section title="Key frames" id="frames">
+  <Frames>
+    <Plate light={still01} n={2} format="still" size="half" title="01 Title." caption="What happens in this frame." alt="What the picture shows." />
+  </Frames>
+  </Section>
 */}

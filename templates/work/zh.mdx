@@ -1,62 +1,72 @@
 ---
-# Copy this folder to src/content/works/<slug>/ (the folder name becomes the URL),
-# fill in both en.mdx and zh.mdx, put pictures in images/, then delete these comments.
-# Leave out any field you do not know. Never guess a date, number or credit.
+# 新作品模板。整个文件夹复制过去：
+#   cp -r templates/work src/content/works/<slug>
+# 原样就能构建通过（草稿状态，用占位画框代替封面）。
+# 填好 en.mdx 和 zh.mdx，把图片放进 images/，最后把 draft 改成 false。
+# 不知道的字段就删掉，不要猜日期、数字和署名。
 title: "中文标题"
-# originalTitle: "《中文片名》"      # only for works titled in Chinese
-# subtitle: "One-line subtitle"
-# shortTitle: "Short title"         # for the title block and pager
-summary: "One or two sentences: what it is. Used on cards, in search results, RSS and llms.txt."
-# description: "Longer meta description if the summary is too short (under 170 characters)."
-# cardNotes: ["Extra card line. Links like [Showreel](https://vimeo.com/1222457168) work."]
-# quote: "“A short line from the work.”"
-column: storytelling                # design | computation | storytelling
+# originalTitle: "《中文片名》"
+# subtitle: "副标题"
+# shortTitle: "短标题"
+summary: "一两句话说清楚这是什么。用于卡片、搜索结果、RSS 和 llms.txt。"
+# description: "摘要太短时，写一段更完整的页面描述（170 字以内）。"
+# cardNotes: ["卡片上的补充一行，可以写 [Showreel](https://vimeo.com/1222457168) 这样的链接。"]
+# quote: "“作品里的一句话。”"
+column: storytelling                # design | computation | storytelling（与 en 一致）
 lang: zh
-# date: 2026-12-01                  # publication date, only if known
+# date: 2026-12-01                  # 发布日期，确定了才写（与 en 一致）
 # year: 2026
-draft: true                         # set to false to publish
+draft: true                         # 发布时 en 和 zh 都改成 false
 # status: wip                       # wip | excerpts | released
-flags: []                           # e.g. ["Original concept"]
+flags: []                           # 例如 ["原创概念"]
 tags: []
-# featured: 2                       # position in "Selected work" on the home page
-order: 50                           # order inside its column page
-cover:
-  light: ./images/cover-light.jpg   # Sheet theme (or the only source)
-  dark: ./images/cover-dark.jpg     # Screening theme; same ratio as light; delete if none
-  alt: "What the picture shows, in a full sentence."
-  # altDark: "Alt text for the dark source, if it shows something different."
-  title: "Caption lead."
-  caption: "Caption text."
-  format: "render"                  # render | still | animation frame | model view ...
-# placeholder: "what the cover should be. Suggested ratio 16:9."   # use instead of cover when there is no image yet
-facts: []                           # rows for the title block: - { k: "Type", v: "..." }
-# credit: "Concept and direction: Louis Yizhou Liu."
-# video:                            # only with a real address
-#   platform: bilibili              # vimeo | bilibili | youtube
+# featured: 2                       # 首页“精选作品”里的位置（与 en 一致）
+order: 50
+# 还没有图片时，用这个占位画框代替封面：
+placeholder: "作品中的一个画面。建议画幅 16:9。"
+# 图片放进 images/ 后，删掉上面这行 placeholder，改用：
+# cover:
+#   light: ./images/cover.jpg
+#   dark: ./images/cover-dark.jpg   # 深色主题用，可选；与 light 同比例
+#   alt: "用完整的一句话说清楚画面里是什么。"
+#   title: "图说标题。"
+#   caption: "图说正文。"
+#   format: "静帧"
+facts: []
+# credit: "概念与导演：刘奕舟。"
+# video:
+#   platform: bilibili
 #   url: "https://www.bilibili.com/video/BV..."
 #   embedUrl: "https://player.bilibili.com/player.html?bvid=BV...&autoplay=0"
-#   title: "Video title as published"
-#   isWork: true                    # true if the video is this work; false if it only contains excerpts
+#   title: "视频发布时的标题"
+#   isWork: true
 ---
 import { Section, Plate, Frames, Pair, Feature, Lead, VideoEmbed } from '@/components/mdx';
-{/* import still01 from './images/still-01.jpg'; */}
+
+{/*
+  图片：在上面那行 import 下面逐行加 import，最后一行 import 后面空一行，例如
+    import still01 from './images/still-01.jpg';
+  然后这样用：<Plate light={still01} ... />。更多写法见文件末尾。
+*/}
 
 <Section title="摘要" id="summary">
 
-<Lead>One sentence that carries the idea.</Lead>
+<Lead>一句话说清这件作品的核心想法。</Lead>
 
-Two or three short paragraphs: what it is, how it was made, where to watch it.
+两三段短文：它是什么，怎么做的，在哪里能看到。
 
 </Section>
 
 {/*
-<Section title="视频" id="video">
-<VideoEmbed platform="Bilibili" embedUrl="https://player.bilibili.com/player.html?bvid=BV...&autoplay=0" url="https://www.bilibili.com/video/BV..." title="Video title" caption="Where and when it was published." />
-</Section>
+  写法示例（要用时移到注释外面）：
 
-<Section title="关键帧" id="frames">
-<Frames>
-  <Plate light={still01} n={2} format="still" size="half" title="01 Title." caption="What happens in this frame." alt="What the picture shows." />
-</Frames>
-</Section>
+  <Section title="视频" id="video">
+  <VideoEmbed platform="Bilibili" embedUrl="https://player.bilibili.com/player.html?bvid=BV...&autoplay=0" url="https://www.bilibili.com/video/BV..." title="视频标题" caption="发布在哪里、什么时候。" />
+  </Section>
+
+  <Section title="关键帧" id="frames">
+  <Frames>
+    <Plate light={still01} n={2} format="静帧" size="half" title="01 标题。" caption="这一帧里发生了什么。" alt="画面里是什么。" />
+  </Frames>
+  </Section>
 */}

@@ -109,6 +109,19 @@ for (const file of htmlFiles) {
     checkTarget(c, url, where);
   }
 
+  // loading: at most one eager image per page (the first image, with high
+  // priority); every other image is lazy.
+  const imgs = root.querySelectorAll('main img');
+  const eager = imgs.filter((i) => i.getAttribute('loading') === 'eager');
+  if (eager.length > 1) fail(`${where}: ${eager.length} eager images (only the first image may be eager)`);
+  if (eager.length === 1) {
+    inc('pages with an eager priority image');
+    if (eager[0] !== imgs[0]) fail(`${where}: the eager image is not the first image on the page`);
+    if (eager[0].getAttribute('fetchpriority') !== 'high') fail(`${where}: the eager image lacks fetchpriority="high"`);
+  }
+  for (const i of imgs) if (i !== eager[0] && i.getAttribute('loading') !== 'lazy') fail(`${where}: image ${i.getAttribute('src')} is not lazy`);
+  inc('lazy images', imgs.length - eager.length);
+
   // images: alt and dimensions
   for (const img of root.querySelectorAll('img')) {
     inc('img elements');

@@ -22,10 +22,16 @@ const u = t(lang);
     </div>
     <div class="ft__cell ft__cell--readout">
       <span class="ft__k t-mono">{u.scale}</span>
-      <div class="bar bar--scale v-sheet-b" aria-hidden="true"><span class="bar__i"></span><span class="bar__a">0</span><span class="bar__b">1 m</span></div>
-      <div class="bar bar--frames v-screen-b" aria-hidden="true"><span class="bar__i"></span><span class="bar__a">0</span><span class="bar__b">1 s</span></div>
-      <p class="ft__v v-sheet-b">{u.scaleSheet}</p>
-      <p class="ft__v v-screen-b">{u.scaleScreen}</p>
+      <div class="stack">
+        <div class="vis-sheet">
+          <div class="bar bar--scale" aria-hidden="true"><span class="bar__i"></span><span class="bar__a">0</span><span class="bar__b">1 m</span></div>
+          <p class="ft__v">{u.scaleSheet}</p>
+        </div>
+        <div class="vis-screen">
+          <div class="bar bar--frames" aria-hidden="true"><span class="bar__i"></span><span class="bar__a">0</span><span class="bar__b">1 s</span></div>
+          <p class="ft__v">{u.scaleScreen}</p>
+        </div>
+      </div>
     </div>
     <div class="ft__cell">
       <span class="ft__k t-mono">{u.rights}</span>

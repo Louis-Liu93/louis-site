@@ -3,12 +3,16 @@
 import { site } from '@/site.config';
 import { t, type Lang } from '@/i18n/ui';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props {
+  lang: Lang;
+  /** Render inside an existing section body (no sec__body class of its own). */
+  inBody?: boolean;
+}
+const { lang, inBody = false } = Astro.props;
 const u = t(lang);
 const short = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 ---
-<ul class="sec__body ch">
+<ul class:list={['ch', { sec__body: !inBody }]}>
   {site.platforms.map((p) => {
     const name =
       lang === 'zh' && p.nameZh && p.id === 'xiaohongshu' ? (

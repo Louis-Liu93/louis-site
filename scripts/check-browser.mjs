@@ -38,6 +38,7 @@ pages.push('/this-page-does-not-exist/', '/zh/this-page-does-not-exist/');
 const failures = [];
 const fail = (m) => failures.push(m);
 let loads = 0;
+const heights = new Map(); // `${path}@${width}` -> { light, dark }
 
 const server = await serve(DIST, PORT);
 const browser = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
@@ -71,7 +72,7 @@ const MEASURE = () => {
     const fs = parseFloat(getComputedStyle(el).fontSize);
     if (fs < 12) small.add(`${fs}px "${n.nodeValue.trim().slice(0, 30)}" in ${el.tagName.toLowerCase()}.${el.className}`);
   }
-  return { sw: de.scrollWidth, vw, over: over.slice(0, 5), small: [...small].slice(0, 5), theme: de.getAttribute('data-theme') };
+  return { sw: de.scrollWidth, vw, h: de.scrollHeight, over: over.slice(0, 5), small: [...small].slice(0, 5), theme: de.getAttribute('data-theme') };
 };
 
 try {
@@ -91,6 +92,8 @@ try {
         loads++;
         const m = await page.evaluate(MEASURE);
         const tag = `${path} @${width} ${theme}`;
+        const hk = `${path}@${width}`;
+        heights.set(hk, { ...(heights.get(hk) ?? {}), [theme]: m.h });
         if (m.theme !== theme) fail(`${tag}: theme not applied (${m.theme})`);
         if (m.sw > m.vw) fail(`${tag}: horizontal overflow ${m.sw} > ${m.vw}: ${m.over.join('; ')}`);
         if (m.small.length) fail(`${tag}: text under 12px: ${m.small.join('; ')}`);
@@ -100,6 +103,12 @@ try {
     }
   }
   console.log(`layout: ${pages.length} pages × ${WIDTHS.length} widths × ${THEMES.length} themes = ${loads} page loads`);
+  let same = 0;
+  for (const [k, v] of heights) {
+    if (v.light === v.dark) same++;
+    else fail(`${k}: page height differs by theme (light ${v.light}px, dark ${v.dark}px)`);
+  }
+  console.log(`page height identical in both themes: ${same} of ${heights.size} page × width pairs`);
 
   // ---------- 2. one visible image per plate, correct source per theme ----------
   for (const scheme of ['light', 'dark']) {
@@ -117,21 +126,44 @@ try {
       });
       await page.waitForLoadState('networkidle');
       const want = stored ?? scheme;
-      const r = await page.evaluate(() =>
-        [...document.querySelectorAll('.plate--img')].map((p) => {
-          const shown = [...p.querySelectorAll('picture')].filter((x) => getComputedStyle(x).display !== 'none');
-          return { n: shown.length, cls: shown.map((x) => x.className).join(' ') };
-        }),
-      );
-      const bad = r.filter((x) => x.n !== 1);
-      if (bad.length) fail(`case-02 (OS ${scheme}, stored ${stored}): ${bad.length} plates show ${bad.map((b) => b.n).join(',')} images`);
-      const dual = r.filter((x) => /src-(light|dark)/.test(x.cls));
-      if (dual.some((x) => !x.cls.includes(`src-${want}`))) fail(`case-02 (OS ${scheme}, stored ${stored}): dual plate shows the wrong theme source`);
-      const coverWrong = [...requested].filter((f) => f.startsWith(`front-elevation-${want === 'dark' ? 'light' : 'dark'}`));
-      if (coverWrong.length) fail(`case-02 (OS ${scheme}, stored ${stored}): downloaded the hidden cover source: ${coverWrong.join(', ')}`);
-      console.log(`theme sources: OS ${scheme}, stored ${stored ?? 'none'} -> ${want}; ${r.length} plates, ${dual.length} dual, each shows one image; ${requested.size} image files requested`);
+      const other = want === 'dark' ? 'light' : 'dark';
+      const r = await page.evaluate(() => ({
+        plates: [...document.querySelectorAll('.plate--img')].map((p) => [...p.querySelectorAll('picture')].filter((x) => getComputedStyle(x).display !== 'none').length),
+        cover: (() => {
+          const img = document.querySelector('.cover picture[data-auto-theme] img');
+          return img ? { src: img.currentSrc.split('/').pop(), alt: img.alt, loading: img.getAttribute('loading'), fp: img.getAttribute('fetchpriority') } : null;
+        })(),
+      }));
+      const bad = r.plates.filter((n) => n !== 1);
+      if (bad.length) fail(`case-02 (OS ${scheme}, stored ${stored}): ${bad.length} plates show ${bad.join(',')} images`);
+      if (!r.cover) fail('case-02: priority cover picture not found');
+      else {
+        if (!r.cover.src.startsWith(`front-elevation-${want}`)) fail(`case-02 (OS ${scheme}, stored ${stored}): cover shows ${r.cover.src}, expected the ${want} source`);
+        if (r.cover.loading !== 'eager' || r.cover.fp !== 'high') fail('case-02: cover is not eager + fetchpriority=high');
+        if (want === 'dark' && !/night/.test(r.cover.alt)) fail(`case-02 (OS ${scheme}, stored ${stored}): cover alt not switched to the dark text`);
+      }
+      const hidden = [...requested].filter((f) => f.startsWith(`front-elevation-${other}`));
+      // Only when the stored choice overrides the system theme may the browser
+      // have started the system-theme source before the page script corrects it.
+      if (hidden.length && stored === null) fail(`case-02 (OS ${scheme}): downloaded the hidden cover source: ${hidden.join(', ')}`);
+      console.log(`theme sources: OS ${scheme}, stored ${stored ?? 'none'} -> ${want}; ${r.plates.length} plates each show one image; cover ${r.cover?.src}; hidden-source downloads: ${hidden.length}${stored ? ' (override case)' : ''}`);
       await ctx.close();
     }
+  }
+  // switching theme at runtime swaps the cover source and alt
+  {
+    const ctx = await newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'light' }, null);
+    const page = await ctx.newPage();
+    await page.goto(`${BASE}/storytelling/case-02/`, { waitUntil: 'networkidle' });
+    await page.click('[data-set-theme="dark"]');
+    await page.waitForFunction(() => /front-elevation-dark/.test(document.querySelector('.cover img').currentSrc), null, { timeout: 5000 }).catch(() => {});
+    const after = await page.evaluate(() => {
+      const img = document.querySelector('.cover img');
+      return { src: img.currentSrc.split('/').pop(), alt: img.alt, h: document.documentElement.scrollHeight };
+    });
+    if (!after.src.startsWith('front-elevation-dark') || !/night/.test(after.alt)) fail(`theme switch: cover did not switch to the dark source (${after.src})`);
+    console.log(`theme switch at runtime: cover -> ${after.src}; alt -> "${after.alt.slice(0, 40)}…"`);
+    await ctx.close();
   }
 
   // ---------- 3. JavaScript disabled ----------
@@ -198,6 +230,22 @@ try {
     const closed = await page.evaluate(() => !document.getElementById('zoom').open);
     if (!closed) fail('zoom: Close button did not close the dialog');
     console.log(`zoom dialog: opens on Enter (${open.title}), Escape closes it: ${!after.open}, focus returns: ${after.focus}, Close button works: ${closed}`);
+    await ctx.close();
+  }
+  {
+    const ctx = await newContext({ viewport: { width: 1440, height: 900 } }, 'dark');
+    const page = await ctx.newPage();
+    await page.goto(`${BASE}/storytelling/case-02/`, { waitUntil: 'load' });
+    await page.locator('.cover a[data-zoom]').click();
+    await page.waitForTimeout(200);
+    const d = await page.evaluate(() => ({
+      title: document.querySelector('.zoom__title').textContent,
+      cap: document.querySelector('.zoom__cap').textContent,
+      src: document.querySelector('#zoom img').getAttribute('src'),
+    }));
+    if (!/^Shot 01 · Front elevation at night\./.test(d.title)) fail(`zoom (dark): title is "${d.title}"`);
+    if (!/front-elevation-dark/.test(d.src)) fail(`zoom (dark): opened ${d.src}`);
+    console.log(`zoom dialog in Screening theme: "${d.title}" / "${d.cap}" / ${d.src.split('/').pop()}`);
     await ctx.close();
   }
 

@@ -25,7 +25,8 @@
 - 不知道日期就不写 `date`，JSON-LD 也不写 `datePublished`。
 - 不确定的事实写进 `CONTENT-REVIEW.md` 的“事实待确认”，不要自己补。
 - 用了 AI 生成的画面要说明（Case 02 写明是 AI-enabled film experiment / 用到了 AI 工具）。
-- 职业作品不能暗示是一人独立完成；署名照业主给的写。
+- 职业作品不能暗示是一人独立完成；署名照业主给的写。描述在雇主处做过的工作，一律写成“在 Killa Design 团队内参与……／Within the Killa Design team, contributed to …”这类表述（NBBJ 同理）。
+- 未经业主确认的数字（受众、播放量）不上线：About 的受众数字由 `site.config.ts` 的 `audience.show` 控制，默认关闭。没有链接的平台不在正文里列名。
 
 **后续（未做）：**
 
@@ -40,7 +41,8 @@
 - **注释语汇**：图纸主题说 Fig. / 图、尺寸线（`1.80 : 1.00`）、图号；放映主题说 Shot / 镜头、画幅标签（`1.80:1 render`）、取景框角标、时码。用 `.v-sheet / .v-screen`（行内）和 `.v-sheet-b / .v-screen-b`（块）切换。
 - **网格**：最大宽 1280px，12 列，读作 A–E 四个跨间的轴线；节标题在 A 跨（1/4），内容在 B–E（4/13）。轴线在文字后面断开：文字块要有 `background-color: var(--paper)`。
 - **图签栏**（`TitleBlock.astro`）：每页右上角，行 + 图号 + 图名。首页 00，栏目 01–04，About 05，/architect 06，作品 `栏目号.序号`。
-- **双源图**（`Plate.astro`）：每个图位可以有浅色源和深色源，CSS 显示一个、隐藏另一个，都懒加载所以隐藏的不下载；两张必须同比例（构建时校验）。图放在纸色衬底上，换主题不重排。首屏双源图由 `<head>` 里的脚本按当前主题预加载。
+- **双源图**（`Plate.astro`）：每个图位可以有浅色源和深色源，两张必须同比例（构建时校验）。普通图位：两个 `<picture>`，CSS 显示一个、隐藏另一个，都懒加载所以隐藏的不下载。首屏主图（`priority`）：一个 eager + `fetchpriority="high"` 的 `<picture>`，深色 `<source>` 带 `media="(prefers-color-scheme: dark)"`，由 `Head.astro` 里定义的 `window.ylPic` 按当前主题改写 media 并切换 alt；每页最多一张 eager 图（`check:dist` 会查）。图放在纸色衬底上，换主题不重排。
+- **两种主题页面高度必须一致**（`check:browser` 会查）：长度不同的成对文字（深浅两版图说、页脚读数）放进 `.stack`，用 `.vis-sheet / .vis-screen` 叠在同一格里只切换可见性，不要用 `display: none` 切换。
 - **占位画框**（`PlaceholderPlate.astro`）：没有图时用它，写清“待替换为什么”，绝不拿别的图冒充。
 - **断点**：1239 / 1099 / 719px。最小字号 12px（mono 注释就是 12px，不能再小）。
 - **字体**：IBM Plex Sans / Mono、Source Serif 4（可变）、Noto Serif SC、Noto Sans SC，全部 Fontsource 自托管；中文字体按 unicode-range 分片、单独的非阻塞样式表加载（`styles/fonts-cjk.css`）。**不要引入 Google Fonts 或任何国内访问不了的 CDN。**
@@ -49,7 +51,8 @@
 ## 4. 目录结构
 
 ```
-src/site.config.ts        域名、姓名、平台链接、CV、邮箱（站点级配置只放这里）
+src/site.config.ts        域名、姓名、平台链接、CV、邮箱、About 受众数字开关、肖像（站点级配置只放这里）
+src/assets/portrait/      About 肖像图（在 site.config.ts 的 portrait 里写文件名才会显示）
 src/content.config.ts     内容集合 schema（works、notes）
 src/content/works/<slug>/en.mdx, zh.mdx, images/   作品，中英成对，同一文件夹 = 同一 slug
 src/content/notes/<slug>/en.md(x), zh.md(x)        笔记

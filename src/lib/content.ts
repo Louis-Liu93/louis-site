@@ -147,10 +147,17 @@ export function plainLinks(text: string): string {
   return text.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '$1');
 }
 
-export function platformLabel(entry: Entry, lang: Lang, thisSite: string): string {
+/**
+ * "Platform" column in Latest: where the work itself can be watched. Entries
+ * that live on this site only show nothing here; entries whose video only
+ * contains excerpts say so ("Excerpts on Vimeo").
+ */
+export function platformLabel(entry: Entry, lang: Lang): string {
   const v = entry.data.video;
-  if (!v) return thisSite;
-  return { vimeo: 'Vimeo', bilibili: lang === 'zh' ? '哔哩哔哩' : 'Bilibili', youtube: 'YouTube' }[v.platform];
+  if (!v) return '';
+  const name = { vimeo: 'Vimeo', bilibili: lang === 'zh' ? '哔哩哔哩' : 'Bilibili', youtube: 'YouTube' }[v.platform];
+  if (v.isWork) return name;
+  return lang === 'zh' ? `节选见 ${name}` : `Excerpts on ${name}`;
 }
 
 export function isoDate(d?: Date): string | undefined {

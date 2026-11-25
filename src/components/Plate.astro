@@ -3,9 +3,13 @@
  * One image slot on the sheet. Two sources, one per theme:
  *   light  shown in the Sheet theme (and the only source if no dark is given)
  *   dark   shown in the Screening theme; must share the light source's ratio
- * CSS shows one and hides the other (display: none); both are lazy, so the
- * hidden one is not downloaded. AVIF and WebP at several widths are generated
- * at build time, with width/height set to prevent layout shift.
+ * Ordinary slots: two <picture>s, CSS shows one and hides the other
+ * (display: none); both are lazy, so the hidden one is not downloaded.
+ * Priority slot (first image on the page): one eager <picture>; the dark
+ * sources carry media="(prefers-color-scheme: dark)", and a one-line script
+ * (window.ylPic, defined in Head.astro) points them at the chosen theme, so
+ * only the visible source is fetched. AVIF and WebP at several widths are
+ * generated at build time, with width/height set to prevent layout shift.
  *
  * Usage (MDX):
  *   import still from './images/frame-01.jpg';
@@ -44,7 +48,7 @@ interface Props {
   matte?: boolean;
   strip?: boolean;
   class?: string;
-  /** Pre-computed sets (from the page, when the same image is also preloaded). */
+  /** Pre-computed source sets, if the page already built them. */
   sets?: { light: PictureSet; dark?: PictureSet };
 }
 
@@ -71,12 +75,15 @@ const zh = Math.round((light.height * zw) / light.width);
 const dzw = dark ? Math.min(dark.width, 2400) : undefined;
 const dzh = dark && dzw ? Math.round((dark.height * dzw) / dark.width) : undefined;
 
-const figLabel = n !== undefined ? `${u.fig}${lang === 'zh' ? ' ' : ' '}${n}` : undefined;
+const figLabel = n !== undefined ? `${u.fig} ${n}` : undefined;
 const shotLabel = n !== undefined ? `${u.shot} ${String(n).padStart(2, '0')}` : undefined;
 const zoomTitle = [figLabel, title].filter(Boolean).join(' · ');
+const zoomTitleDark = [shotLabel, titleDark ?? title].filter(Boolean).join(' · ');
 
 const both = !!dark;
-const loading = priority && !both ? 'eager' : 'lazy';
+/* Priority + two sources: one picture that switches source by theme. */
+const auto = priority && both;
+const loading = priority ? 'eager' : 'lazy';
 const fetchpriority = priority ? 'high' : undefined;
 const Wrapper = zoomable || href ? 'a' : 'div';
 const wrapperAttrs = zoomable
@@ -90,7 +97,9 @@ const wrapperAttrs = zoomable
       'data-zoom-dark-w': dzw ? String(dzw) : undefined,
       'data-zoom-dark-h': dzh ? String(dzh) : undefined,
       'data-zoom-title': zoomTitle,
+      'data-zoom-title-dark': zoomTitleDark,
       'data-zoom-caption': caption,
+      'data-zoom-caption-dark': captionDark ?? caption,
     }
   : href
     ? { href, tabindex: '-1' }
@@ -106,17 +115,32 @@ const hasDarkCaption = (titleDark ?? captionDark) !== undefined;
   )}
   <div class:list={['plate plate--img', { 'plate--matte': matte }]}>
     <Wrapper class="plate__link" {...wrapperAttrs}>
-      <picture class:list={['plate__pic', { 'src-light': both }]}>
-        <source type="image/avif" srcset={lightSet.avif} sizes={sizes} />
-        <source type="image/webp" srcset={lightSet.webp} sizes={sizes} />
-        <img src={lightSet.fallback} width={light.width} height={light.height} alt={alt} loading={loading} decoding="async" fetchpriority={fetchpriority} />
-      </picture>
-      {dark && darkSet && (
-        <picture class="plate__pic src-dark">
-          <source type="image/avif" srcset={darkSet.avif} sizes={sizes} />
-          <source type="image/webp" srcset={darkSet.webp} sizes={sizes} />
-          <img src={darkSet.fallback} width={dark.width} height={dark.height} alt={altDark ?? alt} loading="lazy" decoding="async" fetchpriority={fetchpriority} />
-        </picture>
+      {auto && darkSet ? (
+        <>
+          <picture class="plate__pic" data-auto-theme>
+            <source type="image/avif" srcset={darkSet.avif} sizes={sizes} media="(prefers-color-scheme: dark)" data-dark />
+            <source type="image/webp" srcset={darkSet.webp} sizes={sizes} media="(prefers-color-scheme: dark)" data-dark />
+            <source type="image/avif" srcset={lightSet.avif} sizes={sizes} />
+            <source type="image/webp" srcset={lightSet.webp} sizes={sizes} />
+            <img src={lightSet.fallback} width={light.width} height={light.height} alt={alt} data-alt-light={alt} data-alt-dark={altDark ?? alt} loading="eager" decoding="async" fetchpriority="high" />
+          </picture>
+          <script is:inline>window.ylPic && window.ylPic(document.currentScript.previousElementSibling);</script>
+        </>
+      ) : (
+        <>
+          <picture class:list={['plate__pic', { 'src-light': both }]}>
+            <source type="image/avif" srcset={lightSet.avif} sizes={sizes} />
+            <source type="image/webp" srcset={lightSet.webp} sizes={sizes} />
+            <img src={lightSet.fallback} width={light.width} height={light.height} alt={alt} loading={both ? 'lazy' : loading} decoding="async" fetchpriority={fetchpriority} />
+          </picture>
+          {dark && darkSet && (
+            <picture class="plate__pic src-dark">
+              <source type="image/avif" srcset={darkSet.avif} sizes={sizes} />
+              <source type="image/webp" srcset={darkSet.webp} sizes={sizes} />
+              <img src={darkSet.fallback} width={dark.width} height={dark.height} alt={altDark ?? alt} loading="lazy" decoding="async" />
+            </picture>
+          )}
+        </>
       )}
       {zoomable && <span class="vh">{u.enlargeHint}</span>}
       {zoomable && <span class="chip chip--br t-mono" aria-hidden="true">{u.enlarge}</span>}
@@ -130,15 +154,13 @@ const hasDarkCaption = (titleDark ?? captionDark) !== undefined;
     )}
   </div>
   {(title || caption) && (
-    <figcaption class="fig__cap t-mono">
-      {hasDarkCaption ? (
-        <>
-          <span class="v-sheet">{title && <b>{title}</b>} {caption}</span>
-          <span class="v-screen">{(titleDark ?? title) && <b>{titleDark ?? title}</b>} {captionDark ?? caption}</span>
-        </>
-      ) : (
-        <>{title && <b>{title}</b>} {caption}</>
-      )}
-    </figcaption>
+    hasDarkCaption ? (
+      <figcaption class="fig__cap stack t-mono">
+        <span class="vis-sheet">{title && <b>{title}</b>} {caption}</span>
+        <span class="vis-screen">{(titleDark ?? title) && <b>{titleDark ?? title}</b>} {captionDark ?? caption}</span>
+      </figcaption>
+    ) : (
+      <figcaption class="fig__cap t-mono">{title && <b>{title}</b>} {caption}</figcaption>
+    )
   )}
 </figure>

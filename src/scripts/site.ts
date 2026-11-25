@@ -21,9 +21,12 @@ function theme(): 'light' | 'dark' {
 
 /* ---------- theme switch ---------- */
 const themeBtns = document.querySelectorAll<HTMLButtonElement>('[data-set-theme]');
+type YlWindow = Window & { ylPic?: (p: Element) => void };
 function syncControls() {
   const t = theme();
   themeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setTheme === t)));
+  // The priority picture switches its own source (see Plate.astro / Head.astro).
+  document.querySelectorAll('picture[data-auto-theme]').forEach((p) => (window as YlWindow).ylPic?.(p));
   readout();
 }
 themeBtns.forEach((b) =>
@@ -101,8 +104,8 @@ if (dlg && dImg && typeof dlg.showModal === 'function') {
       dImg.width = Number(w);
       dImg.height = Number(h);
     }
-    if (dTitle) dTitle.textContent = a.dataset.zoomTitle ?? '';
-    if (dCap) dCap.textContent = a.dataset.zoomCaption ?? '';
+    if (dTitle) dTitle.textContent = (dark && a.dataset.zoomTitleDark) || a.dataset.zoomTitle || '';
+    if (dCap) dCap.textContent = (dark ? a.dataset.zoomCaptionDark : a.dataset.zoomCaption) ?? a.dataset.zoomCaption ?? '';
     if (dFile) dFile.href = src;
     trigger = a;
     dlg.showModal();

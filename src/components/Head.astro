@@ -6,7 +6,6 @@
 import { site } from '@/site.config';
 import { HTML_LANG, OG_LOCALE, localePath, otherLang, type Lang } from '@/i18n/ui';
 import { absolute, graph, personNode, websiteNode } from '@/lib/seo';
-import type { PictureSet } from '@/lib/images';
 import cjkFonts from '@/styles/fonts-cjk.css?url';
 
 export interface OgImage {
@@ -26,26 +25,20 @@ interface Props {
   ogType?: 'website' | 'article' | 'profile';
   jsonld?: object[];
   noindex?: boolean;
-  /** Priority image with one source per theme; preloaded for the active theme. */
-  preload?: { light: PictureSet; dark?: PictureSet };
+  /** Chinese site name for WebSite JSON-LD on Chinese pages is handled in seo.ts. */
 }
 
-const { lang, title, description, path, ogImage, ogType = 'website', jsonld = [], noindex = false, preload } = Astro.props;
+const { lang, title, description, path, ogImage, ogType = 'website', jsonld = [], noindex = false } = Astro.props;
 
 const urls = { en: absolute(localePath('en', path)), zh: absolute(localePath('zh', path)) };
 const canonical = urls[lang];
 const nodes = [personNode(lang), websiteNode(lang), ...jsonld];
 const rss = localePath(lang, '/rss.xml');
 
-/* Theme restore runs before first paint. If the page has a dual-source
-   priority image, the same script preloads the source for the active theme. */
-const preloadData = preload
-  ? {
-      l: { s: preload.light.avif, z: preload.light.sizes },
-      d: preload.dark ? { s: preload.dark.avif, z: preload.dark.sizes } : null,
-    }
-  : null;
-const themeScript = `(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("yl-theme")}catch(e){}if(t==="light"||t==="dark")r.setAttribute("data-theme",t);var p=${JSON.stringify(preloadData)};if(p){var k=t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");var s=k==="dark"&&p.d?p.d:p.l;var l=document.createElement("link");l.rel="preload";l.as="image";l.type="image/avif";l.setAttribute("imagesrcset",s.s);l.setAttribute("imagesizes",s.z);l.setAttribute("fetchpriority","high");document.head.appendChild(l)}})();`;
+/* Runs before first paint: restore the saved theme, and define ylPic(), which
+   points the dark <source>s of the priority picture (see Plate.astro) at the
+   chosen theme and swaps its alt text. site.ts calls it again on every switch. */
+const themeScript = `(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("yl-theme")}catch(e){}if(t==="light"||t==="dark")r.setAttribute("data-theme",t);window.ylPic=function(p){var k=r.getAttribute("data-theme"),m=k==="dark"?"all":k==="light"?"not all":"(prefers-color-scheme: dark)",s=p.querySelectorAll("source[data-dark]"),i;for(i=0;i<s.length;i++)if(s[i].getAttribute("media")!==m)s[i].setAttribute("media",m);var g=p.querySelector("img"),d=k?k==="dark":!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches),a=g&&g.getAttribute(d?"data-alt-dark":"data-alt-light");if(a&&g.alt!==a)g.alt=a}})();`;
 ---
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />

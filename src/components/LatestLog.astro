@@ -23,7 +23,7 @@ const u = t(lang);
     return (
       <li>
         <span class="log__meta">
-          {date ? <time class="log__date t-mono" datetime={date}>{date}</time> : <span class="log__date t-mono">{e.data.year ? String(e.data.year) : '—'}</span>}
+          {date ? <time class="log__date t-mono" datetime={date}>{date}</time> : <span class="log__date t-mono"></span>}
           <span class="log__col t-mono">{col.n} {col.name[lang]}</span>
         </span>
         <span class="log__title">
@@ -34,7 +34,7 @@ const u = t(lang);
             {e.data.subtitle && lang === 'zh' && !e.data.originalTitle ? `：${e.data.subtitle}` : ''}
           </a>
         </span>
-        <span class="log__src t-mono">{platformLabel(e, lang, u.thisSite)}</span>
+        <span class="log__src t-mono">{platformLabel(e, lang)}</span>
       </li>
     );
   })}

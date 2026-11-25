@@ -18,6 +18,8 @@ export interface Column {
   statement: Text;
   /** Shown when the column has no published entries. */
   empty: Text;
+  /** What the column will hold; shown on the column page while it is empty. */
+  intro?: Text;
   /** Optional second line under the empty message, with a link. */
   emptyMore?: { text: Text; href: string };
 }
@@ -34,6 +36,10 @@ export const COLUMNS: Record<ColumnId, Column> = {
     empty: {
       en: 'Public design work for this section is being prepared.',
       zh: '这个栏目的公开设计作品正在整理。',
+    },
+    intro: {
+      en: 'This section is for design work that can be shown in public: independent concepts and short write-ups on single design decisions, from site and massing to detail. Each entry will show the drawings or images and the reasons behind them.',
+      zh: '这个栏目放可以公开的设计作品：独立的概念方案，以及就某一个设计决定写的短文，从场地、体块一直到细部。每一条都会给出图，也写清背后的理由。',
     },
     emptyMore: {
       text: {
@@ -80,6 +86,10 @@ export const COLUMNS: Record<ColumnId, Column> = {
     empty: {
       en: 'Notes are being prepared.',
       zh: '笔记整理中。',
+    },
+    intro: {
+      en: 'Notes are short entries written alongside the work: how a film or an analysis was made, which tools were used, and what changed along the way. Where a note belongs to a work, it links to it.',
+      zh: '笔记是做作品时写下的短记录：一部影片或一段分析是怎么做出来的，用了哪些工具，中途改了什么。和某件作品有关的笔记，会链接到那件作品。',
     },
   },
 };

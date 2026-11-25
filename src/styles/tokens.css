@@ -27,6 +27,8 @@
   --sheet-b: block;
   --screen: none;
   --screen-b: none;
+  --sheet-vis: visible;  /* for overlaid pairs that must keep the same height in both themes */
+  --screen-vis: hidden;
   --bubble: 50%;
 
   --maxw: 1280px;
@@ -51,6 +53,8 @@
     --sheet-b: none;
     --screen: inline;
     --screen-b: block;
+    --sheet-vis: hidden;
+    --screen-vis: visible;
     --bubble: 1px;
     color-scheme: dark;
   }
@@ -68,6 +72,8 @@
   --sheet-b: none;
   --screen: inline;
   --screen-b: block;
+  --sheet-vis: hidden;
+  --screen-vis: visible;
   --bubble: 1px;
   color-scheme: dark;
 }
@@ -82,3 +88,9 @@
 .v-screen { display: var(--screen); }
 .v-sheet-b { display: var(--sheet-b); }
 .v-screen-b { display: var(--screen-b); }
+/* Theme pairs that differ in length (captions, readouts) are stacked in one grid
+   cell and only made invisible, so the page is the same height in both themes. */
+.stack { display: grid; }
+.stack > * { grid-area: 1 / 1; min-width: 0; }
+.vis-sheet { visibility: var(--sheet-vis); }
+.vis-screen { visibility: var(--screen-vis); }

@@ -89,6 +89,25 @@ export const site = {
 
   linkedin: 'https://www.linkedin.com/in/yizhouliu1015/',
 
+  /**
+   * About page, ToolCat section: audience figures. Hidden until the owner
+   * confirms the numbers; set show: true (and update the values) to publish them.
+   */
+  audience: {
+    show: false,
+    figures: [
+      { value: { en: '28,000+', zh: '28,000+' }, label: { en: 'Combined audience across platforms', zh: '各平台合计受众' } },
+      { value: { en: '1 million+', zh: '100 万+' }, label: { en: 'Views on a single film', zh: '单部影片播放量' } },
+    ],
+  },
+
+  /**
+   * About page portrait, beside the profile text. Put the image in
+   * src/assets/portrait/ and set file to its name, e.g. 'portrait.jpg'.
+   * null = no portrait; nothing is rendered (no empty frame).
+   */
+  portrait: null as null | { file: string; alt: { en: string; zh: string } },
+
   showreel: {
     title: 'Architectural Storytelling — Showreel 2026',
     url: 'https://vimeo.com/1222457168',

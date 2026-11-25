@@ -39,13 +39,13 @@ const c = {
       'For recruiters in architectural design: Yizhou Liu, PRC Class 1 Registered Architect in Dubai. Design, computation and storytelling, with links to public work. Professional work on request.',
     kicker: 'For recruiters',
     h1: 'I design buildings, test them with computation and explain them on film.',
-    lede: 'I am a PRC Class 1 Registered Architect based in Dubai, with experience at NBBJ Shanghai and Killa Design. My work covers façade development, complete design packages for smaller buildings, computational workflows and architectural film.',
+    lede: 'I am a PRC Class 1 Registered Architect based in Dubai, with experience at NBBJ Shanghai and Killa Design. Within the Killa Design team I have contributed to façade development, complete design packages for smaller buildings, computational workflows and architectural film.',
     threeTitle: 'What I bring',
     threeNote: 'Each column links to public work',
     cols: [
       {
         key: 'Projects', col: COLUMNS.design,
-        p: ['Façade development and complete small-building packages, from plan through elevation and section.', 'Selected professional work is available on request.'],
+        p: ['Within the Killa Design team, contributed to façade development and complete small-building packages, from plan through elevation and section.', 'Selected professional work is available on request.'],
       },
       {
         key: 'Skills', col: COLUMNS.computation,
@@ -69,13 +69,13 @@ const c = {
       '面向建筑设计岗位招聘方：刘奕舟，常驻迪拜的中国一级注册建筑师。设计、计算和叙事三个方向，附公开作品链接；职业项目资料可应要求提供。',
     kicker: '招聘方入口',
     h1: '我设计建筑，用计算检验它，再用影片把它讲清楚。',
-    lede: '我是常驻迪拜的中国一级注册建筑师，在 NBBJ 上海和 Killa Design 工作过。做过的工作包括立面深化、小型建筑的完整设计文件、计算化工作流程和建筑影片。',
+    lede: '我是常驻迪拜的中国一级注册建筑师，在 NBBJ 上海和 Killa Design 工作过。在 Killa Design 团队内，我参与过立面深化、小型建筑的完整设计文件、计算化工作流程和建筑影片。',
     threeTitle: '三个方向',
     threeNote: '每一栏都链接到公开作品',
     cols: [
       {
         key: '项目', col: COLUMNS.design,
-        p: ['立面深化，以及小型建筑从平面、立面到剖面的完整设计文件。', '职业项目资料可应要求提供。'],
+        p: ['在 Killa Design 团队内参与立面深化，以及小型建筑从平面、立面到剖面的完整设计文件。', '职业项目资料可应要求提供。'],
       },
       {
         key: '技能', col: COLUMNS.computation,
@@ -128,7 +128,7 @@ const jsonld = [
     rows={[
       { k: u.name, v: site.name, zh: site.nameZh },
       { k: u.practice, v: u.practiceValue },
-      { k: u.experience, v: lang === 'zh' ? 'NBBJ Shanghai、Killa Design' : 'NBBJ Shanghai, Killa Design' },
+      { k: u.experience, v: u.experienceValue },
       { k: u.contact, v: u.contactVia, href: site.linkedin },
     ]}
   >
