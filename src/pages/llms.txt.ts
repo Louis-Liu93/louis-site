@@ -31,7 +31,7 @@ ${pages.filter((p) => p.kind === 'work' || p.kind === 'note').map(line).join('\n
 
 ## Elsewhere
 
-${known.map((p) => `- [${p.name}${p.what ? `: ${p.what.en}` : ''}](${p.url})`).join('\n')}
+${known.map((p) => `- [${p.name}${p.what ? `: ${p.what.en}` : p.handle ? ` (account ${p.handle})` : ''}](${p.url})`).join('\n')}
 
 ## Machine-readable
 

@@ -13,7 +13,7 @@ export const site = {
   name: 'Yizhou Liu',
   nameZh: '刘奕舟',
   /** Every name people and crawlers may use for the same person. */
-  alternateNames: ['Louis Yizhou Liu', 'Louis Liu', '刘奕舟', 'ToolCat', '工具猫研'],
+  alternateNames: ['Louis Yizhou Liu', 'Louis Liu', '刘奕舟', 'ToolCat', '工具猫研', '工具猫_'],
   creatorName: 'ToolCat',
   creatorNameZh: '工具猫研',
   jobTitle: 'Architect',
@@ -36,6 +36,9 @@ export const site = {
    * Platform links. A null url means "not known yet": the page shows
    * "Link to come / 即将添加" and renders no link.
    * `profile: true` marks identity pages that go into JSON-LD sameAs.
+   * `handle` is the account name shown in the list (e.g. for WeChat Channels,
+   * which has no public web page: a handle without a url is still shown).
+   * `zhName: true` shows only the Chinese name on Chinese pages.
    */
   platforms: [
     {
@@ -52,6 +55,7 @@ export const site = {
       nameZh: '哔哩哔哩',
       url: 'https://space.bilibili.com/34497992',
       what: null,
+      handle: '工具猫_',
       profile: true,
     },
     {
@@ -69,6 +73,27 @@ export const site = {
       url: null,
       what: null,
       profile: true,
+      zhName: true,
+    },
+    {
+      id: 'douyin',
+      name: 'Douyin',
+      nameZh: '抖音',
+      url: null,
+      what: null,
+      handle: null,
+      profile: true,
+      zhName: true,
+    },
+    {
+      id: 'wechat-channels',
+      name: 'WeChat Channels',
+      nameZh: '视频号',
+      url: null, // no public web page; set handle to the account name
+      what: null,
+      handle: null,
+      profile: true,
+      zhName: true,
     },
     {
       id: 'youtube',
@@ -84,17 +109,19 @@ export const site = {
     nameZh: string | null;
     url: string | null;
     what: { en: string; zh: string } | null;
+    handle?: string | null;
     profile: boolean;
+    zhName?: boolean;
   }>,
 
   linkedin: 'https://www.linkedin.com/in/yizhouliu1015/',
 
   /**
-   * About page, ToolCat section: audience figures. Hidden until the owner
-   * confirms the numbers; set show: true (and update the values) to publish them.
+   * About page, ToolCat section: audience figures (confirmed by the owner,
+   * December 2026). Set show: false to hide them; update the values as they change.
    */
   audience: {
-    show: false,
+    show: true,
     figures: [
       { value: { en: '28,000+', zh: '28,000+' }, label: { en: 'Combined audience across platforms', zh: '各平台合计受众' } },
       { value: { en: '1 million+', zh: '100 万+' }, label: { en: 'Views on a single film', zh: '单部影片播放量' } },

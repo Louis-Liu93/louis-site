@@ -83,3 +83,4 @@
   .feature { grid-template-columns: minmax(0, 1fr); }
   .feature__text { padding-top: 18px; }
 }
+.prose > .stats + .ch { margin-top: clamp(36px, 3.4vw, 52px); }
