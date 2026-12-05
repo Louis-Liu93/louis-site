@@ -160,7 +160,7 @@ for (const file of htmlFiles) {
       const person = (data['@graph'] ?? []).find((n) => n['@type'] === 'Person');
       if (!person) fail(`${where}: JSON-LD has no Person`);
       else {
-        for (const n of ['Louis Liu', '刘奕舟', 'ToolCat', '工具猫研']) if (!person.alternateName?.includes(n)) fail(`${where}: Person.alternateName lacks ${n}`);
+        for (const n of ['Louis Liu', '刘奕舟', 'ToolCat', '工具猫']) if (!person.alternateName?.includes(n)) fail(`${where}: Person.alternateName lacks ${n}`);
         if (!person.sameAs?.length) fail(`${where}: Person.sameAs empty`);
       }
       if (!(data['@graph'] ?? []).some((n) => n['@type'] === 'WebSite')) fail(`${where}: JSON-LD has no WebSite`);

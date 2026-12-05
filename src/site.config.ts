@@ -13,9 +13,9 @@ export const site = {
   name: 'Yizhou Liu',
   nameZh: '刘奕舟',
   /** Every name people and crawlers may use for the same person. */
-  alternateNames: ['Louis Yizhou Liu', 'Louis Liu', '刘奕舟', 'ToolCat', '工具猫研', '工具猫_'],
+  alternateNames: ['Louis Yizhou Liu', 'Louis Liu', '刘奕舟', 'ToolCat', '工具猫', '工具猫_', '工具猫设计'],
   creatorName: 'ToolCat',
-  creatorNameZh: '工具猫研',
+  creatorNameZh: '工具猫',
   jobTitle: 'Architect',
   city: { en: 'Dubai', zh: '迪拜' },
   countryCode: 'AE',
@@ -70,7 +70,8 @@ export const site = {
       id: 'xiaohongshu',
       name: 'Xiaohongshu',
       nameZh: '小红书',
-      url: null,
+      url: 'https://www.rednote.com/user/profile/62e901c8000000001f01473a',
+      display: 'rednote.com/user/62e901c8…', // shorter text for the long profile URL
       what: null,
       profile: true,
       zhName: true,
@@ -79,27 +80,27 @@ export const site = {
       id: 'douyin',
       name: 'Douyin',
       nameZh: '抖音',
-      url: null,
+      url: null, // only the Douyin ID is known; no profile URL
       what: null,
-      handle: null,
-      profile: true,
+      handle: { en: 'Douyin ID 32821116403', zh: '抖音号 32821116403' },
+      profile: false,
       zhName: true,
     },
     {
       id: 'wechat-channels',
       name: 'WeChat Channels',
       nameZh: '视频号',
-      url: null, // no public web page; set handle to the account name
+      url: null, // no public web page
       what: null,
-      handle: null,
-      profile: true,
+      handle: '工具猫设计',
+      profile: false,
       zhName: true,
     },
     {
       id: 'youtube',
       name: 'YouTube',
       nameZh: null,
-      url: null,
+      url: 'https://www.youtube.com/@ToolCat-Louis',
       what: null,
       profile: true,
     },
@@ -109,7 +110,9 @@ export const site = {
     nameZh: string | null;
     url: string | null;
     what: { en: string; zh: string } | null;
-    handle?: string | null;
+    handle?: string | { en: string; zh: string } | null;
+    /** Text shown instead of the URL (the link still points to url). */
+    display?: string;
     profile: boolean;
     zhName?: boolean;
   }>,

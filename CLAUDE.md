@@ -4,7 +4,7 @@
 
 ## 1. 定位
 
-- 站主：刘奕舟（Louis Yizhou Liu，页面上的署名是 Yizhou Liu），在迪拜执业的中国一级注册建筑师，有 NBBJ Shanghai 和 Killa Design 的工作经历；以 ToolCat／工具猫研的身份长期创作建筑影片、参数化动画和设计内容。
+- 站主：刘奕舟（Louis Yizhou Liu，页面上的署名是 Yizhou Liu），在迪拜执业的中国一级注册建筑师，有 NBBJ Shanghai 和 Killa Design 的工作经历；以 ToolCat／工具猫的身份长期创作建筑影片、参数化动画和设计内容。
 - 这是**公开的长期个人站**，整合全部自媒体内容。四个栏目：01 设计、02 计算、03 叙事、04 笔记。
 - `/architect/` 是面向建筑设计岗位招聘方的入口，同一域名。
 - 读者有人，也有搜索引擎和 AI 爬虫：正文必须是静态 HTML，JS 只做增强。
@@ -25,7 +25,7 @@
 - 不知道日期就不写 `date`，JSON-LD 也不写 `datePublished`。
 - 不确定的事实写进 `CONTENT-REVIEW.md` 的“事实待确认”，不要自己补。
 - 用了 AI 生成的画面要说明（Case 02 写明是 AI-enabled film experiment / 用到了 AI 工具）。
-- 职业作品不能暗示是一人独立完成；署名照业主给的写。描述在雇主处做过的工作，一律写成“在 Killa Design 团队内参与……／Within the Killa Design team, contributed to …”这类表述（NBBJ 同理）。
+- 职业作品不能暗示是一人独立完成；署名照业主给的写。描述在雇主处做过的工作，必须标明所属公司，不写项目名、地名、品牌名、客户名。业主已确认（2026-12）以下几项在 Killa Design 由其主导：建筑立面设计（含大型建筑）、单体建筑的完整设计文件、海岛项目的总图规划、AI 辅助的建筑设计工作流、计算化工作流程、建筑影片，因此写成“在 Killa Design 主导……／At Killa Design, led …”；表述以业主确认为准，没确认过的不要写成主导（NBBJ 的工作不写 led）。
 - 未经业主确认的数字（受众、播放量）不上线：About 的受众数字由 `site.config.ts` 的 `audience.show` 控制，默认关闭。没有链接的平台不在正文里列名。
 
 **后续（未做）：**

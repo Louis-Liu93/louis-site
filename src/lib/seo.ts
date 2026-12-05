@@ -10,8 +10,8 @@ export function absolute(path: string): string {
 }
 
 const PERSON_DESCRIPTION: Record<Lang, string> = {
-  en: 'PRC Class 1 Registered Architect practising in Dubai. Experience at NBBJ Shanghai and Killa Design. As ToolCat (工具猫研) he makes architectural films, parametric animations and design content.',
-  zh: '在迪拜执业的中国一级注册建筑师，有 NBBJ 上海和 Killa Design 的工作经历。以 ToolCat（工具猫研）的身份创作建筑影片、参数化动画和设计内容。',
+  en: 'PRC Class 1 Registered Architect practising in Dubai. Experience at NBBJ Shanghai and Killa Design. As ToolCat (工具猫) he makes architectural films, parametric animations and design content.',
+  zh: '在迪拜执业的中国一级注册建筑师，有 NBBJ 上海和 Killa Design 的工作经历。以 ToolCat（工具猫）的身份创作建筑影片、参数化动画和设计内容。',
 };
 
 export function personNode(lang: Lang) {

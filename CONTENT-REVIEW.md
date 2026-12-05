@@ -14,6 +14,8 @@
 
 **第三轮修改（业主回复后，2026-12）**：标了“改3”的行按业主回复改过。
 
+**第四轮修改（业主第二轮回复）**：标了“改4”的行按第二轮回复改过。中文品牌名全站改为“工具猫”。
+
 ---
 
 ## 1. 全站界面文字
@@ -82,19 +84,19 @@
 | 位置 | English | 中文 | 来源 |
 | --- | --- | --- | --- |
 | `<title>` | About · Yizhou Liu | 关于 · 刘奕舟 | 新写 |
-| meta description | Yizhou Liu (刘奕舟) is a PRC Class 1 Registered Architect in Dubai, with experience at NBBJ Shanghai and Killa Design. As ToolCat (工具猫研) he makes architectural films and parametric animation. | 刘奕舟（Yizhou Liu），常驻迪拜的中国一级注册建筑师，有 NBBJ 上海和 Killa Design 的工作经历；以 ToolCat（工具猫研）的身份创作建筑影片和参数化动画。 | 新写 |
+| meta description | Yizhou Liu (刘奕舟) is a PRC Class 1 Registered Architect in Dubai, with experience at NBBJ Shanghai and Killa Design. As ToolCat (工具猫) he makes architectural films and parametric animation. | 刘奕舟（Yizhou Liu），常驻迪拜的中国一级注册建筑师，有 NBBJ 上海和 Killa Design 的工作经历；以 ToolCat（工具猫）的身份创作建筑影片和参数化动画。 | 新写 |
 | 大标题 | Architecture is where I begin. | 建筑是我的起点。 | 英旧中新 |
 | 导语 | PRC Class 1 Registered Architect based in Dubai, working across design, computation and architectural storytelling. | 常驻迪拜的中国一级注册建筑师，工作横跨设计、计算和建筑叙事。 | 英旧中新（英文把旧站的 “registered architect (China)” 换成了任务书的 “PRC Class 1 Registered Architect”） |
-| 简介 第 1 段 | Over eight years in the teams at NBBJ Shanghai and Killa Design in Dubai, I have contributed to architectural design and to the ways it is communicated, from façades, masterplans and spatial studies to animation and film. | 在 NBBJ 上海和迪拜 Killa Design 的团队里，我参与建筑设计及其表达已有八年多：从建筑立面、总图规划、空间研究，到动画和影片。 | 改3：去掉“住宅”的窄化，加上总图规划。改：英文加了 “in the teams / contributed to”，中文范围改成与英文一致（建筑设计及其表达） |
-| 简介 第 2 段 | I use computational methods to structure and test ideas, and filmmaking to explain design logic and spatial experience. Through ToolCat, my independent practice, I direct and produce architectural stories for a wider audience. | 我用计算方法组织和检验想法，用影片讲清楚设计逻辑和空间体验。ToolCat（工具猫研）是我的独立创作，我在这里为更多观众导演和制作建筑故事。 | 英旧中新 |
-| 经历 · Killa Design | Architect · Dubai — Within the Killa Design team, contributed to façade design, including for large buildings; complete design packages for ancillary buildings, from plan through elevation and section; masterplanning for island projects; and AI-assisted design workflows, computational workflows and architectural films. | 建筑师 · 迪拜 — 在 Killa Design 团队内，参与建筑立面设计（包括大型建筑）、配套建筑从平面、立面到剖面的完整设计文件，以及海岛项目的总图规划；也参与 AI 辅助的建筑设计工作流、计算化工作流程和建筑影片。 | 改3：按业主回复 #7 重写 |
+| 简介 第 1 段 | Over eight years at NBBJ Shanghai and Killa Design in Dubai, I have worked on architectural design and the ways it is communicated, from façades, masterplans and complete building designs to animation and film. | 在 NBBJ 上海和迪拜 Killa Design 的八年多里，我一直在做建筑设计及其表达：从建筑立面、总图规划、单体建筑的完整设计，到动画和影片。 | 改4：去掉 contributed，改为 worked on；加单体建筑完整设计 |
+| 简介 第 2 段 | I use computational methods to structure and test ideas, and filmmaking to explain design logic and spatial experience. Through ToolCat, my independent practice, I direct and produce architectural stories for a wider audience. | 我用计算方法组织和检验想法，用影片讲清楚设计逻辑和空间体验。ToolCat（工具猫）是我的独立创作，我在这里为更多观众导演和制作建筑故事。 | 英旧中新 |
+| 经历 · Killa Design | Architect · Dubai — At Killa Design, led façade design, including for large buildings; complete design packages for individual buildings, from concept through plan, elevation and section; masterplanning for island projects; AI-assisted design workflows; computational workflows; and architectural films. | 建筑师 · 迪拜 — 在 Killa Design 主导建筑立面设计（包括大型建筑）、单体建筑从概念到平面、立面、剖面的完整设计文件、海岛项目的总图规划、AI 辅助的建筑设计工作流、计算化工作流程和建筑影片。 | 改4：contributed→led，配套建筑→单体建筑（业主第二轮回复） |
 | 经历 · NBBJ | Former Associate · Shanghai — About six years of architectural design and collaborative project delivery. | 曾任 Associate · 上海 — 大约六年，做建筑设计，和团队一起推进项目交付。 | 英旧中新 |
 | 经历 · ToolCat | Independent practice · Since 2020 — Architectural education, visual analysis and storytelling for a public audience. | 独立创作 · 2020 年起 — 面向公众的建筑科普、可视化分析和叙事。 | 英旧中新 |
 | 经历 · 资格 | Credentials — PRC Class 1 Registered Architect · BREEAM AP / Bachelor of Architecture · Master of Urban Design | 资格与学历 — 中国一级注册建筑师 · BREEAM AP / 建筑学学士 · 城市设计硕士 | 改3：学位写全称（业主回复 #6） |
 | ToolCat 导语 | Making architectural thinking accessible through Chinese-language films and visual explanation. | 用中文影片和可视化讲解，让更多人看懂建筑里的思考。 | 英旧中新 |
 | ToolCat 节注 | Where the work is published | 作品发布的地方 | 样张（改：ToolCat 和“平台”两节合并成一节，平台列表放在 ToolCat 导语下面） |
 | ToolCat 数字 | 28,000+ Combined audience across platforms / 1 million+ Views on a single film | 28,000+ 各平台合计受众 / 100 万+ 单部影片播放量 | 英旧中新。改3：业主已确认，`audience.show` 打开，显示在平台列表上方 |
-| 平台列表新增 | Douyin 抖音 / WeChat Channels 视频号：Link to come | 抖音 / 视频号：即将添加 | 改3：地址待业主提供；视频号可只填账号名（`handle`） |
+| 平台链接（改4） | Xiaohongshu → rednote.com/user/profile/62e901c8…；YouTube → youtube.com/@ToolCat-Louis；Douyin: “Douyin ID 32821116403” (no link); WeChat Channels: 工具猫设计 (no link) | 小红书、YouTube 有链接；抖音显示“抖音号 32821116403”，视频号显示“工具猫设计”，均无链接 | 改4：“即将添加”已全部消失；小红书、YouTube 进 sameAs，抖音、视频号不进 |
 | Bilibili 账号名 | 工具猫_ | 工具猫_ | 改3：显示在 Bilibili 一行，并加入 JSON-LD alternateName |
 | 联系 | For architectural design opportunities, film projects and creative collaborations. | 建筑设计工作机会、影片项目和创作合作，欢迎联系。 | 英旧中新 |
 | 按钮 | Download CV（有 CV 时才显示） | 下载简历 | 新写 |
@@ -113,10 +115,10 @@
 | `<title>` | For recruiters · Yizhou Liu | 招聘方入口 · 刘奕舟 | 新写 |
 | meta description | For recruiters in architectural design: Yizhou Liu, PRC Class 1 Registered Architect in Dubai. Design, computation and storytelling, with links to public work. Professional work on request. | 面向建筑设计岗位招聘方：刘奕舟，常驻迪拜的中国一级注册建筑师。设计、计算和叙事三个方向，附公开作品链接；职业项目资料可应要求提供。 | 新写 |
 | 大标题 | I design buildings, test them with computation and explain them on film. | 我设计建筑，用计算检验它，再用影片把它讲清楚。 | 新写 |
-| 定位段 | I am a PRC Class 1 Registered Architect based in Dubai, with experience at NBBJ Shanghai and Killa Design. Within the Killa Design team I have contributed to façade design, including for large buildings, complete design packages for ancillary buildings, masterplanning for island projects, AI-assisted design workflows, computational workflows and architectural film. | 我是常驻迪拜的中国一级注册建筑师，在 NBBJ 上海和 Killa Design 工作过。在 Killa Design 团队内，我参与过建筑立面设计（包括大型建筑）、配套建筑的完整设计文件、海岛项目的总图规划、AI 辅助的建筑设计工作流、计算化工作流程和建筑影片。 | 改3：按业主回复 #7 重写 |
+| 定位段 | I am a PRC Class 1 Registered Architect based in Dubai, with experience at NBBJ Shanghai and Killa Design. At Killa Design I have led façade design, including for large buildings, complete design packages for individual buildings, masterplanning for island projects, AI-assisted design workflows, computational workflows and architectural film. | 我是常驻迪拜的中国一级注册建筑师，在 NBBJ 上海和 Killa Design 工作过。在 Killa Design，我主导过建筑立面设计（包括大型建筑）、单体建筑的完整设计文件、海岛项目的总图规划、AI 辅助的建筑设计工作流、计算化工作流程和建筑影片。 | 改4：contributed→led，配套建筑→单体建筑 |
 | 三栏标题 / 注 | What I bring / Each column links to public work | 三个方向 / 每一栏都链接到公开作品 | 新写 |
 | 栏名 | Projects / Skills / Storytelling | 项目 / 技能 / 叙事 | 新写（任务书指定结构） |
-| Projects 第 1 段 | Within the Killa Design team, contributed to façade design, including for large buildings; complete design packages for ancillary buildings, from plan through elevation and section; and masterplanning for island projects. | 在 Killa Design 团队内参与建筑立面设计（包括大型建筑）、配套建筑从平面、立面到剖面的完整设计文件，以及海岛项目的总图规划。 | 改3：按业主回复 #7 重写 |
+| Projects 第 1 段 | At Killa Design, led façade design, including for large buildings; complete design packages for individual buildings, from concept through plan, elevation and section; and masterplanning for island projects. | 在 Killa Design 主导建筑立面设计（包括大型建筑）、单体建筑从概念到平面、立面、剖面的完整设计文件，以及海岛项目的总图规划。 | 改4：contributed→led，配套建筑→单体建筑 |
 | Projects 第 2 段 | Selected professional work is available on request. | 职业项目资料可应要求提供。 | 任务书 |
 | Skills 第 1 段 | Parametric rules, controlled geometry, analytical motion and AI-assisted design workflows. | 参数化规则、可控的几何、分析动画，以及 AI 辅助的建筑设计工作流。 | 改3：加上 AI 辅助设计工作流 |
 | Skills 第 2 段 | （沿用样张“计算”主线第一句） | （沿用样张） | 样张 |
@@ -238,11 +240,11 @@
 
 | 位置（文件） | English | 中文 | 来源 |
 | --- | --- | --- | --- |
-| JSON-LD Person.description（`src/lib/seo.ts`） | （沿用样张） | 在迪拜执业的中国一级注册建筑师，有 NBBJ 上海和 Killa Design 的工作经历。以 ToolCat（工具猫研）的身份创作建筑影片、参数化动画和设计内容。 | 英旧中新 |
+| JSON-LD Person.description（`src/lib/seo.ts`） | （沿用样张） | 在迪拜执业的中国一级注册建筑师，有 NBBJ 上海和 Killa Design 的工作经历。以 ToolCat（工具猫）的身份创作建筑影片、参数化动画和设计内容。 | 英旧中新 |
 | JSON-LD WebSite.name / description | Yizhou Liu / Personal site of Yizhou Liu (刘奕舟): design, computation, storytelling and notes, in English and Chinese. | 刘奕舟 / 刘奕舟的个人网站：设计、计算、叙事与笔记，中英双语。 | 新写（改：中文页用中文站名） |
 | JSON-LD Showreel 关联 | `subjectOf`：Architectural Storytelling — Showreel 2026（Vimeo 链接） | 同左 | 改：不再输出 VideoObject（没有真实封面和上传日期） |
 | RSS 频道说明（`src/lib/rss.ts`） | Works and notes by Yizhou Liu (刘奕舟): design, computation, storytelling. | 刘奕舟的作品和笔记：设计、计算、叙事。 | 新写 |
-| llms.txt 开头（`src/pages/llms.txt.ts`，只有英文） | Personal site of Yizhou Liu (Louis Yizhou Liu, 刘奕舟), a PRC Class 1 Registered Architect practising in Dubai, with experience at NBBJ Shanghai and Killa Design. As ToolCat (工具猫研) he makes architectural films, parametric animations and design content. The site has four sections … Projects made for employers are not published here; selected professional work is available on request. Contact: via LinkedIn. | — | 新写 |
+| llms.txt 开头（`src/pages/llms.txt.ts`，只有英文） | Personal site of Yizhou Liu (Louis Yizhou Liu, 刘奕舟), a PRC Class 1 Registered Architect practising in Dubai, with experience at NBBJ Shanghai and Killa Design. As ToolCat (工具猫) he makes architectural films, parametric animations and design content. The site has four sections … Projects made for employers are not published here; selected professional work is available on request. Contact: via LinkedIn. | — | 新写 |
 | llms.txt / sitemap 的页面说明（`src/lib/routes.ts`） | Selected work, the three lines of practice, latest entries and platforms. / Profile, experience at NBBJ Shanghai and Killa Design, credentials, ToolCat, platforms and contact. / For recruiters in architectural design: positioning, design, computation and storytelling with links to public work, contact. Professional work on request. | 精选作品、三条实践主线、最近更新和发布平台。/ 简介，NBBJ 上海与 Killa Design 的经历，资格，ToolCat，平台与联系方式。/ 面向建筑设计岗位招聘方：定位，设计、计算、叙事三个方向及公开作品链接，联系方式。职业项目资料可应要求提供。 | 新写 |
 
 ---
@@ -259,18 +261,18 @@
 | 4 | NBBJ 职位 Former Associate（中文写“曾任 Associate”） | About 经历 | `src/views/AboutPage.astro` 第 45、69 行 | 已确认 |
 | 5 | ToolCat 2020 年起（Since 2020） | About 经历 | `src/views/AboutPage.astro` 第 46、70 行 | 已确认 |
 | 6 | 资格与学历：BREEAM AP、Bachelor of Architecture（建筑学学士）、Master of Urban Design（城市设计硕士），不写院校 | About 经历 | `src/views/AboutPage.astro` 第 47、71 行 | 已改：学位写全称 |
-| 7 | 在 Killa Design 团队内参与的工作：建筑立面设计（含大型建筑）、配套建筑的完整设计文件、海岛项目的总图规划、AI 辅助的建筑设计工作流、计算化工作流程、建筑影片（不写项目名、地名、品牌名、客户名） | About 简介与经历；/architect 定位段、Projects 栏、Skills 栏 | `src/views/AboutPage.astro` 第 39、44、63、68 行；`src/views/ArchitectPage.astro` 第 42、48、52、72、78、82 行 | 已改：按业主要点重写，请再看一遍新文案 |
+| 7 | 在 Killa Design 主导的工作：建筑立面设计（含大型建筑）、单体建筑的完整设计文件、海岛项目的总图规划、AI 辅助的建筑设计工作流、计算化工作流程、建筑影片（不写项目名、地名、品牌名、客户名） | About 简介与经历；/architect 定位段、Projects 栏、Skills 栏 | `src/views/AboutPage.astro` 第 39、44、63、68 行；`src/views/ArchitectPage.astro` 第 42、48、52、72、78、82 行 | 已改两轮：业主确认为“主导／led”，单体建筑完整设计 |
 | 8 | 受众数字 28,000+（各平台合计）和 100 万+（单部影片播放量） | About ToolCat 节 | `src/site.config.ts` 第 124 行 `audience.show` | 已确认，已显示 |
-| 9 | 抖音、视频号账号存在，链接待提供 | About 和首页平台列表 | `src/site.config.ts` 第 79 行起；视频号没有网页主页，可只填 `handle`（账号名） | 已加两项，显示“即将添加”；链接 / 账号名待提供 |
+| 9 | 抖音、视频号账号：抖音号 32821116403（无主页链接），视频号“工具猫设计”（无网页） | About 和首页平台列表 | `src/site.config.ts` 的 `platforms`（`handle` 字段） | 已改：用账号显示，不生成链接，不进 sameAs |
 | 10 | Bilibili 空间 34497992 是业主的账号，账号名“工具猫_” | 平台列表、JSON-LD | `src/site.config.ts` 第 53 行起（`handle`）、第 16 行（alternateName） | 已确认；账号名已显示并加入 alternateName |
 | 11 | Case 02 年份 2026 | Case 02 图签 | `src/content/works/case-02/en.mdx`、`zh.mdx` 第 10 行 | 已确认 |
 | 12 | Showreel 里有 Case 02 的节选 | Case 02 摘要 | `src/content/works/case-02/en.mdx`、`zh.mdx` 第 55 行 | 已确认 |
 | 13 | Showreel 里有分析动画的节选；Showreel 收录“独立作品和职业作品” | Analysis 卡片、摘要、视频图说；最近更新“节选见 Vimeo” | `analysis-in-motion/en.mdx` 第 6、11、32、44、60 行；`zh.mdx` 第 7、12、33、45、61 行 | 已确认 |
 | 14 | Showreel 标题 “Architectural Storytelling — Showreel 2026” | Analysis 视频、JSON-LD | `src/site.config.ts` 第 139 行；`analysis-in-motion/en.mdx` 第 31、60 行，`zh.mdx` 第 32、61 行 | 已确认 |
-| 15 | 动态建筑分析页的第三张图（多层楼板线框加彩色流线，来自旧站首页循环短片的一帧）是不是你自己做的 ToolCat 分析动画里的画面？ | Analysis 图 3 | `analysis-in-motion/en.mdx` 第 54 行，`zh.mdx` 第 55 行（删掉这行 `<Plate>` 即撤下） | |
-| 16 | 这一页图签里写你的角色是“分析、程序化动画、视觉叙事”，这样描述你在这组动画里做的事对吗？ | Analysis 图签 | `analysis-in-motion/en.mdx` 第 26 行，`zh.mdx` 第 27 行 | |
+| 15 | 动态建筑分析页的第三张图（多层楼板线框加彩色流线，来自旧站首页循环短片的一帧）是不是你自己做的 ToolCat 分析动画里的画面？ | Analysis 图 3 | `analysis-in-motion/en.mdx` 第 54 行，`zh.mdx` 第 55 行 | 已确认：业主原创 |
+| 16 | 这一页图签里写你的角色是“分析、程序化动画、视觉叙事”，这样描述你在这组动画里做的事对吗？ | Analysis 图签 | `analysis-in-motion/en.mdx` 第 26 行，`zh.mdx` 第 27 行 | 已确认 |
 | 17 | Case 02 的说法：“I designed the residence myself”“made with AI tools”“The final film is not finished yet” | Case 02 摘要和结尾 | `src/content/works/case-02/en.mdx`、`zh.mdx` 第 51、132 行 | 已确认（最后一句随进度更新） |
 | 18 | 《双甲子》：成片状态、年份、观看链接、可用画面 | 草稿，不在正式构建里 | `src/content/works/shuang-jiazi/en.mdx`、`zh.mdx`；发布时把第 13 行（en）、第 11 行（zh）的 `draft` 改成 `false` | 仍为草稿；已加“校友自发制作，非学校官方作品”；成片材料待提供 |
-| 19 | 署名分工：页面主署名 “Yizhou Liu”；作品署名 “Louis Yizhou Liu”；JSON-LD alternateName 含 Louis Yizhou Liu、Louis Liu、刘奕舟、ToolCat、工具猫研、工具猫_ | 全站 | `src/site.config.ts` 第 13–16 行 | 已确认 |
+| 19 | 署名分工：页面主署名 “Yizhou Liu”；作品署名 “Louis Yizhou Liu”；JSON-LD alternateName 含 Louis Yizhou Liu、Louis Liu、刘奕舟、ToolCat、工具猫、工具猫_、工具猫设计 | 全站 | `src/site.config.ts` 第 13–16 行 | 已确认 |
 | 20 | Vimeo 链接是一部视频，不是个人主页，没有放进 JSON-LD sameAs | JSON-LD | `src/site.config.ts` 的 `platforms` 加一条 `profile: true` 的 Vimeo 主页 | 已确认 |
-| 21 | 中文品牌名全站用“工具猫研”还是“工具猫”？（目前 Bilibili 账号名是“工具猫_”，其他位置仍写“工具猫研”） | 全站：图签、About、页脚、JSON-LD、llms.txt | `src/site.config.ts` 第 16 行（alternateNames）、第 18 行（`creatorNameZh`）；`src/lib/seo.ts`、`src/views/AboutPage.astro`、`src/pages/llms.txt.ts` 中的“工具猫研” | |
+| 21 | 中文品牌名全站用哪个（原写法与“工具猫”二选一）？ | 全站 | `src/site.config.ts` 第 16、18 行 | 已确认：工具猫（Bilibili 账号名“工具猫_”，视频号“工具猫设计”） |

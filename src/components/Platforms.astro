@@ -20,11 +20,12 @@ const short = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/
       ) : (
         <span class="ch__name">{p.name}{p.nameZh && <span class="zh" lang="zh-Hans">{p.nameZh}</span>}</span>
       );
+    const handle = typeof p.handle === 'string' ? p.handle : p.handle ? p.handle[lang] : null;
     const inner = (
       <>
         {name}
-        <span class="ch__what">{p.what ? p.what[lang] : p.handle ? <span lang={/[\u3400-\u9fff]/.test(p.handle) ? 'zh-Hans' : undefined}>{p.handle}</span> : ''}</span>
-        <span class="ch__url t-mono">{p.url ? short(p.url) : u.linkToCome}</span>
+        <span class="ch__what">{p.what ? p.what[lang] : handle ? <span lang={/[\u3400-\u9fff]/.test(handle) ? 'zh-Hans' : undefined}>{handle}</span> : ''}</span>
+        <span class="ch__url t-mono">{p.url ? (p.display ?? short(p.url)) : handle ? '' : u.linkToCome}</span>
       </>
     );
     return (
