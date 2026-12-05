@@ -123,7 +123,7 @@ scripts/                检查、截图、本地服务器脚本
 
 | 字段 | 说明 |
 | --- | --- |
-| `url` | 正式域名。**现在是占位 `https://example.com`，上线前必须改。** canonical、hreflang、og:image、sitemap、RSS、robots.txt、llms.txt 都用它。 |
+| `url` | 正式域名。现在是 `https://yizhou-liu.com`。换域名时只改这一处。 canonical、hreflang、og:image、sitemap、RSS、robots.txt、llms.txt 都用它。 |
 | `email` | 公开邮箱。`null` 时全站显示 “Contact via LinkedIn / 通过 LinkedIn 联系”。 |
 | `cvPath` | CV 文件。把 PDF 放到 `public/`（例如 `public/louis-yizhou-liu-cv.pdf`），这里写 `'/louis-yizhou-liu-cv.pdf'`；`null` 时不显示下载按钮。 |
 | `platforms` | 平台链接。`url: null` 的平台显示“即将添加 / Link to come”，不生成链接（目前小红书、YouTube）。`profile: true` 的会进 JSON-LD `sameAs`。 |

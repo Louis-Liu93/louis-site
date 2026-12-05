@@ -8,7 +8,7 @@
  */
 export const site = {
   /** Production origin. Placeholder until the domain is chosen. */
-  url: 'https://example.com',
+  url: 'https://yizhou-liu.com',
 
   name: 'Yizhou Liu',
   nameZh: '刘奕舟',
