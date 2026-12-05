@@ -14,6 +14,8 @@
 
 **第三轮修改（业主回复后，2026-12）**：标了“改3”的行按业主回复改过。
 
+**第五轮修改**：标了“改5”的行按业主定稿的 Killa 用词改过；中文页新增 Vimeo 播放提示。
+
 **第四轮修改（业主第二轮回复）**：标了“改4”的行按第二轮回复改过。中文品牌名全站改为“工具猫”。
 
 ---
@@ -89,7 +91,7 @@
 | 导语 | PRC Class 1 Registered Architect based in Dubai, working across design, computation and architectural storytelling. | 常驻迪拜的中国一级注册建筑师，工作横跨设计、计算和建筑叙事。 | 英旧中新（英文把旧站的 “registered architect (China)” 换成了任务书的 “PRC Class 1 Registered Architect”） |
 | 简介 第 1 段 | Over eight years at NBBJ Shanghai and Killa Design in Dubai, I have worked on architectural design and the ways it is communicated, from façades, masterplans and complete building designs to animation and film. | 在 NBBJ 上海和迪拜 Killa Design 的八年多里，我一直在做建筑设计及其表达：从建筑立面、总图规划、单体建筑的完整设计，到动画和影片。 | 改4：去掉 contributed，改为 worked on；加单体建筑完整设计 |
 | 简介 第 2 段 | I use computational methods to structure and test ideas, and filmmaking to explain design logic and spatial experience. Through ToolCat, my independent practice, I direct and produce architectural stories for a wider audience. | 我用计算方法组织和检验想法，用影片讲清楚设计逻辑和空间体验。ToolCat（工具猫）是我的独立创作，我在这里为更多观众导演和制作建筑故事。 | 英旧中新 |
-| 经历 · Killa Design | Architect · Dubai — At Killa Design, led façade design, including for large buildings; complete design packages for individual buildings, from concept through plan, elevation and section; masterplanning for island projects; AI-assisted design workflows; computational workflows; and architectural films. | 建筑师 · 迪拜 — 在 Killa Design 主导建筑立面设计（包括大型建筑）、单体建筑从概念到平面、立面、剖面的完整设计文件、海岛项目的总图规划、AI 辅助的建筑设计工作流、计算化工作流程和建筑影片。 | 改4：contributed→led，配套建筑→单体建筑（业主第二轮回复） |
+| 经历 · Killa Design | Architect · Dubai — At Killa Design, responsible for façade design, including for large buildings, and for complete design packages for individual buildings, from concept through plan, elevation and section. Led masterplanning for island projects and architectural films, and developed AI-assisted and computational design workflows. | 建筑师 · 迪拜 — 在 Killa Design 负责建筑立面设计（包括大型建筑）和单体建筑从概念到平面、立面、剖面的完整设计文件；主导海岛项目的总图规划和建筑影片；建立 AI 辅助和计算化的建筑设计工作流。 | 改5：按业主定稿分三类动词（负责／主导／建立） |
 | 经历 · NBBJ | Former Associate · Shanghai — About six years of architectural design and collaborative project delivery. | 曾任 Associate · 上海 — 大约六年，做建筑设计，和团队一起推进项目交付。 | 英旧中新 |
 | 经历 · ToolCat | Independent practice · Since 2020 — Architectural education, visual analysis and storytelling for a public audience. | 独立创作 · 2020 年起 — 面向公众的建筑科普、可视化分析和叙事。 | 英旧中新 |
 | 经历 · 资格 | Credentials — PRC Class 1 Registered Architect · BREEAM AP / Bachelor of Architecture · Master of Urban Design | 资格与学历 — 中国一级注册建筑师 · BREEAM AP / 建筑学学士 · 城市设计硕士 | 改3：学位写全称（业主回复 #6） |
@@ -115,10 +117,10 @@
 | `<title>` | For recruiters · Yizhou Liu | 招聘方入口 · 刘奕舟 | 新写 |
 | meta description | For recruiters in architectural design: Yizhou Liu, PRC Class 1 Registered Architect in Dubai. Design, computation and storytelling, with links to public work. Professional work on request. | 面向建筑设计岗位招聘方：刘奕舟，常驻迪拜的中国一级注册建筑师。设计、计算和叙事三个方向，附公开作品链接；职业项目资料可应要求提供。 | 新写 |
 | 大标题 | I design buildings, test them with computation and explain them on film. | 我设计建筑，用计算检验它，再用影片把它讲清楚。 | 新写 |
-| 定位段 | I am a PRC Class 1 Registered Architect based in Dubai, with experience at NBBJ Shanghai and Killa Design. At Killa Design I have led façade design, including for large buildings, complete design packages for individual buildings, masterplanning for island projects, AI-assisted design workflows, computational workflows and architectural film. | 我是常驻迪拜的中国一级注册建筑师，在 NBBJ 上海和 Killa Design 工作过。在 Killa Design，我主导过建筑立面设计（包括大型建筑）、单体建筑的完整设计文件、海岛项目的总图规划、AI 辅助的建筑设计工作流、计算化工作流程和建筑影片。 | 改4：contributed→led，配套建筑→单体建筑 |
+| 定位段 | I am a PRC Class 1 Registered Architect based in Dubai, with experience at NBBJ Shanghai and Killa Design. At Killa Design I am responsible for façade design, including for large buildings, and for complete design packages for individual buildings. I have led masterplanning for island projects and architectural films, and developed AI-assisted and computational design workflows. | 我是常驻迪拜的中国一级注册建筑师，在 NBBJ 上海和 Killa Design 工作过。在 Killa Design，我负责建筑立面设计（包括大型建筑）和单体建筑的完整设计文件，主导过海岛项目的总图规划和建筑影片，也建立了 AI 辅助和计算化的建筑设计工作流。 | 改5：按业主定稿分三类动词 |
 | 三栏标题 / 注 | What I bring / Each column links to public work | 三个方向 / 每一栏都链接到公开作品 | 新写 |
 | 栏名 | Projects / Skills / Storytelling | 项目 / 技能 / 叙事 | 新写（任务书指定结构） |
-| Projects 第 1 段 | At Killa Design, led façade design, including for large buildings; complete design packages for individual buildings, from concept through plan, elevation and section; and masterplanning for island projects. | 在 Killa Design 主导建筑立面设计（包括大型建筑）、单体建筑从概念到平面、立面、剖面的完整设计文件，以及海岛项目的总图规划。 | 改4：contributed→led，配套建筑→单体建筑 |
+| Projects 第 1 段 | At Killa Design, responsible for façade design, including for large buildings, and for complete design packages for individual buildings, from concept through plan, elevation and section. Led masterplanning for island projects. | 在 Killa Design 负责建筑立面设计（包括大型建筑）和单体建筑从概念到平面、立面、剖面的完整设计文件；主导海岛项目的总图规划。 | 改5：按业主定稿分三类动词 |
 | Projects 第 2 段 | Selected professional work is available on request. | 职业项目资料可应要求提供。 | 任务书 |
 | Skills 第 1 段 | Parametric rules, controlled geometry, analytical motion and AI-assisted design workflows. | 参数化规则、可控的几何、分析动画，以及 AI 辅助的建筑设计工作流。 | 改3：加上 AI 辅助设计工作流 |
 | Skills 第 2 段 | （沿用样张“计算”主线第一句） | （沿用样张） | 样张 |
@@ -236,6 +238,18 @@
 | 占位图说 2 | a second frame from the same camera position, in another decade. Suggested ratio 16:9. | 同一机位在另一个年代的画面。建议画幅 16:9。 |
 | 占位图说 3 | a frame where the direction of light carries across the cut. Suggested ratio 16:9. | 一个光的方向跨过剪辑点保持不变的画面。建议画幅 16:9。 |
 
+## 9b. 中文页的 Vimeo 提示（改5，只在中文页）
+
+文件：`src/lib/showreel.ts`、`src/components/VideoEmbed.astro`、`src/components/mdx/ShowreelLink.astro`、`ShowreelNotice.astro`
+
+| 位置 | 中文 | 来源 |
+| --- | --- | --- |
+| 提示（Analysis 播放器下方、Analysis 和 Case 02 摘要里 Showreel 链接后、首页和计算栏目的 Analysis 卡片、About 和首页平台列表 Vimeo 一行、/architect 叙事栏 Showreel 链接下） | 视频托管在 Vimeo，中国大陆网络可能无法播放。 | 业主指定 |
+| Showreel 链接文字 | Vimeo 上的 Showreel（有 B 站版时为“B 站上的 Showreel”） | 新写 |
+| Analysis 页播放器下一句 | 如果播放器加载不出来，可以直接打开 Vimeo 上的 Showreel。 | 改5（原：如果播放器在你所在的地区加载不出来……） |
+
+`site.config.ts` 的 `showreel.bilibiliUrl` 填上后，中文页的这些位置改为链接 / 嵌入 B 站版本，提示不再显示。英文页始终用 Vimeo，不显示提示。
+
 ## 10. 给搜索引擎和 AI 看的文字
 
 | 位置（文件） | English | 中文 | 来源 |
@@ -261,7 +275,7 @@
 | 4 | NBBJ 职位 Former Associate（中文写“曾任 Associate”） | About 经历 | `src/views/AboutPage.astro` 第 45、69 行 | 已确认 |
 | 5 | ToolCat 2020 年起（Since 2020） | About 经历 | `src/views/AboutPage.astro` 第 46、70 行 | 已确认 |
 | 6 | 资格与学历：BREEAM AP、Bachelor of Architecture（建筑学学士）、Master of Urban Design（城市设计硕士），不写院校 | About 经历 | `src/views/AboutPage.astro` 第 47、71 行 | 已改：学位写全称 |
-| 7 | 在 Killa Design 主导的工作：建筑立面设计（含大型建筑）、单体建筑的完整设计文件、海岛项目的总图规划、AI 辅助的建筑设计工作流、计算化工作流程、建筑影片（不写项目名、地名、品牌名、客户名） | About 简介与经历；/architect 定位段、Projects 栏、Skills 栏 | `src/views/AboutPage.astro` 第 39、44、63、68 行；`src/views/ArchitectPage.astro` 第 42、48、52、72、78、82 行 | 已改两轮：业主确认为“主导／led”，单体建筑完整设计 |
+| 7 | 在 Killa Design 的职责：负责建筑立面设计（含大型建筑）和单体建筑的完整设计文件；主导海岛项目的总图规划和建筑影片；建立 AI 辅助和计算化的建筑设计工作流（不写项目名、地名、品牌名、客户名） | About 经历；/architect 定位段、Projects 栏 | `src/views/AboutPage.astro` 第 44、68 行；`src/views/ArchitectPage.astro` 第 42、48、72、78 行 | 已确认（2026-12 定稿用词：负责／主导／建立） |
 | 8 | 受众数字 28,000+（各平台合计）和 100 万+（单部影片播放量） | About ToolCat 节 | `src/site.config.ts` 第 124 行 `audience.show` | 已确认，已显示 |
 | 9 | 抖音、视频号账号：抖音号 32821116403（无主页链接），视频号“工具猫设计”（无网页） | About 和首页平台列表 | `src/site.config.ts` 的 `platforms`（`handle` 字段） | 已改：用账号显示，不生成链接，不进 sameAs |
 | 10 | Bilibili 空间 34497992 是业主的账号，账号名“工具猫_” | 平台列表、JSON-LD | `src/site.config.ts` 第 53 行起（`handle`）、第 16 行（alternateName） | 已确认；账号名已显示并加入 alternateName |

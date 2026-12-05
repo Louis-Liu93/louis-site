@@ -5,7 +5,7 @@ subtitle: "Architectural Analysis in Motion"
 summary: "把建筑想法转成会动的分析图，呈现空间关系和设计逻辑。"
 description: "动态建筑分析（Architectural Analysis in Motion）：ToolCat 的分析动画，把建筑想法变成会动的图，讲流线、空间关系和设计逻辑。节选见 Showreel。"
 cardNotes:
-  - "ToolCat 内容，节选见 [Showreel](https://vimeo.com/1222457168)。"
+  - "ToolCat 内容，节选见 [Showreel](showreel:)。"
 column: computation
 lang: zh
 draft: false
@@ -31,8 +31,9 @@ video:
   embedUrl: "https://player.vimeo.com/video/1222457168?dnt=1"
   title: "Architectural Storytelling — Showreel 2026"
   isWork: false
+  showreel: true
 ---
-import { Section, Plate, Lead, VideoEmbed } from '@/components/mdx';
+import { Section, Plate, Lead, VideoEmbed, ShowreelLink, ShowreelNotice } from '@/components/mdx';
 import routesLight from './images/routes-light.jpg';
 import routesDark from './images/routes-dark.jpg';
 import reelLight from './images/showreel-frame-light.jpg';
@@ -42,7 +43,9 @@ import reelDark from './images/showreel-frame-dark.jpg';
 
 <Lead>把建筑想法变成会动的图，讲清空间关系、设计逻辑，以及一栋楼背后的决定。</Lead>
 
-这些动画是 ToolCat 的内容，这一页的每一帧都出自其中。部分节选可以在 Vimeo 上的 [Showreel](https://vimeo.com/1222457168)里看到。
+这些动画是 ToolCat 的内容，这一页的每一帧都出自其中。部分节选可以在 <ShowreelLink /> 里看到。
+
+<ShowreelNotice />
 
 每一帧里，颜色都代表时间。上面的叠层楼体，步行路线从 1 分钟以内到 5 分钟以内；下面的楼板研究，色标从 30 秒到 300 秒。
 
@@ -56,10 +59,10 @@ import reelDark from './images/showreel-frame-dark.jpg';
 
 </Section>
 
-<Section title="Showreel" id="showreel" note="Vimeo">
+<Section title="Showreel" id="showreel">
 
-<VideoEmbed embedUrl="https://player.vimeo.com/video/1222457168?dnt=1" url="https://vimeo.com/1222457168" title="Architectural Storytelling — Showreel 2026" caption="精选的独立作品和职业作品，其中包括这些动画的节选。" />
+<VideoEmbed showreel title="Architectural Storytelling — Showreel 2026" caption="精选的独立作品和职业作品，其中包括这些动画的节选。" />
 
-如果播放器在你所在的地区加载不出来，可以直接打开 [Vimeo 上的 Showreel](https://vimeo.com/1222457168)。
+如果播放器加载不出来，可以直接打开 <ShowreelLink />。
 
 </Section>

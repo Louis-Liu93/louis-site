@@ -1,6 +1,7 @@
 import { site } from '@/site.config';
 import { HTML_LANG, type Lang } from '@/i18n/ui';
 import { isoDate, type Entry } from './content';
+import { showreelFor } from './showreel';
 
 export const PERSON_ID = `${site.url}/#person`;
 export const WEBSITE_ID = `${site.url}/#website`;
@@ -80,6 +81,8 @@ export function creativeWorkNode(entry: Entry, url: string, imageUrl: string | u
   if (d.tags.length) node.keywords = d.tags.join(', ');
   if (d.status === 'wip') node.creativeWorkStatus = 'Work in progress';
   if (d.video) {
+    const sr = d.video.showreel ? showreelFor(d.lang) : null;
+    const videoUrl = sr ? sr.url : d.video.url;
     // A VideoObject needs a real thumbnail and upload date. Only a video that is
     // the work itself, with a known date and a cover frame, gets one; otherwise
     // the video page is linked as a related work.
@@ -94,7 +97,7 @@ export function creativeWorkNode(entry: Entry, url: string, imageUrl: string | u
         uploadDate: published,
       };
     } else {
-      node.subjectOf = { '@type': 'CreativeWork', name: d.video.title, url: d.video.url };
+      node.subjectOf = { '@type': 'CreativeWork', name: d.video.title, url: videoUrl };
     }
   }
   return node;

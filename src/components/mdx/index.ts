@@ -9,3 +9,5 @@ export { default as Frames } from './Frames.astro';
 export { default as Pair } from './Pair.astro';
 export { default as Feature } from './Feature.astro';
 export { default as Lead } from './Lead.astro';
+export { default as ShowreelLink } from './ShowreelLink.astro';
+export { default as ShowreelNotice } from './ShowreelNotice.astro';

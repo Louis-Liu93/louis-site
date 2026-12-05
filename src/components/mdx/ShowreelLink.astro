@@ -1,0 +1,14 @@
+---
+/**
+ * Inline link to the site Showreel for the page language. Default text:
+ * "Showreel on Vimeo" / "Vimeo 上的 Showreel" (or the Bilibili copy on Chinese
+ * pages when configured). Children replace the text.
+ */
+import { langFromUrl } from '@/lib/lang';
+import { showreelFor } from '@/lib/showreel';
+const lang = langFromUrl(Astro.url);
+const sr = showreelFor(lang);
+const label = lang === 'zh' ? `${sr.platform === 'bilibili' ? 'B 站' : 'Vimeo'} 上的 Showreel` : `Showreel on ${sr.name}`;
+const hasSlot = Astro.slots.has('default');
+---
+<a href={sr.url}>{hasSlot ? <slot /> : label}</a>

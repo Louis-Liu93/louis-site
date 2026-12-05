@@ -319,3 +319,9 @@ a.ch__row:hover .ch__name, a.ch__row:hover .ch__url { color: var(--celadon); }
   .stats { grid-template-columns: minmax(0, 1fr); }
   .pager__cell:nth-child(n) { grid-column: 1 / -1; text-align: left; }
 }
+
+/* Notice under a Vimeo link or player on Chinese pages (Vimeo may not play in mainland China). */
+.notice { display: block; color: var(--graphite); font-family: var(--font-mono); font-size: var(--fs-mono); line-height: 1.5; }
+.fig__cap .notice { margin-top: 4px; }
+p.notice { margin-top: 6px; }
+.prose > p.notice { margin-top: 6px; }

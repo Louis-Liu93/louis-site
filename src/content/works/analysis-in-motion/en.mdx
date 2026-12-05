@@ -4,7 +4,7 @@ shortTitle: "Analysis in Motion"
 summary: "I turn architectural ideas into moving analysis diagrams that show spatial relationships and design logic."
 description: "Architectural Analysis in Motion: ToolCat animations that turn architectural ideas into moving diagrams of circulation, spatial relationships and design logic. Excerpts appear in the Showreel."
 cardNotes:
-  - "ToolCat content. Excerpts appear in the [Showreel](https://vimeo.com/1222457168)."
+  - "ToolCat content. Excerpts appear in the [Showreel](showreel:)."
 column: computation
 lang: en
 draft: false
@@ -30,8 +30,9 @@ video:
   embedUrl: "https://player.vimeo.com/video/1222457168?dnt=1"
   title: "Architectural Storytelling — Showreel 2026"
   isWork: false
+  showreel: true
 ---
-import { Section, Plate, Lead, VideoEmbed } from '@/components/mdx';
+import { Section, Plate, Lead, VideoEmbed, ShowreelLink } from '@/components/mdx';
 import routesLight from './images/routes-light.jpg';
 import routesDark from './images/routes-dark.jpg';
 import reelLight from './images/showreel-frame-light.jpg';
@@ -41,7 +42,7 @@ import reelDark from './images/showreel-frame-dark.jpg';
 
 <Lead>Architectural ideas translated into moving diagrams: revealing spatial relationships, design logic and the decisions behind a building.</Lead>
 
-These animations are ToolCat content. Each frame on this page comes from one of them. Selected excerpts appear in the [Showreel on Vimeo](https://vimeo.com/1222457168).
+These animations are ToolCat content. Each frame on this page comes from one of them. Selected excerpts appear in the <ShowreelLink />.
 
 In every frame, colour stands for time. In the stacked building above, walking routes run from under 1 minute to under 5 minutes. In the floor-plate studies below, the scale runs from 30 to 300 seconds.
 
@@ -57,8 +58,8 @@ In every frame, colour stands for time. In the stacked building above, walking r
 
 <Section title="Showreel" id="showreel" note="Vimeo">
 
-<VideoEmbed embedUrl="https://player.vimeo.com/video/1222457168?dnt=1" url="https://vimeo.com/1222457168" title="Architectural Storytelling — Showreel 2026" caption="Selected independent and professional work, including excerpts of these animations." />
+<VideoEmbed showreel title="Architectural Storytelling — Showreel 2026" caption="Selected independent and professional work, including excerpts of these animations." />
 
-If the player does not load where you are, open the [Showreel on Vimeo](https://vimeo.com/1222457168).
+If the player does not load where you are, open the <ShowreelLink />.
 
 </Section>

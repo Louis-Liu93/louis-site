@@ -2,21 +2,36 @@
 /**
  * An embedded video in a 16:9 frame, loaded lazily, with a plain text link
  * beside it (the link is the fallback where the player is blocked).
+ *
+ * <VideoEmbed showreel title="..." caption="..." /> embeds the site Showreel:
+ * Vimeo, or on Chinese pages the Bilibili copy when site.showreel.bilibiliUrl
+ * is set; otherwise Chinese pages add a notice that Vimeo may not play in
+ * mainland China.
  */
 import { t } from '@/i18n/ui';
 import { langFromUrl } from '@/lib/lang';
+import { showreelFor } from '@/lib/showreel';
 
 interface Props {
-  embedUrl: string;
-  url: string;
+  embedUrl?: string;
+  url?: string;
   title: string;
   n?: number;
   caption?: string;
   platform?: string;
+  /** Use the site Showreel (see above) instead of embedUrl/url. */
+  showreel?: boolean;
 }
-const { embedUrl, url, title, n, caption, platform = 'Vimeo' } = Astro.props;
+const props = Astro.props;
 const lang = langFromUrl(Astro.url);
 const u = t(lang);
+const sr = props.showreel ? showreelFor(lang) : null;
+const embedUrl = sr ? (sr.embedUrl ?? undefined) : props.embedUrl;
+const url = sr ? sr.url : props.url;
+const platform = sr ? sr.name : (props.platform ?? 'Vimeo');
+const notice = sr?.notice ?? null;
+const { title, n, caption } = props;
+if (!url) throw new Error(`VideoEmbed "${title}": no url`);
 const watch = lang === 'zh' ? `在 ${platform} 观看` : `Watch on ${platform}`;
 ---
 <figure class="fig">
@@ -26,13 +41,15 @@ const watch = lang === 'zh' ? `在 ${platform} 观看` : `Watch on ${platform}`;
   </div>
   <div class="plate plate--video">
     <div class="plate__frame">
-      <iframe
-        src={embedUrl}
-        title={`${title} (${platform})`}
-        loading="lazy"
-        allow="fullscreen; picture-in-picture"
-        referrerpolicy="strict-origin-when-cross-origin"
-      ></iframe>
+      {embedUrl && (
+        <iframe
+          src={embedUrl}
+          title={`${title} (${platform})`}
+          loading="lazy"
+          allow="fullscreen; picture-in-picture"
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+      )}
     </div>
     <span class="ov ov--corners" aria-hidden="true"></span>
     {n !== undefined && (
@@ -41,5 +58,6 @@ const watch = lang === 'zh' ? `在 ${platform} 观看` : `Watch on ${platform}`;
   </div>
   <figcaption class="fig__cap t-mono">
     <b>{title}.</b> {caption} <a href={url}>{watch}</a>
+    {notice && <span class="notice">{notice}</span>}
   </figcaption>
 </figure>

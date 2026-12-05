@@ -25,8 +25,8 @@
 - 不知道日期就不写 `date`，JSON-LD 也不写 `datePublished`。
 - 不确定的事实写进 `CONTENT-REVIEW.md` 的“事实待确认”，不要自己补。
 - 用了 AI 生成的画面要说明（Case 02 写明是 AI-enabled film experiment / 用到了 AI 工具）。
-- 职业作品不能暗示是一人独立完成；署名照业主给的写。描述在雇主处做过的工作，必须标明所属公司，不写项目名、地名、品牌名、客户名。业主已确认（2026-12）以下几项在 Killa Design 由其主导：建筑立面设计（含大型建筑）、单体建筑的完整设计文件、海岛项目的总图规划、AI 辅助的建筑设计工作流、计算化工作流程、建筑影片，因此写成“在 Killa Design 主导……／At Killa Design, led …”；表述以业主确认为准，没确认过的不要写成主导（NBBJ 的工作不写 led）。
-- 未经业主确认的数字（受众、播放量）不上线：About 的受众数字由 `site.config.ts` 的 `audience.show` 控制，默认关闭。没有链接的平台不在正文里列名。
+- 职业作品不能暗示是一人独立完成；署名照业主给的写。描述在雇主处做过的工作，必须标明所属公司，不写项目名、地名、品牌名、客户名。业主已确认（2026-12）在 Killa Design 的职责用词，按三类动词写：负责／responsible for（建筑立面设计，含大型建筑；单体建筑的完整设计文件），主导／led（海岛项目的总图规划；建筑影片），建立／developed（AI 辅助和计算化的建筑设计工作流）。不要把六项统一写成主导或参与；表述以业主确认为准，没确认过的不要升级用词（NBBJ 的工作不写 led）。
+- 未经业主确认的数字（受众、播放量）不上线：About 的受众数字由 `site.config.ts` 的 `audience.show` 控制（业主已确认，目前打开）。没有链接的平台不在正文里列名。
 
 **后续（未做）：**
 
@@ -62,7 +62,8 @@ src/views/                页面版式和页面文案（Home、About、Architect
 src/components/           设计系统组件；components/mdx/ 是 MDX 可用的组件
 src/pages/                路由（en 在根，zh 在 zh/）和 sitemap.xml / robots.txt / llms.txt / rss.xml
 src/styles/               tokens / base / layout / components / content / 字体
-public/                   favicon.svg、_headers
+public/                   favicon.svg、_headers（Workers 静态资源同样读取）
+wrangler.jsonc            Cloudflare Workers 配置：纯静态资源，无脚本、无绑定（线上项目用它部署）
 templates/                新作品、新笔记模板
 tools/make-light.py       深底图做白底版（作者工具，不在构建里跑）
 scripts/                  check-dist、check-browser、shoot、serve
@@ -92,4 +93,5 @@ npm run shots              # 自己看截图：和样张的视觉一致性、深
 - 改了文案 → 更新 `CONTENT-REVIEW.md`。
 - 加了内容 → 确认中英两份都在、`draft` 一致、图片命名符合 README 第 7 节。
 - 改了主题相关 CSS → 三种主题情况都看一遍（`check:browser` 的 theme sources 部分会测）。
+- Showreel 只托管在 Vimeo 时，中文页凡是嵌入或链接 Showreel 的地方都要带“视频托管在 Vimeo，中国大陆网络可能无法播放。”：用 `<VideoEmbed showreel>`、`<ShowreelLink />`、`<ShowreelNotice />` 或卡片里的 `[文字](showreel:)`，不要手写 vimeo 链接（`src/lib/showreel.ts` 统一处理 B 站版本切换）。
 - 不要部署、不要推送，除非业主明确要求。

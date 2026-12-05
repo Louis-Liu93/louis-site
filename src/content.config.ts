@@ -88,6 +88,8 @@ const schema = ({ image }: SchemaContext) =>
           title: z.string(),
           /** true when the video is the work itself; false when the work only appears as an excerpt. */
           isWork: z.boolean().default(false),
+          /** true when this is the site Showreel: Chinese pages then follow site.showreel (Bilibili copy if set). */
+          showreel: z.boolean().default(false),
         })
         .optional(),
     })

@@ -127,32 +127,51 @@ scripts/                检查、截图、本地服务器脚本
 | `email` | 公开邮箱。`null` 时全站显示 “Contact via LinkedIn / 通过 LinkedIn 联系”。 |
 | `cvPath` | CV 文件。把 PDF 放到 `public/`（例如 `public/louis-yizhou-liu-cv.pdf`），这里写 `'/louis-yizhou-liu-cv.pdf'`；`null` 时不显示下载按钮。 |
 | `platforms` | 平台链接。`url: null` 的平台显示“即将添加 / Link to come”，不生成链接（目前小红书、YouTube）。`profile: true` 的会进 JSON-LD `sameAs`。 |
-| `showreel` | Vimeo Showreel 的地址和嵌入地址。 |
+| `showreel` | Vimeo Showreel 的地址和嵌入地址。`bilibiliUrl` / `bilibiliEmbedUrl`（默认空）：填上后，中文页改为嵌入和链接 B 站版本，并去掉“视频托管在 Vimeo，中国大陆网络可能无法播放”的提示。 |
 | `audience` | About 页 ToolCat 区块的受众数字。`show: false`（默认）时不显示；业主确认数字后改成 `true`，并按需更新 `figures`。 |
 | `portrait` | About 页简介旁的肖像。把图片放进 `src/assets/portrait/`，这里写 `{ file: 'portrait.jpg', alt: { en: '…', zh: '…' } }`；`null` 时不渲染，也不留空框。 |
 
-## 10. 部署到 Cloudflare Pages
+## 10. 部署到 Cloudflare（Workers 静态资源）
 
-**推荐：连 Git 仓库自动部署**
+**当前线上项目是 Cloudflare Workers 项目**（不是 Pages），连着 GitHub 仓库，推送后自动构建部署。配置在仓库根目录的 `wrangler.jsonc`：一个只有静态资源的 Worker，没有入口脚本，也没有任何绑定。
 
-1. 把仓库推到 GitHub 或 GitLab（私有仓库即可）。
-2. Cloudflare 控制台 → Workers & Pages → Create → Pages → Connect to Git，选这个仓库。
-3. 构建设置：
-   - Framework preset：Astro
+`wrangler.jsonc` 里各项的作用：
+
+| 字段 | 值 | 作用 |
+| --- | --- | --- |
+| `name` | `louis-site` | Worker 名，和控制台里的项目名一致 |
+| `assets.directory` | `./dist` | 上传 Astro 的构建产物 |
+| `assets.html_handling` | `auto-trailing-slash` | `/about/` 直接返回 `about/index.html`；`/about` 用 307 跳到 `/about/`，和 canonical 一致 |
+| `assets.not_found_handling` | `404-page` | 找不到的路径返回最近的 `404.html`、状态 404：`/zh/…` 用 `zh/404.html`，其余用 `404.html` |
+
+`public/_headers` 会被复制进 `dist/`，Workers 静态资源同样读取它（`/_astro/*` 缓存一年，全站加 `nosniff` 和 `Referrer-Policy`）。
+
+**控制台设置（已建好，供核对或重建时参考）**
+
+1. Cloudflare 控制台 → Workers & Pages → Create → Workers → Import a repository，选这个 GitHub 仓库。
+2. 构建设置：
    - Build command：`npm run build`
-   - Build output directory：`dist`
-   - Root directory：留空（仓库根目录）
-   - 环境变量：`NODE_VERSION` = `22.23.5`（仓库里的 `.node-version` 也会被读取，两处一致即可）。**不要**设置 `SHOW_DRAFTS`。
-4. 保存并部署。之后每次推送到生产分支都会自动构建。
-5. 绑定域名：项目 → Custom domains → Set up a custom domain，填域名，按提示加 DNS 记录（域名在 Cloudflare 上会自动配置）。建议把 `www` 和裸域名都加上，再在 Cloudflare 里做一条重定向到你选定的主域名。
+   - Deploy command：`npx wrangler deploy`
+   - Root directory：`/`
+   - 环境变量（构建）：`NODE_VERSION` = `22.23.5`（和 `.node-version` 一致）。**不要**设置 `SHOW_DRAFTS`。
+3. 保存。之后每次推送到生产分支都会自动构建并部署。
+4. 绑定域名：Worker → Settings → Domains & Routes → Add → Custom domain，填 `yizhou-liu.com`（以及 `www.yizhou-liu.com`，再加一条重定向规则把 `www` 跳到裸域名）。
 
-**也可以直接上传**：本地 `npm run build` 后，用 Wrangler（`npx wrangler pages deploy dist`）或在控制台拖拽上传 `dist/`。
+**本地验证（不需要登录）**
 
-`public/_headers` 让带 hash 的静态资源（`/_astro/*`：CSS、JS、字体、图片）缓存一年。`404.html` 和 `zh/404.html` 会被 Cloudflare Pages 自动用作英文和中文的 404 页。
+```bash
+npm run build
+npx wrangler deploy --dry-run   # 只解析配置、读取 dist，不上传
+npx wrangler dev                # 本地模拟线上的路由、404 和 _headers，默认 http://localhost:8787
+```
+
+**手动部署**（一般用不到）：`npm run build && npx wrangler deploy`，需要先 `npx wrangler login`。
+
+**也可以用 Pages**：在 Pages 新建项目，Build command `npm run build`，输出目录 `dist`。Pages 不读 `wrangler.jsonc` 里的 `assets` 设置，但它默认的尾斜杠和 404 行为与上表一致，`_headers` 也同样生效。
 
 ## 11. 上线前检查清单
 
-- [ ] `src/site.config.ts` 的 `url` 改成正式域名（https，结尾不带斜杠），重新构建。
+- [x] `src/site.config.ts` 的 `url` 已改成正式域名 `https://yizhou-liu.com`。
 - [ ] `npm run verify` 全部通过；`dist/robots.txt`、`dist/sitemap.xml` 里是正式域名。
 - [ ] `CONTENT-REVIEW.md` 里的文案和“事实待确认”逐条确认过。
 - [ ] Cloudflare 没有拦截 AI 爬虫：在域名的安全 / Bots 设置里检查 “Block AI bots”、AI Crawl Control（AI 爬虫控制）、托管 robots.txt（Managed robots.txt，会在 robots.txt 前面追加禁止规则）和 Bot Fight Mode，确认都没有拦截或改写。上线后实际验证：
@@ -162,6 +181,6 @@ scripts/                检查、截图、本地服务器脚本
   curl -s https://你的域名/robots.txt                      # 应该和 dist/robots.txt 一致
   ```
 - [ ] Vimeo Showreel 的隐私设置允许在新域名上嵌入（Vimeo → 视频设置 → Embed → 允许的域名）。
-- [ ] 有 CV 就放进 `public/` 并设置 `cvPath`；有公开邮箱就设置 `email`；小红书、YouTube 链接确定后填进 `platforms`。
+- [ ] 有 CV 就放进 `public/` 并设置 `cvPath`；有公开邮箱就设置 `email`；Showreel 有 B 站版本后，填 `showreel.bilibiliUrl` 和 `bilibiliEmbedUrl`。
 - [ ] 在 Google Search Console 和 Bing Webmaster Tools 提交 `https://你的域名/sitemap.xml`。
 - [ ] 手机上打开首页、Case 02、/architect，切一次中英文和深浅主题。

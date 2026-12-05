@@ -31,6 +31,7 @@ SHOTS.push(['home-desktop-light-zh', '/zh/', 1440, 'light']);
 SHOTS.push(['case-02-desktop-light-zh', '/zh/storytelling/case-02/', 1440, 'light']);
 SHOTS.push(['about-desktop-light-zh', '/zh/about/', 1440, 'light']);
 SHOTS.push(['architect-desktop-light-zh', '/zh/architect/', 1440, 'light']);
+SHOTS.push(['analysis-desktop-light-zh', '/zh/computation/analysis-in-motion/', 1440, 'light']);
 SHOTS.push(['design-desktop-light', '/design/', 1440, 'light']);
 SHOTS.push(['design-mobile-light', '/design/', 390, 'light']);
 SHOTS.push(['notes-desktop-dark-zh', '/zh/notes/', 1440, 'dark']);

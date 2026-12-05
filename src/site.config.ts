@@ -142,6 +142,15 @@ export const site = {
     title: 'Architectural Storytelling — Showreel 2026',
     url: 'https://vimeo.com/1222457168',
     embedUrl: 'https://player.vimeo.com/video/1222457168?dnt=1',
+    /**
+     * Bilibili copy of the Showreel, for Chinese pages (Vimeo is blocked in
+     * mainland China). When set, Chinese pages embed and link the Bilibili
+     * version and drop the "Vimeo may not play" notice. Example:
+     *   bilibiliUrl: 'https://www.bilibili.com/video/BV1xxxxxxx',
+     *   bilibiliEmbedUrl: 'https://player.bilibili.com/player.html?bvid=BV1xxxxxxx&autoplay=0',
+     */
+    bilibiliUrl: null as string | null,
+    bilibiliEmbedUrl: null as string | null,
   },
 } as const;
 

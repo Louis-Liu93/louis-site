@@ -1,0 +1,7 @@
+---
+/** On Chinese pages, while the Showreel is only on Vimeo: a small line saying it may not play in mainland China. Renders nothing otherwise. */
+import { langFromUrl } from '@/lib/lang';
+import { showreelFor } from '@/lib/showreel';
+const notice = showreelFor(langFromUrl(Astro.url)).notice;
+---
+{notice && <p class="notice t-mono">{notice}</p>}

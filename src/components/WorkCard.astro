@@ -7,7 +7,8 @@ import Plate from './Plate.astro';
 import PlaceholderPlate from './PlaceholderPlate.astro';
 import { localePath, t, type Lang } from '@/i18n/ui';
 import { COLUMNS } from '@/lib/columns';
-import { displayTitle, entryPath, inlineLinks, type Entry } from '@/lib/content';
+import { displayTitle, entryPath, inlineLinks, mentionsShowreel, type Entry } from '@/lib/content';
+import { showreelFor } from '@/lib/showreel';
 import type { PictureSet } from '@/lib/images';
 
 interface Props {
@@ -29,6 +30,7 @@ const href = entryPath(entry);
 const titleId = `w-${entry.id.replace(/[^a-z0-9]+/gi, '-')}`;
 const latinTitle = !/[㐀-鿿]/.test(d.title);
 const H = level === 2 ? 'h2' : 'h3';
+const notice = d.cardNotes.some(mentionsShowreel) ? showreelFor(lang).notice : null;
 ---
 <article class:list={['work grid', `work--${variant}`]} aria-labelledby={titleId}>
   {d.cover ? (
@@ -70,6 +72,7 @@ const H = level === 2 ? 'h2' : 'h3';
     <p class="desc">
       {d.originalTitle && lang === 'en' && <span class="translit">{d.title}. </span>}{d.summary}
     </p>
-    {d.cardNotes.map((note) => <p class="desc" set:html={inlineLinks(note)} />)}
+    {d.cardNotes.map((note) => <p class="desc" set:html={inlineLinks(note, lang)} />)}
+    {notice && <p class="notice">{notice}</p>}
   </div>
 </article>

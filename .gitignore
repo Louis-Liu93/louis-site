@@ -12,3 +12,6 @@ shots/
 !.env.example
 .DS_Store
 *.log
+
+# wrangler local state
+.wrangler/

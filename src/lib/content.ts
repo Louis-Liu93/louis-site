@@ -3,6 +3,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { COLUMNS, type ColumnId, type Lang } from './columns';
 import { localePath } from '@/i18n/ui';
+import { showreelFor } from './showreel';
 
 /**
  * Drafts are left out of pages, lists, the sitemap, RSS and llms.txt.
@@ -136,10 +137,20 @@ export function displayTitle(title: string): string {
   return title.replace(/ — /g, '\u00a0— ').replace(/ (\S{1,3})$/, '\u00a0$1');
 }
 
-/** Minimal inline formatter for card notes: escapes HTML, then turns [text](url) into links. */
-export function inlineLinks(text: string): string {
+/**
+ * Minimal inline formatter for card notes: escapes HTML, then turns [text](url)
+ * into links. The URL `showreel:` points to the Showreel for the page language
+ * (Bilibili copy on Chinese pages when configured).
+ */
+export function inlineLinks(text: string, lang: Lang = 'en'): string {
   const esc = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  return esc.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, label: string, href: string) => `<a href="${href}">${label}</a>`);
+  return esc.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, label: string, href: string) =>
+    `<a href="${href === 'showreel:' ? showreelFor(lang).url : href}">${label}</a>`);
+}
+
+/** True when the text links to the Showreel (see inlineLinks). */
+export function mentionsShowreel(text: string): boolean {
+  return /\]\((showreel:|https:\/\/vimeo\.com\/)/.test(text);
 }
 
 /** Strip [text](url) to text, for plain-text outputs. */
@@ -155,7 +166,8 @@ export function plainLinks(text: string): string {
 export function platformLabel(entry: Entry, lang: Lang): string {
   const v = entry.data.video;
   if (!v) return '';
-  const name = { vimeo: 'Vimeo', bilibili: lang === 'zh' ? '哔哩哔哩' : 'Bilibili', youtube: 'YouTube' }[v.platform];
+  const platform = v.showreel ? showreelFor(lang).platform : v.platform;
+  const name = { vimeo: 'Vimeo', bilibili: lang === 'zh' ? '哔哩哔哩' : 'Bilibili', youtube: 'YouTube' }[platform];
   if (v.isWork) return name;
   return lang === 'zh' ? `节选见 ${name}` : `Excerpts on ${name}`;
 }
